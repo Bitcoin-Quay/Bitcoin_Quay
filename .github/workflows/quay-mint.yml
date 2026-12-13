@@ -46,6 +46,8 @@ jobs:
         run: cargo clippy --manifest-path quay/Cargo.toml --all-targets --locked -- -D warnings
       - name: test
         run: cargo test --manifest-path quay/Cargo.toml --locked
+      - name: test (console feature)
+        run: cargo test --manifest-path quay/Cargo.toml --locked --features console
 
   mint:
     name: mint workspace

@@ -82,7 +82,7 @@ See [`mint/README.md`](mint/README.md).
 
 The following stay out of the public tree for now and can be published in a later pass:
 
-- Operator console (RBAC UI, approvals queue, integration boundary UI)
+- Production operator console (RBAC/IAM on bitcoinquay.com)
 - Local planning materials under `planning/` (gitignored)
 
-Until then, dual-control behavior is exercised via the `quay/` crate and its tests, not a shipped web console in this repository.
+A **lab** control desk exists under `console/` and the `quay` Cargo feature `console` (loopback, synthetic Maker/Checker/Viewer). It is not production RBAC, not Vercel, and not on bitcoinquay.com. Dual-control behavior is also exercised via the `quay/` crate tests.
