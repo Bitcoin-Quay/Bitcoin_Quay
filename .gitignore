@@ -36,6 +36,11 @@ node_modules/
 .next/
 website/.next/
 website/node_modules/
+console/.next/
+console/node_modules/
+console/test-results/
+console/playwright-report/
+console/blob-report/
 .vercel/
 
 # Env / secrets (never commit)
@@ -44,6 +49,10 @@ website/node_modules/
 !.env.example
 *.pem
 *.key
+lab-secrets.txt
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 
 # Local-only planning (publish later if desired; not in the public tree yet)
 planning/
