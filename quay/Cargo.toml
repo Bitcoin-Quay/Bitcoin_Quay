@@ -12,8 +12,77 @@ publish = false
 name = "quay"
 path = "src/main.rs"
 
+[[bin]]
+name = "quay-console-service"
+path = "src/bin/quay-console-service.rs"
+required-features = ["console"]
+
+[features]
+default = []
+console = [
+    "dep:axum",
+    "dep:chrono",
+    "dep:http-body-util",
+    "dep:rand",
+    "dep:rusqlite",
+    "dep:tokio",
+    "dep:tower",
+    "dep:tower-http",
+    "dep:zip",
+]
+
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
 toml = "0.8"
+axum = { version = "0.8", optional = true, default-features = false, features = ["http1", "json", "tokio"] }
+chrono = { version = "0.4", optional = true, default-features = false, features = ["clock", "std"] }
+http-body-util = { version = "0.1", optional = true }
+rand = { version = "0.8", optional = true }
+rusqlite = { version = "0.32", optional = true, features = ["bundled"] }
+tokio = { version = "1", optional = true, features = ["macros", "net", "rt-multi-thread", "time"] }
+tower = { version = "0.5", optional = true, features = ["util"] }
+tower-http = { version = "0.6", optional = true, features = ["limit"] }
+zip = { version = "2", optional = true, default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[[test]]
+name = "console_store"
+path = "tests/console_store.rs"
+required-features = ["console"]
+
+[[test]]
+name = "console_auth"
+path = "tests/console_auth.rs"
+required-features = ["console"]
+
+[[test]]
+name = "console_setup"
+path = "tests/console_setup.rs"
+required-features = ["console"]
+
+[[test]]
+name = "console_requests"
+path = "tests/console_requests.rs"
+required-features = ["console"]
+
+[[test]]
+name = "console_decisions"
+path = "tests/console_decisions.rs"
+required-features = ["console"]
+
+[[test]]
+name = "console_evidence"
+path = "tests/console_evidence.rs"
+required-features = ["console"]
+
+[[test]]
+name = "console_bundle"
+path = "tests/console_bundle.rs"
+required-features = ["console"]

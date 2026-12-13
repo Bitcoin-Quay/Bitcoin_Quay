@@ -1,3 +1,5 @@
+#[cfg(feature = "console")]
+pub mod console;
 mod error;
 mod future;
 mod ledger;
