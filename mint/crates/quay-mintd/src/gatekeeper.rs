@@ -211,9 +211,9 @@ impl Gatekeeper {
     }
 
     fn check_unit(&self, unit: &str) -> Result<(), Refusal> {
-        if unit == quay::UNIT_USD {
+        if let Some(feature) = inactive_alpha_unit(unit) {
             return Err(Refusal::AlphaInactive {
-                feature: quay::ALPHA_STABLE_CHANNELS.to_string(),
+                feature: feature.to_string(),
                 unit: unit.to_string(),
             });
         }
@@ -601,6 +601,15 @@ impl Gatekeeper {
             }
         }
         spent
+    }
+}
+
+fn inactive_alpha_unit(unit: &str) -> Option<&'static str> {
+    match unit {
+        quay::UNIT_USD => Some(quay::ALPHA_STABLE_CHANNELS),
+        quay::UNIT_RBTC => Some(quay::ALPHA_ROOTSTOCK),
+        quay::UNIT_WBTC => Some(quay::ALPHA_WBTC_ETH),
+        _ => None,
     }
 }
 

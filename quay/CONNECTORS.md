@@ -118,6 +118,8 @@ Source wallet ids (`zeus-ln`, …) stay separate from settlement ids. The member
 |-----------|-------|------|------|
 | `liquid-beachhead` | `liquid` | `lbtc` | Read-only door — must not credit `sat` |
 | `ark-beachhead` | `ark` | `vtxo` | Read-only door — must not credit `sat` |
+| `rootstock-beachhead` | `rootstock` | `rbtc` | Read-only door — Rootstock PowPeg hybrid federation; must not credit `sat` |
+| `wbtc-eth-beachhead` | `wbtc-eth` | `wbtc` | Read-only door — Ethereum WBTC (BitGo + BiT Global custodial); must not credit `sat` |
 
 ### Future vaults (`FUTURE_VAULTS`)
 

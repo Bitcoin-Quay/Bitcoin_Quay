@@ -100,6 +100,26 @@ The `alpha-stable-channels` feature compiles a Stable Channels door. Activation 
 
 If either the config or the profile asks for the feature without all three, startup fails and names the missing lock. With all three set, the door is armed but still refuses every call, and the reserved `usd` unit is refused at the enclosure.
 
+### Rootstock rBTC (alpha, inactive)
+
+The `alpha-rootstock` feature compiles a Rootstock beachhead door. Activation needs three locks:
+
+1. the compile feature
+2. `[alpha] rootstock = true`
+3. `alpha_features = ["rootstock"]` in the Quay profile
+
+If either the config or the profile asks for the feature without all three, startup fails and names the missing lock. With all three set, the door is armed but still refuses every call, and the reserved `rbtc` unit is refused at the enclosure. rBTC is not `sat`.
+
+### Ethereum WBTC (alpha, inactive)
+
+The `alpha-wbtc-eth` feature compiles an Ethereum WBTC beachhead door. Activation needs three locks:
+
+1. the compile feature
+2. `[alpha] wbtc_eth = true`
+3. `alpha_features = ["wbtc-eth"]` in the Quay profile
+
+If either the config or the profile asks for the feature without all three, startup fails and names the missing lock. With all three set, the door is armed but still refuses every call, and the reserved `wbtc` unit is refused at the enclosure. WBTC is not `sat`.
+
 ## Build and test
 
 ```bash
@@ -107,6 +127,7 @@ sudo apt-get install -y protobuf-compiler   # CDK's signatory crate runs prost-b
 cargo test --manifest-path mint/Cargo.toml --workspace
 cargo test --manifest-path mint/Cargo.toml -p quay-mintd --features alpha-stable-channels
 cargo test --manifest-path mint/Cargo.toml -p quay-mintd --features alpha-pqsb
+cargo test --manifest-path mint/Cargo.toml -p quay-mintd --features alpha-rootstock,alpha-wbtc-eth
 cargo test --manifest-path mint/Cargo.toml -p mint-vault --features alpha-pqsb
 ```
 
