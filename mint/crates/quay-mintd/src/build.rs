@@ -92,8 +92,8 @@ pub async fn build_mint(config: &MintdConfig) -> Result<BuiltMint, MintdError> {
 
     for unit in &config.mint.units {
         if unit.is_alpha_reserved() {
-            // The reserved unit has no payment backend until the Stable
-            // Channels door is activated.
+            // Reserved alpha units have no payment backend until their doors
+            // are activated. They must never mix into `sat`.
             continue;
         }
         let currency = CurrencyUnit::from_str(unit.as_str())

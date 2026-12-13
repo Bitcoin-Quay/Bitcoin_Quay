@@ -232,8 +232,12 @@ pub fn connector_for_method(method: &str) -> &'static str {
 pub mod ark_beachhead;
 #[cfg(feature = "alpha-liquid")]
 pub mod liquid_beachhead;
+#[cfg(feature = "alpha-rootstock")]
+pub mod rootstock_beachhead;
 #[cfg(feature = "alpha-stable-channels")]
 pub mod stable_channels;
+#[cfg(feature = "alpha-wbtc-eth")]
+pub mod wbtc_eth_beachhead;
 
 #[cfg(test)]
 mod tests {

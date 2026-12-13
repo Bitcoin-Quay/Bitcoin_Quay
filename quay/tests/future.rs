@@ -1,11 +1,12 @@
 use quay::{
-    ANTI_FRAUD_CIRCLE, ARK_BEACHHEAD, ActionKind, BOLTZ_SWAP, BYO_WALLETS, Decision, EXPLORERS,
-    FUTURE_CONNECTORS, FUTURE_VAULTS, IntentRequest, LIQUID_BEACHHEAD, LNURL_GATEWAY, LOOP_SWAP,
-    Ledger, MEMPOOL_SPACE, MINT_EXPLORER, NWC_LIGHTNING, PQSB_VAULT, PSBT_MULTISIG, Profile,
-    QuayError, Role, SETTLEMENT_BTCPAY, SETTLEMENT_GALOY, SETTLEMENT_LND, SETTLEMENT_MINT,
-    VAULT_PQSB, ZEUS_LN, actor, is_beachhead_connector, is_byo_wallet_connector,
-    is_future_connector, is_future_vault_connector, is_protocol_glue_connector,
-    is_refused_swap_connector, is_settlement_plugin_connector,
+    ALPHA_ROOTSTOCK, ALPHA_WBTC_ETH, ANTI_FRAUD_CIRCLE, ARK_BEACHHEAD, ActionKind, BOLTZ_SWAP,
+    BYO_WALLETS, Decision, EXPLORERS, FUTURE_CONNECTORS, FUTURE_VAULTS, IntentRequest,
+    LIQUID_BEACHHEAD, LNURL_GATEWAY, LOOP_SWAP, Ledger, MEMPOOL_SPACE, MINT_EXPLORER,
+    NWC_LIGHTNING, PQSB_VAULT, PSBT_MULTISIG, Profile, QuayError, ROOTSTOCK_BEACHHEAD, Role,
+    SETTLEMENT_BTCPAY, SETTLEMENT_GALOY, SETTLEMENT_LND, SETTLEMENT_MINT, UNIT_RBTC, UNIT_WBTC,
+    VAULT_PQSB, WBTC_ETH_BEACHHEAD, ZEUS_LN, actor, is_beachhead_connector,
+    is_byo_wallet_connector, is_future_connector, is_future_vault_connector,
+    is_protocol_glue_connector, is_refused_swap_connector, is_settlement_plugin_connector,
 };
 
 fn profile_path(name: &str) -> String {
@@ -25,6 +26,13 @@ fn inbound_catalog_lists_every_reserved_name() {
     assert!(is_settlement_plugin_connector(SETTLEMENT_MINT));
     assert!(is_settlement_plugin_connector(SETTLEMENT_LND));
     assert!(is_beachhead_connector(LIQUID_BEACHHEAD));
+    assert!(is_beachhead_connector(ROOTSTOCK_BEACHHEAD));
+    assert!(is_beachhead_connector(WBTC_ETH_BEACHHEAD));
+    assert!(FUTURE_CONNECTORS.contains(&ROOTSTOCK_BEACHHEAD));
+    assert!(FUTURE_CONNECTORS.contains(&WBTC_ETH_BEACHHEAD));
+    assert!(!is_byo_wallet_connector(ROOTSTOCK_BEACHHEAD));
+    assert!(!is_settlement_plugin_connector(WBTC_ETH_BEACHHEAD));
+    assert!(!is_future_vault_connector(ROOTSTOCK_BEACHHEAD));
     assert!(is_future_vault_connector(PSBT_MULTISIG));
     assert_eq!(FUTURE_VAULTS, &[PQSB_VAULT, PSBT_MULTISIG]);
     assert_eq!(EXPLORERS, &[MEMPOOL_SPACE, MINT_EXPLORER]);
@@ -231,6 +239,126 @@ units = ["sat"]
         )
         .expect_err("alpha");
     assert!(matches!(err, QuayError::AlphaFeatureDisabled("liquid")));
+}
+
+#[test]
+fn rootstock_beachhead_needs_alpha_on_profile() {
+    let profile = Profile::from_toml_str(
+        r#"
+name = "lab-rootstock-off"
+mask_member_data = true
+require_vendor_decision_id = false
+allowed_kinds = ["integration"]
+connectors = ["rootstock-beachhead"]
+units = ["sat"]
+"#,
+    )
+    .expect("profile");
+    let mut ledger = Ledger::from_profile(profile);
+    let err = ledger
+        .create_intent(
+            &actor("maker-1", Role::Maker),
+            IntentRequest::integration(ROOTSTOCK_BEACHHEAD, "vd-rsk"),
+            "2026-12-13T12:00:00Z",
+        )
+        .expect_err("alpha");
+    assert!(matches!(err, QuayError::AlphaFeatureDisabled("rootstock")));
+}
+
+#[test]
+fn wbtc_eth_beachhead_needs_alpha_on_profile() {
+    let profile = Profile::from_toml_str(
+        r#"
+name = "lab-wbtc-off"
+mask_member_data = true
+require_vendor_decision_id = false
+allowed_kinds = ["integration"]
+connectors = ["wbtc-eth-beachhead"]
+units = ["sat"]
+"#,
+    )
+    .expect("profile");
+    let mut ledger = Ledger::from_profile(profile);
+    let err = ledger
+        .create_intent(
+            &actor("maker-1", Role::Maker),
+            IntentRequest::integration(WBTC_ETH_BEACHHEAD, "vd-wbtc"),
+            "2026-12-13T12:00:00Z",
+        )
+        .expect_err("alpha");
+    assert!(matches!(err, QuayError::AlphaFeatureDisabled("wbtc-eth")));
+}
+
+#[test]
+fn rbtc_unit_is_reserved_without_rootstock_alpha() {
+    let err = Profile::from_toml_str(
+        r#"
+name = "lab-rbtc-off"
+mask_member_data = true
+require_vendor_decision_id = false
+allowed_kinds = ["integration"]
+connectors = ["rootstock-beachhead"]
+units = ["sat", "rbtc"]
+"#,
+    )
+    .expect_err("unit");
+    assert!(
+        err.to_string().contains(UNIT_RBTC) && err.to_string().contains(ALPHA_ROOTSTOCK),
+        "{err}"
+    );
+}
+
+#[test]
+fn wbtc_unit_is_reserved_without_wbtc_eth_alpha() {
+    let err = Profile::from_toml_str(
+        r#"
+name = "lab-wbtc-unit-off"
+mask_member_data = true
+require_vendor_decision_id = false
+allowed_kinds = ["integration"]
+connectors = ["wbtc-eth-beachhead"]
+units = ["sat", "wbtc"]
+"#,
+    )
+    .expect_err("unit");
+    assert!(
+        err.to_string().contains(UNIT_WBTC) && err.to_string().contains(ALPHA_WBTC_ETH),
+        "{err}"
+    );
+}
+
+#[test]
+fn rbtc_and_wbtc_units_are_allowed_with_matching_alpha() {
+    for (name, connector, unit, alpha) in [
+        (
+            "lab-rbtc-on",
+            ROOTSTOCK_BEACHHEAD,
+            UNIT_RBTC,
+            ALPHA_ROOTSTOCK,
+        ),
+        ("lab-wbtc-on", WBTC_ETH_BEACHHEAD, UNIT_WBTC, ALPHA_WBTC_ETH),
+    ] {
+        let profile = Profile::from_toml_str(&format!(
+            r#"
+name = "{name}"
+mask_member_data = true
+require_vendor_decision_id = false
+allowed_kinds = ["integration"]
+connectors = ["{connector}"]
+units = ["sat", "{unit}"]
+alpha_features = ["{alpha}"]
+"#
+        ))
+        .unwrap_or_else(|err| panic!("{name}: {err}"));
+        let mut ledger = Ledger::from_profile(profile);
+        ledger
+            .create_intent(
+                &actor("maker-1", Role::Maker),
+                IntentRequest::integration(connector, format!("vd-{name}")),
+                "2026-12-13T12:00:00Z",
+            )
+            .expect("integration");
+    }
 }
 
 #[test]

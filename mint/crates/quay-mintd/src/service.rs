@@ -23,6 +23,8 @@ use crate::store::{BindingDirection, BindingState, EnclosureStore, Halt};
 
 pub const STABLE_CHANNELS: &str = quay::ALPHA_STABLE_CHANNELS;
 pub const PQSB: &str = quay::ALPHA_PQSB;
+pub const ROOTSTOCK: &str = quay::ALPHA_ROOTSTOCK;
+pub const WBTC_ETH: &str = quay::ALPHA_WBTC_ETH;
 
 /// The running enclosed mint: CDK, the enclosure store, the gatekeeper, and
 /// the doors, wired to one Quay ledger.
@@ -35,10 +37,16 @@ pub struct EnclosedMint {
     pub doors: Vec<Arc<JournalDoor>>,
     pub alpha: AlphaStatus,
     pub alpha_pqsb: AlphaStatus,
+    pub alpha_rootstock: AlphaStatus,
+    pub alpha_wbtc_eth: AlphaStatus,
     /// Present only when the feature is compiled in and all three locks are
     /// set. It refuses every call in this release.
     #[cfg(feature = "alpha-stable-channels")]
     pub stable_door: Option<Arc<crate::doors::stable_channels::StableChannelsDoor>>,
+    #[cfg(feature = "alpha-rootstock")]
+    pub rootstock_door: Option<Arc<crate::doors::rootstock_beachhead::RootstockBeachheadDoor>>,
+    #[cfg(feature = "alpha-wbtc-eth")]
+    pub wbtc_eth_door: Option<Arc<crate::doors::wbtc_eth_beachhead::WbtcEthBeachheadDoor>>,
     #[allow(dead_code)]
     built: BuiltMint,
 }
@@ -76,6 +84,8 @@ pub struct MintStatus {
     pub network: String,
     pub alpha_stable_channels: &'static str,
     pub alpha_pqsb: &'static str,
+    pub alpha_rootstock: &'static str,
+    pub alpha_wbtc_eth: &'static str,
     pub units: Vec<UnitStatus>,
     pub doors: Vec<DoorStatus>,
     pub open_operations: usize,
@@ -103,6 +113,28 @@ pub fn pqsb_locks(config: &MintdConfig, profile_enabled: bool) -> AlphaLocks {
     }
 }
 
+/// Checks the three Rootstock beachhead locks against this build, this
+/// config, and the loaded profile.
+pub fn rootstock_locks(config: &MintdConfig, profile_enabled: bool) -> AlphaLocks {
+    AlphaLocks {
+        feature: ROOTSTOCK,
+        compiled: cfg!(feature = "alpha-rootstock"),
+        runtime: config.alpha.rootstock,
+        profile: profile_enabled,
+    }
+}
+
+/// Checks the three Ethereum WBTC beachhead locks against this build, this
+/// config, and the loaded profile.
+pub fn wbtc_eth_locks(config: &MintdConfig, profile_enabled: bool) -> AlphaLocks {
+    AlphaLocks {
+        feature: WBTC_ETH,
+        compiled: cfg!(feature = "alpha-wbtc-eth"),
+        runtime: config.alpha.wbtc_eth,
+        profile: profile_enabled,
+    }
+}
+
 fn alpha_label(status: AlphaStatus) -> &'static str {
     match status {
         AlphaStatus::Off => "off",
@@ -126,6 +158,8 @@ impl EnclosedMint {
         let alpha =
             stable_channel_locks(&config, profile.alpha_enabled(STABLE_CHANNELS)).check()?;
         let alpha_pqsb = pqsb_locks(&config, profile.alpha_enabled(PQSB)).check()?;
+        let alpha_rootstock = rootstock_locks(&config, profile.alpha_enabled(ROOTSTOCK)).check()?;
+        let alpha_wbtc_eth = wbtc_eth_locks(&config, profile.alpha_enabled(WBTC_ETH)).check()?;
         if !config.pqsb_destination_names().is_empty() {
             let _ = config.pqsb_vault_destinations()?;
         }
@@ -158,6 +192,20 @@ impl EnclosedMint {
                 None,
             ))
         });
+        #[cfg(feature = "alpha-rootstock")]
+        let rootstock_door = (alpha_rootstock == AlphaStatus::Armed).then(|| {
+            Arc::new(
+                crate::doors::rootstock_beachhead::RootstockBeachheadDoor::new(
+                    Unit::from_str(quay::UNIT_RBTC).unwrap_or_else(|_| Unit::sat()),
+                ),
+            )
+        });
+        #[cfg(feature = "alpha-wbtc-eth")]
+        let wbtc_eth_door = (alpha_wbtc_eth == AlphaStatus::Armed).then(|| {
+            Arc::new(crate::doors::wbtc_eth_beachhead::WbtcEthBeachheadDoor::new(
+                Unit::from_str(quay::UNIT_WBTC).unwrap_or_else(|_| Unit::sat()),
+            ))
+        });
         Ok(Arc::new(Self {
             config,
             mint: built.mint.clone(),
@@ -167,8 +215,14 @@ impl EnclosedMint {
             doors,
             alpha,
             alpha_pqsb,
+            alpha_rootstock,
+            alpha_wbtc_eth,
             #[cfg(feature = "alpha-stable-channels")]
             stable_door,
+            #[cfg(feature = "alpha-rootstock")]
+            rootstock_door,
+            #[cfg(feature = "alpha-wbtc-eth")]
+            wbtc_eth_door,
             built,
         }))
     }
@@ -684,6 +738,8 @@ impl EnclosedMint {
             network: self.config.network.to_string(),
             alpha_stable_channels: alpha_label(self.alpha),
             alpha_pqsb: alpha_label(self.alpha_pqsb),
+            alpha_rootstock: alpha_label(self.alpha_rootstock),
+            alpha_wbtc_eth: alpha_label(self.alpha_wbtc_eth),
             units: self.unit_statuses_quick()?,
             doors,
             open_operations: self.store.bindings(Some(BindingState::Open))?.len(),

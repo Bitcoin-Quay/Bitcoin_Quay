@@ -26,6 +26,12 @@ alpha-stable-channels = []
 alpha-pqsb = []
 alpha-liquid = []
 alpha-ark = []
+# Compiles the Rootstock rBTC beachhead. It stays inactive: the door
+# refuses every call even when all three alpha locks are set.
+alpha-rootstock = []
+# Compiles the Ethereum WBTC beachhead. It stays inactive: the door
+# refuses every call even when all three alpha locks are set.
+alpha-wbtc-eth = []
 
 [dependencies]
 quay.workspace = true
