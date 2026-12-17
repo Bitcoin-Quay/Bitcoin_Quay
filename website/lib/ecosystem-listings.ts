@@ -68,7 +68,7 @@ export const ECOSYSTEM_CATEGORIES: readonly EcosystemCategory[] = [
   {
     id: "sidechain-beachheads",
     heading: "Sidechain beachheads",
-    note: "Refuse-all doors until a later inbound spec. Never mixed into sat.",
+    note: "Optional gateways for bitcoin-denominated units only, never altcoins. Refuse-all until a later inbound spec, and never mixed into sat.",
   },
 ] as const;
 
@@ -474,6 +474,36 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "Sidechain beachhead behind refuse-all alpha door; do not mix L-BTC into core rail balance as sats.",
     note:
       "A listing does not authorize the connector. Shipped profiles do not list `liquid-beachhead`.",
+  },
+  {
+    id: "rootstock-beachhead",
+    category: "sidechain-beachheads",
+    name: "Rootstock beachhead",
+    tagline:
+      "Optional read-only gateway for rBTC on Rootstock, a merge-mined Bitcoin sidechain (`rootstock-beachhead`). Alpha `rootstock`, unit `rbtc` — never `sat`.",
+    status: "pre-alpha",
+    docsUrl:
+      "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "Rootstock ecosystem (varies)",
+    quayFit:
+      "Works like the Liquid door: one bitcoin-denominated unit, rBTC, and nothing else on Rootstock. Refuse-all until a later inbound spec. rBTC is pegged through the PowPeg federation, so it is never mixed into the core rail balance as sats.",
+    note:
+      "Bitcoin-denominated only, not an altcoin lane. A listing does not authorize the connector. Shipped profiles do not list `rootstock-beachhead`.",
+  },
+  {
+    id: "wbtc-eth-beachhead",
+    category: "sidechain-beachheads",
+    name: "Ethereum WBTC beachhead",
+    tagline:
+      "Optional read-only gateway for Wrapped Bitcoin (WBTC), a bitcoin-backed token on Ethereum (`wbtc-eth-beachhead`). Alpha `wbtc-eth`, unit `wbtc` — never `sat`.",
+    status: "pre-alpha",
+    docsUrl:
+      "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "WBTC ecosystem (varies)",
+    quayFit:
+      "Works like the Liquid door: one bitcoin-denominated unit, WBTC, never ETH or any other Ethereum token. Refuse-all until a later inbound spec. WBTC is held by custodians (BitGo and BiT Global), so it is never mixed into the core rail balance as sats.",
+    note:
+      "Bitcoin-denominated only, not an altcoin lane. A listing does not authorize the connector. Shipped profiles do not list `wbtc-eth-beachhead`.",
   },
   {
     id: "ark-beachhead",
