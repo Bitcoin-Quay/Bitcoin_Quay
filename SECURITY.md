@@ -7,7 +7,7 @@ Bitcoin Quay is a fork of [BTCDecoded/blvm](https://github.com/BTCDecoded/blvm).
 Do not open a public GitHub issue for a vulnerability in Quay-authored code.
 
 1. Use **GitHub private vulnerability reporting** on this repository:  
-   `https://github.com/gilrobertsiii/Bitcoin_Quay/security/advisories/new`
+   `https://github.com/Bitcoin-Quay/Bitcoin_Quay/security/advisories/new`
 2. If private reporting is unavailable, open a private channel with the repository owner listed on GitHub.
 
 Include the path (`quay/`, `mint/`, or `website/`), commit, and a minimal reproduction. `quay/` and `website/` do not custody keys. `mint/` holds keys for a lab mint on regtest or signet only. Nothing in this repository stores PAN or generates ACH files. Reports about custody being added outside `mint/`, about `mint/` accepting mainnet, or about PAN or ACH features being added are in scope as policy violations.

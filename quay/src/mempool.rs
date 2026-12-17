@@ -24,7 +24,7 @@ use crate::types::IntentRequest;
 pub const MEMPOOL_SPACE: &str = "mempool-space";
 
 /// First intelligence consumer of the enhanced mempool:
-/// [Anti-Fraud Circle](https://github.com/gilrobertsiii/anti-fraud-circle).
+/// [Anti-Fraud Circle](https://github.com/Bitcoin-Quay/anti-fraud-circle).
 ///
 /// `afc-node` already polls a Core-compatible mempool (`getrawmempool`,
 /// `getmempoolentry`) when registered coins move. Quay records the
