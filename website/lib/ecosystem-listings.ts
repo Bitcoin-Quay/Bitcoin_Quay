@@ -67,7 +67,7 @@ export const ECOSYSTEM_CATEGORIES: readonly EcosystemCategory[] = [
   },
   {
     id: "sidechain-beachheads",
-    heading: "Sidechain beachheads",
+    heading: "Sidechains & BTC Adjacent Gateways",
     note: "Optional gateways for bitcoin-denominated units only, never altcoins. Refuse-all until a later inbound spec, and never mixed into sat.",
   },
 ] as const;
@@ -482,6 +482,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
     tagline:
       "Optional read-only gateway for rBTC on Rootstock, a merge-mined Bitcoin sidechain (`rootstock-beachhead`). Alpha `rootstock`, unit `rbtc` — never `sat`.",
     status: "pre-alpha",
+    websiteUrl: "https://rootstock.io/",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Rootstock ecosystem (varies)",
@@ -497,6 +498,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
     tagline:
       "Optional read-only gateway for Wrapped Bitcoin (WBTC), a bitcoin-backed token on Ethereum (`wbtc-eth-beachhead`). Alpha `wbtc-eth`, unit `wbtc` — never `sat`.",
     status: "pre-alpha",
+    websiteUrl: "https://wbtc.network/",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "WBTC ecosystem (varies)",
