@@ -42,7 +42,7 @@ Canonical: ${absoluteUrl("/")}
 # - Open-source MIT compliance fork of BTCDecoded/blvm (The Bitcoin Commons)
 # - Primary geographic regulatory context: United States (national/federal/state/local)
 # - First target sector: Credit Unions and CDFIs (live testers ready)
-# - Public MIT repository: https://github.com/gilrobertsiii/Bitcoin_Quay
+# - Public MIT repository: https://github.com/Bitcoin-Quay/Bitcoin_Quay
 # - mint/ holds keys for the lab mint (regtest/signet only); quay/ and website/ do not
 # - Control design only: NO SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP, or CMMC certification claims
 # - Refuses key custody, freeform wallet send, PAN storage, and ACH file generation

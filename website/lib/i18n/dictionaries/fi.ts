@@ -780,7 +780,7 @@ export const fiDictionary: SiteDictionary = {
       },
       {
         "question": "Miten kehittäjät tai vaatimustenmukaisuuden tarkistajat voivat vaikuttaa juuri nyt?",
-        "answer": "Clone https://github.com/gilrobertsiii/Bitcoin_Quay (MIT license), read CONTRIBUTING.md, and open pull requests against main. Start with quay/ tests (`cargo test --manifest-path quay/Cargo.toml`) or docs. Credit-union profiles are still maturing with live testers—expect review on control-design changes."
+        "answer": "Clone https://github.com/Bitcoin-Quay/Bitcoin_Quay (MIT license), read CONTRIBUTING.md, and open pull requests against main. Start with quay/ tests (`cargo test --manifest-path quay/Cargo.toml`) or docs. Credit-union profiles are still maturing with live testers—expect review on control-design changes."
       },
       {
         "question": "Mihin tietoturva-aukoista tulee ilmoittaa?",
