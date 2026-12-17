@@ -1630,7 +1630,9 @@ jobs:
   teardown:
     name: Teardown (cleanup runner disk)
     runs-on: [self-hosted, Linux, X64, builds]
-    if: always()
+    # Same repository gate as setup: on this fork every other job is skipped, and
+    # an ungated always() job sat queued for a self-hosted runner until it was cancelled.
+    if: always() && github.repository == 'BTCDecoded/blvm'
     needs:
       - setup
       - test

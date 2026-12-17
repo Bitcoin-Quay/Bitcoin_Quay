@@ -112,7 +112,7 @@
   "Citizen PII kept out of log",
   "Civil Government",
   "Clinics and hospital systems need billing and vendor controls that never touch protected health information while staying easy to audit.",
-  "Clone https://github.com/gilrobertsiii/Bitcoin_Quay (MIT license), read CONTRIBUTING.md, and open pull requests against main. Start with quay/ tests (`cargo test --manifest-path quay/Cargo.toml`) or docs. Credit-union profiles are still maturing with live testers—expect review on control-design changes.",
+  "Clone https://github.com/Bitcoin-Quay/Bitcoin_Quay (MIT license), read CONTRIBUTING.md, and open pull requests against main. Start with quay/ tests (`cargo test --manifest-path quay/Cargo.toml`) or docs. Credit-union profiles are still maturing with live testers—expect review on control-design changes.",
   "Closed-source compliance tools force risk officers and examiners to trust a vendor's claims without checking the code. Open-source controls let any engineer, board member, or auditor read the exact Rust logic, run the tests, and verify that dual control and allowlists cannot be silently bypassed.",
   "CMMC control crosswalk",
   "Common questions",

@@ -13,7 +13,7 @@ The two lanes are different connectors so they can be staffed and allowlisted ap
 
 `mempool-space` is a private instance of [The Mempool Open Source Project](https://github.com/mempool/mempool) (AGPL-3.0-or-later). It is the **enhanced mempool**: a watch-only view of the credit union's own node for intelligence work. Public `https://mempool.space` is not this connector.
 
-`anti-fraud-circle` is the first consumer. [Anti-Fraud Circle](https://github.com/gilrobertsiii/anti-fraud-circle) already watches a Core-compatible mempool (`getrawmempool` / `getmempoolentry`) when registered coins move. Later intelligence tasks append another kebab-case name to `INTELLIGENCE_TASKS` the same way. They still attach at `mempool-space`, not at the mint explorer.
+`anti-fraud-circle` is the first consumer. [Anti-Fraud Circle](https://github.com/Bitcoin-Quay/anti-fraud-circle) already watches a Core-compatible mempool (`getrawmempool` / `getmempoolentry`) when registered coins move. Later intelligence tasks append another kebab-case name to `INTELLIGENCE_TASKS` the same way. They still attach at `mempool-space`, not at the mint explorer.
 
 An intelligence intent cannot carry `sink_class`, `device_class`, or `script_pointer`. Those fields would leak mint or mining scripts into a lane other employees can enroll.
 

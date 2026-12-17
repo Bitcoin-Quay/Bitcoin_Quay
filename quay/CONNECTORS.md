@@ -208,7 +208,7 @@ Desk treasury moves already land in the **node mempool**. Confirmed watchers sti
 | Connector | Product | Attach at |
 |-----------|---------|-----------|
 | `mempool-space` | Self-hosted Mempool (intelligence) | Watch-only REST on loopback or a private network. No till, vault, or mining scripts. |
-| `anti-fraud-circle` | [Anti-Fraud Circle](https://github.com/gilrobertsiii/anti-fraud-circle) | Consumes the intelligence mempool. Further tasks append to `INTELLIGENCE_TASKS`. |
+| `anti-fraud-circle` | [Anti-Fraud Circle](https://github.com/Bitcoin-Quay/anti-fraud-circle) | Consumes the intelligence mempool. Further tasks append to `INTELLIGENCE_TASKS`. |
 
 Public `https://mempool.space` is **not** this connector. Querying it with watch-only addresses would send them off-premises.
 
