@@ -37,38 +37,38 @@ export type EcosystemListing = {
 export const ECOSYSTEM_CATEGORIES: readonly EcosystemCategory[] = [
   {
     id: "mint-and-core",
-    heading: "Mint and core",
-    note: "Where the books live. Settlement is still a door on that same desk.",
+    heading: "Mint and core banking",
+    note: "The institution’s internal ledger and its link to core banking.",
   },
   {
     id: "member-wallets",
     heading: "Member wallets",
-    note: "Bring-your-own Lightning, a CU-shipped app, or on-chain inbound.",
+    note: "These planned payment options let members keep their wallet keys on their own devices.",
   },
   {
     id: "settlement-desks",
-    heading: "Settlement desks",
-    note: "Who issues the receive invoice. Credit is from the member wallet that pays it.",
+    heading: "Settlement",
+    note: "The software that creates the invoice a member pays.",
   },
   {
     id: "treasury-vaults",
     heading: "Treasury vaults",
-    note: "For institutional reserve. Not member wallets. Not Lightning inbound.",
+    note: "For the institution’s own reserves.",
   },
   {
     id: "intelligence",
-    heading: "Intelligence",
-    note: "Watch-only. Not till, vault, or mining scripts on this overlay.",
+    heading: "Monitoring",
+    note: "Watch-only tools the institution would run privately.",
   },
   {
     id: "node-and-mining",
     heading: "Node and mining",
-    note: "Commons policy and desk-scale mining literacy.",
+    note: "Node modules and small-scale mining.",
   },
   {
     id: "sidechain-beachheads",
-    heading: "Sidechain beachheads",
-    note: "Refuse-all doors until a later inbound spec. Never mixed into sat.",
+    heading: "Sidechains & BTC-Adjacent Gateways",
+    note: "Optional gateways for bitcoin-denominated assets only. These gateways are currently disabled. Future support would allow institutions to accept these assets through the mint while keeping each balance separate from native bitcoin. No altcoins.",
   },
 ] as const;
 
@@ -77,25 +77,25 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
   {
     id: "quay-enclosed-mint",
     category: "mint-and-core",
-    name: "Enclosed Mint Sidecar",
+    name: "Quay lab mint",
     tagline:
-      "Desk-only Cashu mint (CDK) as an institutional position ledger behind enclosure gates to Lightning, on-chain, and vault doors — members see balances only in core banking. Lab software on regtest/signet.",
+      "A Cashu mint for testing an institution’s internal ledger on regtest and signet. In the proposed setup, members would see their balances in their usual banking app.",
     status: "pre-alpha",
     githubUrl: "https://github.com/Bitcoin-Quay/Bitcoin_Quay/tree/main/mint",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/mint/README.md",
     license: "MIT",
     quayFit:
-      "mint/quay-mintd runs beside the node: each quote binds to a Quay operation id; treasury on-chain moves, vault refills, keyset rotation, and issuance halt/resume require approved intents. Keys live only in mint/ on regtest/signet.",
+      "Quay links each quote to a request and records two-person approval for treasury transfers, vault refills, key rotation and changes to issuance.",
     note:
-      "Also ships mint-vault (BitVault B-SSL and descriptor vault-gate), mint-auditor, and mint-lab. Not for production member data.",
+      "The lab uses test keys on regtest and signet only.",
   },
   {
     id: "galoy",
     category: "mint-and-core",
     name: "Galoy",
     tagline:
-      "Software-native banking core and public stack (Cala, Bria, and related repos). Bitcoin Quay's information-sharing beachhead uses the shipped `core-query` connector with Galoy as a preferred totals producer — not a Lightning rail, not custody, not ACH.",
+      "Banking software that can provide a summary report for checking the mint’s books.",
     status: "evaluation",
     githubUrl: "https://github.com/GaloyMoney",
     websiteUrl: "https://galoy.io",
@@ -103,16 +103,16 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Proprietary core; Apache-2.0 / MPL-2.0 public stack",
     quayFit:
-      "Beachhead only: read-only `CoreTotals` JSON (four fields, no members) via `mint-auditor --core-totals`, plus dual-controlled `integration` intents on `core-query` with Galoy's vendor decision id. Works for credit unions already on Galoy or on another core using the same schema. Not a payment loop.",
+      "Quay can compare totals from a read-only report with the mint’s records. The report contains no member identifiers.",
     note:
-      "A listing here does not add a connector (`core-query` is already on shipped profiles). This repository does not vendor Galoy's closed core. Galoy's ISO 27001 claim stays theirs; Quay profiles remain control design only.",
+      "Galoy’s certifications apply to Galoy alone.",
   },
   {
     id: "zeus-ln",
     category: "member-wallets",
     name: "ZEUS Wallet",
     tagline:
-      "Open-source self-custodial Bitcoin and Lightning wallet. First reserved bring-your-own name (`zeus-ln`) for members who already hold a wallet — attaches to the mint Lightning door over BOLT11, not the Cashu API. The credit union member app shows only the core rail balance.",
+      "An open-source wallet for Bitcoin and Lightning.",
     status: "pre-alpha",
     githubUrl: "https://github.com/ZeusLN/zeus",
     websiteUrl: "https://zeusln.com",
@@ -120,16 +120,14 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "AGPL-3.0-or-later",
     quayFit:
-      "Future connector: first name in a BYO Lightning catalog. Members keep ZEUS (and later other Lightning wallets) on their device. The credit union's existing member app shows the core rail balance only — not wallet capabilities. Payments still go through core operation ids; the Lightning desk holds the mint notes. Shipped profiles do not list `zeus-ln`. Altcoin wallets are a later lane.",
-    note:
-      "A listing here does not authorize the connector on shipped profiles. A lab sidecar exists on `credit-union-mint-byow.toml` for regtest/signet `mint-lab` (Zeus, LNURL, and other BYO wallet toggles). The Cashu API stays desk-only.",
+      "Members would pay a credit union’s Lightning invoice directly from ZEUS.",
   },
   {
     id: "blixt-ln",
     category: "member-wallets",
     name: "Blixt Wallet",
     tagline:
-      "Self-custodial Lightning wallet with embedded LND and Neutrino. Reserved BYO name (`blixt-ln`) — same mint BOLT11 as other cards, separate allowlist toggle. No NWC.",
+      "A self-custodial Lightning wallet with a built-in node.",
     status: "pre-alpha",
     githubUrl: "https://github.com/hsjoberg/blixt-wallet",
     websiteUrl: "https://blixtwallet.github.io",
@@ -137,32 +135,32 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
     quayFit:
-      "Future connector: pays BOLT11 and LNURL-pay at the mint Lightning door. Shipped profiles do not list `blixt-ln`.",
+      "Members could pay an invoice or use an LNURL payment link.",
     note:
-      "A listing here does not authorize the connector. Shipped profiles do not list this name.",
+      "Blixt runs LND on the member’s device.",
   },
   {
     id: "alby",
     category: "member-wallets",
     name: "Alby Hub",
     tagline:
-      "Self-custodial Lightning hub for members who run Alby. Reserved name (`alby`) for the same enclosed mint BOLT11 receive path.",
+      "A Lightning hub for members who manage their own keys.",
     status: "pre-alpha",
     githubUrl: "https://github.com/getAlby/hub",
     websiteUrl: "https://getalby.com",
     docsUrl: "https://guides.getalby.com/user-guide/alby-hub",
     license: "Apache-2.0",
     quayFit:
-      "Future BYO connector; LNURL and BOLT11 at `ldk-lightning`. Not mixed with `zeus-ln` or NWC fallback.",
+      "Members could pay invoices directly from their own hub.",
     note:
-      "A listing here does not authorize the connector. Shipped profiles do not list `alby`.",
+      "The proposed connection also supports LNURL payment links.",
   },
   {
     id: "phoenix",
     category: "member-wallets",
     name: "Phoenix",
     tagline:
-      "ACINQ self-custodial lightning-kmp wallet. Reserved BYO name (`phoenix`) — not phoenixd server HTTP.",
+      "A self-custodial Lightning wallet from ACINQ.",
     status: "pre-alpha",
     githubUrl: "https://github.com/ACINQ/phoenix",
     websiteUrl: "https://phoenix.acinq.co",
@@ -170,47 +168,47 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Apache-2.0",
     quayFit:
-      "Future connector: BOLT11, LNURL-pay, trampoline routing; evidence may record ACINQ last hop — not member identity.",
+      "Members could pay invoices or use LNURL payment links.",
     note:
-      "phoenixd is settlement-adjacent, not this card. Shipped profiles do not list `phoenix`.",
+      "The payment record could identify ACINQ as the last routing service while omitting the member’s identity.",
   },
   {
     id: "eclair-mobile",
     category: "member-wallets",
     name: "Eclair Mobile",
     tagline:
-      "ACINQ self-custodial Android Lightning node. Reserved sunset catalog row (`eclair-mobile`) — BOLT11 only, no LNURL.",
+      "An older Android Lightning wallet from ACINQ.",
     status: "pre-alpha",
     githubUrl: "https://github.com/ACINQ/eclair-mobile",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Apache-2.0",
     quayFit:
-      "Future connector for legacy members; raw invoice pay only. Repository archived — catalog for support, not growth.",
+      "The proposed support for existing users covers Lightning invoices only.",
     note:
-      "End-of-life wallet. A listing does not authorize the connector. Shipped profiles do not list `eclair-mobile`.",
+      "ACINQ has archived this project. The wallet has reached end of life.",
   },
   {
     id: "nwc-lightning",
     category: "member-wallets",
-    name: "Wallet not listed? (NWC)",
+    name: "Other wallets with Nostr Wallet Connect",
     tagline:
-      "NIP-47 Lightning pay for wallets without a catalog card. Reserved toggle (`nwc-lightning`) — never a silent fallback.",
+      "Nostr Wallet Connect (NWC) lets compatible wallets pay Lightning invoices.",
     status: "pre-alpha",
     websiteUrl: "https://docs.nwc.dev",
     docsUrl: "https://nips.nostr.com/47",
     license: "Public domain (NIP-47)",
     quayFit:
-      "Future connector: member-side `pay_invoice` of the mint BOLT11. Quay must not store NWC connection strings.",
+      "Members would choose this option explicitly and keep the wallet connection string outside Quay.",
     note:
-      "Not authorization. Listed cards like `zeus-ln` do not fall back to NWC. Shipped profiles do not list `nwc-lightning`.",
+      "Quay would never switch to NWC automatically.",
   },
   {
     id: "breez-sdk",
     category: "member-wallets",
     name: "Breez SDK (Spark)",
     tagline:
-      "Integrator SDK for a CU-controlled member app. Reserved name (`breez-sdk`) — Spark path, not Greenlight or Liquid mix-in.",
+      "A toolkit for building a credit union’s own Lightning app using Spark.",
     status: "pre-alpha",
     githubUrl: "https://github.com/breez/spark-sdk",
     websiteUrl: "https://sdk-doc-spark.breez.technology",
@@ -218,16 +216,14 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
     quayFit:
-      "Future connector only if the credit union ships an embedded non-custodial app. Keys stay on the member device.",
-    note:
-      "Liquid / sidechain inbound uses `liquid-beachhead`, not `sat`. Shipped profiles do not list `breez-sdk`.",
+      "The proposed app would keep signing keys on the member’s device.",
   },
   {
     id: "seedsigner",
     category: "member-wallets",
     name: "SeedSigner",
     tagline:
-      "Airgapped PSBT signer for member on-chain pays into settlement. Reserved on-chain BYO flavor (`seedsigner`).",
+      "An air-gapped hardware signer for on-chain Bitcoin payments.",
     status: "pre-alpha",
     githubUrl: "https://github.com/SeedSigner/seedsigner",
     websiteUrl: "https://seedsigner.com",
@@ -235,47 +231,31 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
     quayFit:
-      "On-chain inbound with UTXO veto — not Lightning BOLT11 attribution. Quay never holds seeds, WIF, or SeedQR.",
+      "Members could sign payments to the credit union offline without sharing their keys.",
     note:
-      "Brain-wallet passphrases are refused. Shipped profiles do not list `seedsigner`.",
+      "The proposed design rejects brain-wallet passphrases. Keep recovery phrases private.",
   },
   {
     id: "address-watch",
     category: "member-wallets",
     name: "Address watch",
     tagline:
-      "Read-only catch-all for paper wallets and non-catalog on-chain sends. Reserved id (`address-watch`).",
+      "A way to check incoming Bitcoin payments using public information.",
     status: "pre-alpha",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
-    license: "N/A (Quay pattern)",
+    license: "Part of Quay",
     quayFit:
-      "Public address or descriptor watch → UTXO veto → core credit. Unknown Lightning pays do not map here.",
+      "The proposed tool would watch a public address and check each payment before the banking system credits the member.",
     note:
-      "Never ingest private keys or brain wallets. Shipped profiles do not list `address-watch`.",
-  },
-  {
-    id: "settlement-mint",
-    category: "settlement-desks",
-    name: "Settlement: enclosed mint",
-    tagline:
-      "Catalog name for the default Lightning inbound role — existing `ldk-lightning` / `cdk-mint` doors.",
-    status: "pre-alpha",
-    githubUrl: "https://github.com/Bitcoin-Quay/Bitcoin_Quay/tree/main/mint",
-    docsUrl:
-      "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/mint/README.md",
-    license: "MIT",
-    quayFit:
-      "`settlement-mint` labels who issues the receive invoice in control design; not a second mint binary.",
-    note:
-      "Shipped profiles already use `ldk-lightning` on the mint desk. This id is reserved for documentation parity.",
+      "It would use a public address or descriptor, with private keys kept offline or in the sender’s wallet.",
   },
   {
     id: "settlement-btcpay",
     category: "settlement-desks",
-    name: "Settlement: BTCPay Server",
+    name: "BTCPay Server",
     tagline:
-      "Greenfield store invoices as an alternate settlement plugin (`settlement-btcpay`).",
+      "A payment server that can issue invoices for a store.",
     status: "pre-alpha",
     githubUrl: "https://github.com/btcpayserver/btcpayserver",
     websiteUrl: "https://docs.btcpayserver.org",
@@ -283,76 +263,76 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
     quayFit:
-      "Future sidecar: one invoice per operation id, webhook evidence — keys on operator host, not in Quay.",
-    note: "Shipped profiles do not list `settlement-btcpay`.",
+      "The proposed connection would link each invoice to one operation and record payment notifications.",
+    note: "The operator would keep the keys on its own server.",
   },
   {
     id: "settlement-lnd",
     category: "settlement-desks",
-    name: "Settlement: LND",
+    name: "LND",
     tagline:
-      "Credit-union-operated LND node as inbound settlement (`settlement-lnd`).",
+      "A Lightning node the credit union runs itself.",
     status: "pre-alpha",
     websiteUrl: "https://docs.lightning.engineering",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT (LND)",
     quayFit:
-      "Future plugin: CU node issues BOLT11; channel screening separate from BYO wallet ids.",
-    note: "Not Zeus remote control. Shipped profiles do not list `settlement-lnd`.",
+      "The proposed connection would let the credit union issue Lightning invoices through LND.",
+    note: "The credit union would review payment channels separately from member wallets.",
   },
   {
     id: "settlement-cln",
     category: "settlement-desks",
-    name: "Settlement: Core Lightning",
+    name: "Core Lightning",
     tagline:
-      "Credit-union-operated Core Lightning node (`settlement-cln`).",
+      "Software for running a Lightning node at the credit union.",
     status: "pre-alpha",
     websiteUrl: "https://docs.corelightning.org",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
-    quayFit: "Future settlement adapter with operation-id invoice labels.",
-    note: "Shipped profiles do not list `settlement-cln`.",
+    quayFit: "The proposed connection would label invoices with the corresponding operation ID.",
+    note: "Staff could then trace an invoice back to the original request.",
   },
   {
     id: "settlement-galoy",
     category: "settlement-desks",
-    name: "Settlement: Galoy",
+    name: "Galoy invoices",
     tagline:
-      "Reserved Galoy BOLT11 receive plugin (`settlement-galoy`) — distinct from `core-query` totals beachhead.",
+      "An option under consideration for issuing Lightning invoices through Galoy.",
     status: "pre-alpha",
     githubUrl: "https://github.com/GaloyMoney",
     websiteUrl: "https://galoy.io",
     docsUrl: "https://dev.blink.sv",
     license: "Mixed (see Galoy repos)",
     quayFit:
-      "Held until the CU picks self-host vs hosted Blink vs 2026 core and `externalId` rules are known.",
+      "Support would depend on the credit union’s Galoy setup.",
     note:
-      "Does not add a connector to shipped profiles. Not the same as listing Galoy for `core-query`.",
+      "The existing read-only totals report cannot issue invoices.",
   },
   {
     id: "lnurl-gateway",
     category: "settlement-desks",
     name: "LNURL gateway",
     tagline:
-      "Optional LUD-06 / Lightning Address locator in front of the same mint invoice. Reserved protocol glue (`lnurl-gateway`).",
+      "A way to open a Lightning invoice from a payment link.",
     status: "pre-alpha",
     githubUrl: "https://github.com/lnurl/luds",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Community specs (LUDs)",
     quayFit:
-      "Future sidecar: unique callback per core operation id (`minSendable == maxSendable`). Eclair Mobile still uses raw BOLT11.",
+      "The planned gateway would give each payment its own Lightning Address link.",
     note:
-      "Not a wallet. A listing does not authorize the connector.",
+      "The link would specify the exact invoice amount.",
   },
   {
     id: "pqsb-vault",
     category: "treasury-vaults",
     name: "Espresso PQSB",
     tagline:
-      "Open-source one-time SegWit P2WSH locks from Espresso Systems. First reserved future vault (`pqsb-vault`) for institutional reserve — not a member wallet, not Lightning, not PQSB-legacy. Unaudited research.",
+      "Experimental one-time locks for Bitcoin reserves from Espresso Systems.",
     status: "pre-alpha",
     githubUrl: "https://github.com/EspressoSystems/pqsb",
     websiteUrl: "https://www.espressosys.com",
@@ -360,47 +340,47 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
     quayFit:
-      "Future vault connector: first name in a reserve-lock catalog, separate from BYO wallets. Treasury moves name `vault-pqsb`; the mint maps that to the next unused public lock. Dual control stays on the Quay ledger. Spends stay refused until a later activation. Shipped profiles do not list `pqsb-vault`. SegWit P2WSH pins only.",
+      "The proposed design would require two approvals to move reserves to the next unused lock.",
     note:
-      "A listing here does not authorize the connector. Quay does not vendor the solver or plaintext lock files. This is not a quantum attestation. Lab mint remains on regtest/signet.",
+      "Unaudited research. Spending is disabled.",
   },
   {
     id: "psbt-multisig",
     category: "treasury-vaults",
-    name: "PSBT multisig coordinators",
+    name: "Treasury multisig",
     tagline:
-      "Sparrow / Specter treasury PSBT flow through `vault-gate`. Reserved vault id (`psbt-multisig`).",
+      "Sparrow and Specter help coordinate Bitcoin transactions that need several signatures.",
     status: "pre-alpha",
     websiteUrl: "https://sparrowwallet.com/docs",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Coordinator apps (varies)",
     quayFit:
-      "Future `FUTURE_VAULTS` entry — named destinations only, no embedded Sparrow GUI.",
-    note: "Shipped profiles do not list `psbt-multisig`.",
+      "The planned connection would require two people in Quay to approve a transfer to a named destination.",
+    note: "The treasury team would collect signatures separately in Sparrow or Specter.",
   },
   {
     id: "mempool-overlay",
     category: "intelligence",
-    name: "Mempool overlay",
+    name: "Private transaction monitoring",
     tagline:
-      "Separate Quay addition: a shared intelligence mempool other tasks can attach to, plus a mint-desk explorer that is not general employee access. Not a mint product, not a broadcast path, not public mempool.space.",
+      "A proposed way for several tools to check unconfirmed transactions on the institution’s own server.",
     status: "pre-alpha",
     githubUrl: "https://github.com/Bitcoin-Quay/Bitcoin_Quay/tree/main/quay",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/MEMPOOL.md",
     license: "MIT",
     quayFit:
-      "Lives in the quay/ crate: `mempool-space` and `anti-fraud-circle` on the intelligence lane (Checker may enroll; no till or vault scripts); `mint-explorer` only on mint-door profiles, Compliance-only. Shipped profiles do not list these names. Confirmed ScriptWatcher and auditor balances ignore mempool.",
+      "The shared service would exclude mint, vault and mining addresses.",
     note:
-      "A listing here does not authorize the connectors. No sidecar ships in this tree.",
+      "Only confirmed transactions would count toward audited balances.",
   },
   {
     id: "mempool-space",
     category: "intelligence",
     name: "Mempool (self-hosted explorer)",
     tagline:
-      "Open-source Bitcoin explorer and mempool visualizer. First reserved intelligence mempool (`mempool-space`): a private instance other tasks — Anti-Fraud Circle first — can attach to. Not the mint desk explorer, not public mempool.space, not a wallet, not a broadcast path.",
+      "An open-source explorer for Bitcoin blocks and unconfirmed transactions.",
     status: "pre-alpha",
     githubUrl: "https://github.com/mempool/mempool",
     websiteUrl: "https://mempool.space",
@@ -408,32 +388,32 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/MEMPOOL.md",
     license: "AGPL-3.0-or-later",
     quayFit:
-      "Future connector: shared intelligence overlay, separate from the enclosed mint. Till, vault, and mining scripts stay off this instance so it is not general employee access to mint UTXOs. The mint desk uses `mint-explorer` instead. Confirmed ScriptWatcher and auditor balances ignore mempool. Shipped profiles do not list `mempool-space`. Mempool Wallet, if enrolled later, would be a BYO wallet name.",
+      "The planned connection would let staff inspect activity privately, apart from the mint’s own explorer.",
     note:
-      "A listing here does not authorize the connector. No sidecar ships in this tree. Do not query the public mempool.space API with till or vault scripts.",
+      "The institution would run its own private Bitcoin explorer, so its addresses and transaction lookups never reach public block explorers.",
   },
   {
     id: "anti-fraud-circle",
     category: "intelligence",
     name: "Anti-Fraud Circle",
     tagline:
-      "Opt-in coordination when registered coins are swept — separate processes, Core-compatible RPC, evidence exports. Not insurance.",
+      "Institutions and miners can opt in to test how they would respond to a suspected unauthorized spend of registered bitcoin.",
     status: "pre-alpha",
     githubUrl: "https://github.com/Bitcoin-Quay/anti-fraud-circle",
     docsUrl:
       "https://github.com/Bitcoin-Quay/anti-fraud-circle/blob/main/docs/TESTING.md",
     license: "MIT OR Apache-2.0",
     quayFit:
-      "Runs beside the node (like blvm-payment). First intelligence task on the enhanced mempool overlay (`anti-fraud-circle` consumes `mempool-space`). Future Quay connector; regtest/signet only today. Does not receive mint till or vault scripts.",
+      "In the demo, an institution can send an alert with a proposed recovery transaction. The miner’s software attempts to broadcast that transaction and give it priority on its own node. The planned Quay connection would exclude mint and vault addresses.",
     note:
-      "Enable GitHub Pages on the repo if you want a dedicated docs URL on this card.",
+      "Experimental. Regtest and signet only. No insurance or guarantee of recovery.",
   },
   {
     id: "blvm-selective-sync",
     category: "node-and-mining",
     name: "BLVM Selective Sync",
     tagline:
-      "Commons module: registry-driven policy for IBD witness/OP_RETURN strip, P2P serve denylists, and on-demand GetData — payloads you flag are not kept on disk.",
+      "Operators choose which data the node stores and shares with peers.",
     status: "production",
     githubUrl: "https://github.com/BTCDecoded/blvm-selective-sync",
     websiteUrl: "https://btcdecoded.org",
@@ -441,54 +421,86 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/BTCDecoded/blvm-selective-sync/blob/main/docs/DESIGN.md",
     license: "MIT",
     quayFit:
-      "Listed in BTCDecoded/blvm registry/modules.json; loads like blvm-payment. Useful beside Quay when boards want minimal archival without forking the node kernel.",
+      "The module lets an institution limit local storage without changing the node’s core code.",
   },
   {
     id: "mining-harbor",
     category: "node-and-mining",
-    name: "Mining harbor",
+    name: "Small-scale mining",
     tagline:
-      "Quay overlay for desk-scale mining literacy: dual-controlled enrollments for Bitaxe-class hardware, Commons Pool membership, DATUM interop, and hosted-vendor linkage — with per-network device caps and coinbase sink pointers. Not a pool, not key custody, not hashrate for sale.",
+      "A way to try small miners such as Bitaxe with two-person approval for each device.",
     status: "alpha",
     githubUrl: "https://github.com/Bitcoin-Quay/Bitcoin_Quay/tree/main/quay",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/MINING.md",
     license: "MIT",
     quayFit:
-      "Lives in the quay/ crate: profile connectors mining-device, commons-pool, datum, and mining-vendor; [mining] caps; BYO, vault, or till script pointers in the evidence ledger. Operators wire upstream ckpool, Commons Pool, or DATUM separately.",
+      "Quay limits device counts by network. Operators configure their pool connection separately, using options such as Commons Pool or DATUM.",
     note:
-      "Credit-union profile defaults to zero mainnet Bitaxe devices; signet Commons Pool membership is the primary lab path today.",
+      "The credit union profile defaults to zero mainnet Bitaxe devices. The lab uses Commons Pool on signet.",
   },
   {
     id: "liquid-beachhead",
     category: "sidechain-beachheads",
-    name: "Liquid beachhead",
+    name: "Liquid (L-BTC)",
     tagline:
-      "Read-only Liquid L-BTC mint door stub (`liquid-beachhead`). Alpha `liquid`, unit `lbtc` — never `sat`.",
+      "L-BTC is the bitcoin-denominated asset on the Liquid sidechain. Its peg relies on the Liquid Federation.",
     status: "pre-alpha",
     websiteUrl: "https://docs.liquid.net",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Elements / Liquid ecosystem",
     quayFit:
-      "Sidechain beachhead behind refuse-all alpha door; do not mix L-BTC into core rail balance as sats.",
+      "Quay would track L-BTC separately from the institution’s bitcoin balance.",
     note:
-      "A listing does not authorize the connector. Shipped profiles do not list `liquid-beachhead`.",
+      "Incoming L-BTC payments are disabled.",
+  },
+  {
+    id: "rootstock-beachhead",
+    category: "sidechain-beachheads",
+    name: "Rootstock (rBTC)",
+    tagline:
+      "Rootstock is a Bitcoin sidechain. The peg between rBTC and bitcoin relies on the PowPeg federation.",
+    status: "pre-alpha",
+    websiteUrl: "https://rootstock.io/",
+    docsUrl:
+      "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "Rootstock ecosystem (varies)",
+    quayFit:
+      "For transfers to the credit union through this optional mint gateway, rBTC would be exchanged for native bitcoin. The credit union would hold that bitcoin in its vault.",
+    note:
+      "The gateway would accept only rBTC on Rootstock. Until the exchange, Quay would track rBTC separately from native bitcoin.",
+  },
+  {
+    id: "wbtc-eth-beachhead",
+    category: "sidechain-beachheads",
+    name: "Wrapped Bitcoin (WBTC)",
+    tagline:
+      "WBTC is a token on Ethereum backed by bitcoin held by custodians.",
+    status: "pre-alpha",
+    websiteUrl: "https://wbtc.network/",
+    docsUrl:
+      "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "WBTC ecosystem (varies)",
+    quayFit:
+      "For transfers to the credit union through this optional mint gateway, WBTC would be exchanged for native bitcoin. The credit union would hold that bitcoin in its vault.",
+    note:
+      "The gateway would accept WBTC only, not ETH or other Ethereum tokens. Until the exchange, Quay would track WBTC separately from native bitcoin.",
   },
   {
     id: "ark-beachhead",
     category: "sidechain-beachheads",
-    name: "Ark beachhead",
+    name: "Ark (planned)",
     tagline:
-      "Read-only Ark VTXO door stub (`ark-beachhead`). Alpha `ark`, unit `vtxo` — not mixable Bitcoin inbound.",
+      "A proposed gateway for Ark payments.",
     status: "pre-alpha",
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Ark ecosystem (varies)",
     quayFit:
-      "Catalog reserve for a later inbound spec; refuse-all door until contract is implemented.",
+      "The connection would stay off until the rules for receiving Ark payments are in place.",
     note:
-      "Does not credit `sat`. Shipped profiles do not list `ark-beachhead`.",
+      "Quay would track Ark balances separately.",
   },
 ] as const;
 

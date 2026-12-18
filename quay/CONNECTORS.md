@@ -55,7 +55,7 @@ Core conversion is out of scope for this beachhead. Ecosystem listings for Galoy
 
 Members who already have a self-custodial Lightning wallet can settle with a credit union **without depositing that wallet into the mint**. The mint still holds notes only at institutional desks. Member balances stay in core banking. Every Lightning movement still carries a core operation id.
 
-This lane is a **catalog**. ZEUS is the first reserved name. Many more Lightning wallets enroll the same way: another kebab-case connector, dual-controlled as an integration, kept off the Cashu API. Settlement is BOLT11 at the mint Lightning door, so the credit union member app does not change per wallet. Altcoin wallets are a later lane and are not named here.
+This lane is a **catalog**. ZEUS is the first reserved name. Many more Lightning wallets enroll the same way: another kebab-case connector, dual-controlled as an integration, kept off the Cashu API. Settlement is BOLT11 at the mint Lightning door, so the credit union member app does not change per wallet.
 
 ### Member surface
 
@@ -138,7 +138,7 @@ Source wallet ids (`zeus-ln`, …) stay separate from settlement ids. The member
 - Freeform send, NWC/LNDHub attached to mint LDK, or mainnet mint
 - Key custody in `quay/` or `website/`
 - PAN storage or ACH file generation
-- Altcoin / non-Bitcoin wallets (later lane, not specified here)
+- Altcoin / non-Bitcoin wallets
 
 ### Activation
 

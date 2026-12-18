@@ -2,9 +2,9 @@ import type { SiteDictionary } from "@/lib/i18n/types";
 
 export const ptDictionary: SiteDictionary = {
   "locale": "pt",
-  "siteTagline": "Controles de conformidade de código aberto para Bitcoin soberano atrás de muros institucionais.",
-  "description": "Bitcoin Quay é um fork de código aberto do nó Bitcoin Commons BLVM. Dá às indústrias de alta conformidade – começando pelas cooperativas de crédito e CDFIs – ​​os controlos abertos de que necessitam para gerir o Bitcoin soberanamente atrás das suas próprias paredes.",
-  "nonCertificationNotice": "Somente projeto de controle. Bitcoin Quay está em desenvolvimento ativo, não é para membros de produção ou dados de clientes e não é uma certificação SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP ou CMMC.",
+  "siteTagline": "Ferramentas de código aberto para instituições executarem seu próprio nó Bitcoin e mostrarem como ele funciona.",
+  "description": "O Bitcoin Quay ajuda as cooperativas de crédito e CDFIs a administrar seu próprio nó Bitcoin e registrar quem aprovou cada alteração. É de código aberto e construído no nó Bitcoin Commons BLVM.",
+  "nonCertificationNotice": "Bitcoin Quay está em desenvolvimento ativo. Não use dados de membros de produção ou de clientes. Quay fornece projetos de controle e não confere aprovação ou certificação regulatória.",
   "difficultyLabels": {
     "First": "Primeiro",
     "Moderate": "Moderado",
@@ -23,8 +23,8 @@ export const ptDictionary: SiteDictionary = {
       "breakdown": "Discriminação",
       "contact": "Contato"
     },
-    "footBrand": "MIT License. Independent compliance fork of BTCDecoded/blvm. Public on GitHub — contributions welcome.",
-    "footNotice": "Somente projeto de controle. Bitcoin Quay está em desenvolvimento ativo, não é para membros de produção ou dados de clientes e não é uma certificação SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP ou CMMC.",
+    "footBrand": "Construído em BTCDecoded/blvm com código de consenso inalterado. Licenciado pelo MIT. Fonte disponível no GitHub.",
+    "footNotice": "Bitcoin Quay está em desenvolvimento ativo. Não use dados de membros de produção ou de clientes. Quay fornece projetos de controle e não confere aprovação ou certificação regulatória.",
     "footLinks": {
       "industries": "Indústrias",
       "project": "Projeto",
@@ -50,18 +50,18 @@ export const ptDictionary: SiteDictionary = {
   "faqSection": {
     "kicker": "Perguntas e respostas",
     "defaultHeading": "Perguntas comuns",
-    "defaultIntro": "Respostas diretas em inglês simples, alinhadas com nossa documentação de design de controle."
+    "defaultIntro": "Perguntas sobre como funcionam os controles do Quay."
   },
   "routes": {
     "home": {
       "key": "home",
       "path": "/",
       "navLabel": "Lar",
-      "title": "Bitcoin Quay — Controles abertos para Bitcoin soberano",
-      "ogTitle": "Bitcoin atrás de muros institucionais – controles abertos para Bitcoin soberano",
-      "description": "Bitcoin Quay é um fork de código aberto do nó Bitcoin Commons BLVM. Dá às indústrias de alta conformidade – começando pelas cooperativas de crédito e CDFIs – ​​os controlos abertos de que necessitam para gerir o Bitcoin soberanamente atrás das suas próprias paredes.",
+      "title": "Bitcoin Quay | Execute seu próprio nó Bitcoin",
+      "ogTitle": "Execute seu próprio nó Bitcoin. Mostre como é executado.",
+      "description": "O Bitcoin Quay ajuda as cooperativas de crédito e CDFIs a administrar seu próprio nó Bitcoin e registrar quem aprovou cada alteração. É de código aberto e construído no nó Bitcoin Commons BLVM.",
       "keywords": [
-        "Cais Bitcoin",
+        "Bitcoin Quay",
         "conformidade soberana com Bitcoin",
         "Governança Bitcoin de código aberto",
         "Bitcoin atrás de muros institucionais",
@@ -78,20 +78,15 @@ export const ptDictionary: SiteDictionary = {
       "key": "industries",
       "path": "/industries",
       "navLabel": "Indústrias",
-      "title": "Indústrias e Certificações",
-      "ogTitle": "Nove setores de alta conformidade em um kernel Bitcoin aberto",
-      "description": "Explore os nove setores regulamentados alvos do Bitcoin Quay - começando com cooperativas de crédito e CDFIs - além de faixas de pedestres de controle para NCUA, SOC, FERPA, FinCEN, HIPAA, NERC CIP, FedRAMP e CMMC. Somente projeto de controle.",
+      "title": "Indústrias e Estruturas",
+      "ogTitle": "Como os controles do Bitcoin Quay se aplicam a nove setores",
+      "description": "Veja como o Bitcoin Quay mapeia os controles propostos para as estruturas do setor, começando com cooperativas de crédito e CDFIs.",
       "keywords": [
-        "Bitcoin para cooperativas de crédito",
-        "Infraestrutura CDFI Bitcoin",
-        "Evidência do exame NCUA Nó Bitcoin",
-        "governança Bitcoin sem fins lucrativos",
-        "fronteira educação FERPA Bitcoin",
-        "Controles de conformidade do MSB FinCEN Bitcoin",
-        "seguro bancário controle duplo Bitcoin",
-        "faixa de pedestres de controle de Bitcoin HIPAA de saúde",
-        "governança NERC CIP Bitcoin de energia",
-        "mapeamento de controle de Bitcoin do FedRAMP CMMC do governo"
+        "cooperativas de crédito",
+        "CDFIs",
+        "Controles de nós Bitcoin",
+        "NCUA",
+        "FFIEC"
       ],
       "sitemapPriority": 0.9,
       "changeFrequency": "monthly"
@@ -101,16 +96,14 @@ export const ptDictionary: SiteDictionary = {
       "path": "/project",
       "navLabel": "Projeto",
       "title": "O Projeto",
-      "ogTitle": "Por que o software Bitcoin de alta conformidade pertence ao aberto",
-      "description": "Why regulated Bitcoin controls should be open source, how the Bitcoin Quay repository tracks BTCDecoded/blvm under the MIT license, and how to contribute on GitHub.",
+      "ogTitle": "Por que Bitcoin Quay publica seu código e testa",
+      "description": "Por que os controles regulamentados do Bitcoin devem ser de código aberto, como o repositório Bitcoin Quay rastreia o BTCDecoded/blvm sob a licença do MIT e como contribuir no GitHub.",
       "keywords": [
-        "software de conformidade de código aberto",
-        "Caixa de conformidade Rust Bitcoin",
-        "Bifurcação Bitcoin Commons BLVM",
-        "código de log de auditoria de controle duplo",
-        "Conformidade com Bitcoin licenciada pelo MIT",
-        "evidência de exame financeiro de código aberto",
-        "contribuir para Bitcoin Quay"
+        "Bitcoin Quay",
+        "BLVM",
+        "Ferrugem",
+        "Bitcoin Comum",
+        "ferramentas de conformidade de código aberto"
       ],
       "sitemapPriority": 0.85,
       "changeFrequency": "monthly"
@@ -119,16 +112,15 @@ export const ptDictionary: SiteDictionary = {
       "key": "ecosystem",
       "path": "/ecosystem",
       "navLabel": "Ecosystem",
-      "title": "Ecosystem discovery directory",
-      "ogTitle": "Control-design lanes & core-query producers",
-      "description": "Curated directory grouped by control-design lanes — third-party tools and named core-query totals producers (including Galoy for the information-sharing beachhead). Discovery only — not the TOML integration allowlist or an endorsement.",
+      "title": "Ecosystem",
+      "ogTitle": "Carteiras Bitcoin, ferramentas de nó e outros projetos junto com Quay",
+      "description": "Explore carteiras Bitcoin, ferramentas Lightning e cofres em consideração para Quay. Uma listagem não é um endosso nem uma conexão ativa.",
       "keywords": [
-        "Bitcoin Quay ecosystem",
-        "core-query connector",
-        "Galoy core-query",
-        "credit union Bitcoin sidecars",
-        "BLVM compliance integrations",
-        "information sharing beachhead"
+        "Bitcoin Quay",
+        "Carteiras relâmpago",
+        "Cofres de Bitcoin",
+        "BLVM",
+        "Galo"
       ],
       "sitemapPriority": 0.75,
       "changeFrequency": "monthly"
@@ -138,17 +130,14 @@ export const ptDictionary: SiteDictionary = {
       "path": "/breakdown",
       "navLabel": "Discriminação",
       "title": "Análise completa",
-      "ogTitle": "Node, Profiles e SDK – análise técnica completa do Bitcoin Quay",
-      "description": "Análise arquitetônica completa do Bitcoin Quay: kernel do nó vs. perfis da indústria TOML vs. aplicativos SDK, classificações de dificuldade de nove setores, matriz de faixa de pedestres da estrutura, controles compartilhados, recusas duras e glossário.",
+      "ogTitle": "Como o nó, os perfis e os aplicativos do Bitcoin Quay funcionam juntos",
+      "description": "Explore a arquitetura do Quay, compare os controles propostos pelo setor com as estruturas de auditoria e veja o que os examinadores podem revisar.",
       "keywords": [
-        "verificador de fabricante Bitcoin governança",
-        "log de evidências somente anexado",
-        "Lista de permissões de integração Bitcoin",
-        "arquitetura SDK de perfis de nó",
-        "exportação de Bitcoin somente leitura do examinador",
-        "SOC 1 SOC 2 faixa de pedestres Bitcoin",
-        "camada de conformidade Bitcoin sem custódia",
-        "Processo de conformidade separado do BLVM"
+        "Bitcoin Quay",
+        "BLVM",
+        "aprovação de duas pessoas",
+        "registros de auditoria",
+        "perfis da indústria"
       ],
       "sitemapPriority": 0.9,
       "changeFrequency": "monthly"
@@ -158,245 +147,244 @@ export const ptDictionary: SiteDictionary = {
       "path": "/contact",
       "navLabel": "Contato",
       "title": "Contato",
-      "ogTitle": "Contact Bitcoin Quay — CU/CDFI updates and GitHub contributions",
-      "description": "Reach Bitcoin Quay by email for Credit Union and CDFI release updates or institutional briefings. Open-source contributions happen on GitHub. No form storage or member data.",
+      "ogTitle": "Contate Bitcoin Quay para atualizações ou contribuições",
+      "description": "Envie um e-mail para Bitcoin Quay para atualizações de lançamento de cooperativas de crédito e CDFI ou briefings institucionais. Os colaboradores podem encontrar o projeto no GitHub.",
       "keywords": [
-        "Atualizações de lançamento do Credit Union Bitcoin",
-        "Atualizações do piloto CDFI Bitcoin",
-        "Bitcoin Quay GitHub contribute",
-        "briefing institucional sobre Bitcoin",
-        "Contato Bitcoin Quay"
+        "Contato Bitcoin Quay",
+        "atualizações de lançamento de cooperativas de crédito",
+        "Atualizações de lançamento do CDFI",
+        "Bitcoin Quay GitHub",
+        "briefing institucional"
       ],
       "sitemapPriority": 0.6,
       "changeFrequency": "monthly"
     }
   },
   "constellation": {
-    "ariaLabel": "Visar setores de alta conformidade em ordem de implantação, começando com cooperativas de crédito e CDFIs",
-    "tag": "Constelação de lançamento",
-    "meta": "9 setores regulamentados · Testadores ao vivo nº 1 prontos",
-    "core": "BLVM + QUAY KERNEL",
-    "firstTierLabel": "Primeiro · testadores ao vivo"
+    "ariaLabel": "Implementação planejada por setor, começando pelas cooperativas de crédito e CDFIs",
+    "tag": "Ordem de lançamento",
+    "meta": "As cooperativas de crédito primeiro, oito setores a seguir",
+    "core": "BLVM + QUAY",
+    "firstTierLabel": "Primeiro perfil"
   },
   "lexicon": {
-    "sectionAriaLabel": "Cais — entrada de dicionário",
+    "sectionAriaLabel": "Entrada do dicionário para cais",
     "kicker": "Etimologia e significado",
     "headword": "quay",
     "pronunciationCue": "pronuncia-se \"qui\" (rima com \"qui\" de \"química\")",
     "partOfSpeech": "substantivo · marítimo",
     "originNote": "Kai francês antigo · cai celta",
     "senseMaritimeTag": "marítimo",
-    "senseMaritime": "Um cais sólido de pedra ou concreto construído ao longo de águas navegáveis ​​onde os navios atracam com segurança para carregar e descarregar.",
-    "senseInstitutionalTag": "Cais Bitcoin",
-    "senseInstitutional": "A sólida aterrissagem de conformidade onde instituições regulamentadas atracam na rede Bitcoin aberta com segurança atrás de seus próprios muros.",
-    "caption": "O mar aberto permanece rio acima no The Bitcoin Commons (BTCDecoded/blvm); o cais é a parede do porto inspecionável que seu conselho e examinadores podem verificar.",
-    "institutionalDescription": "A sólida aterrissagem de conformidade onde instituições regulamentadas atracam na rede Bitcoin aberta com segurança atrás de seus próprios muros."
+    "senseMaritime": "Um cais junto à água onde os barcos atracam para carregar e descarregar.",
+    "senseInstitutionalTag": "Bitcoin Quay",
+    "senseInstitutional": "Onde uma instituição se conecta ao Bitcoin em seu próprio hardware.",
+    "caption": "O mar aberto é o Bitcoin. O cais é a parte que sua banca e examinadores podem inspecionar.",
+    "institutionalDescription": "Onde uma instituição se conecta ao Bitcoin em seu próprio hardware."
   },
   "home": {
     "hero": {
-      "kicker": "Conformidade de código aberto para Bitcoin soberano",
-      "title": "Bitcoin atrás de muros institucionais.",
-      "subtitle": "Controles abertos para os setores de maior conformidade do mundo.",
-      "catchphrase": "Estamos conectando o Bitcoin a cooperativas de crédito, hospitais, serviços públicos e instituições públicas, fornecendo-lhes ferramentas gratuitas e inspecionáveis ​​para executá-lo por conta própria – sem entregar as chaves ou a trilha de auditoria a um fornecedor fechado.",
-      "ctaUsersLabel": "Explore setores e certificações",
+      "kicker": "Software de código aberto",
+      "title": "Por que construímos o Quay",
+      "subtitle": "Sua instituição administra o nó e mantém o registro.",
+      "catchphrase": "Construímos o Quay para que as próprias instituições possam verificar as transações de Bitcoin. Seus controles cobrem as decisões da equipe sobre o nó. Os membros que usam carteiras de autocustódia mantêm suas próprias chaves. A cooperativa de crédito gerencia saldos em seu livro-razão interno. A camada de controle do Quay nunca contém chaves privadas.",
+      "ctaUsersLabel": "Veja setores e enquadramentos",
       "ctaContributorsLabel": "Explorar o projeto"
     },
     "helloWorld": {
-      "kicker": "Olá mundo",
-      "heading": "Por que o software de alta conformidade deveria ser de código aberto?",
+      "kicker": "Por que código aberto",
+      "heading": "Quem verifica as regras de aprovação?",
       "paragraphs": [
-        "Neste momento, se uma cooperativa de crédito, um hospital ou uma prefeitura quiserem tocar no Bitcoin, eles enfrentarão uma difícil troca. Eles ficam à margem ou assinam um contrato com um fornecedor de código fechado e dizem ao examinador: 'Confie em nós, o fornecedor cuida disso.'",
-        "Os examinadores odeiam caixas pretas. Quando as regras estão ocultas dentro de software proprietário, ninguém – nem o responsável pelo risco, nem o auditor, nem o público – pode verificar como as aprovações realmente funcionam ou provar que uma única pessoa não poderia contorná-las.",
-        "Bitcoin Quay inverte esse modelo. Cada controle de conformidade (aprovação dupla, registros de evidências somente anexados e listas de permissões de conexão rigorosas) reside em código-fonte aberto simples e legível. Não vendemos uma assinatura SaaS; estamos construindo uma ponte de bem público para que instituições regulamentadas possam operar o Bitcoin em seu próprio hardware e provar cada etapa de como operam."
-      ],
-      "peekAhead": "A seguir: o grupo do mundo real com o qual estamos provando isso primeiro – e por que começar atrás dos muros das cooperativas de crédito desbloqueia tudo o que se segue."
+        "Suponha que um membro da equipe proponha uma nova conexão para o nó. O que impede essa pessoa de aprovar o seu próprio pedido?",
+        "A política escrita informa ao examinador o que deve acontecer. Com acesso ao código, um revisor pode testar o que realmente acontece quando a mesma pessoa tenta aprovar.",
+        "Quay publica a regra e seus testes. Sua equipe pode verificar como o Quay identifica o revisor e como registra a decisão em um log que aceita apenas novas entradas."
+      ]
     },
     "sneakPeek": {
-      "kicker": "Espiada · Setor #1",
-      "heading": "Começando com Cooperativas de Crédito e CDFIs.",
-      "body": "As cooperativas de crédito e as Instituições Financeiras de Desenvolvimento Comunitário (CDFIs) existem para servir pessoas reais – não acionistas de Wall Street. Estão também entre as instituições mais cuidadosamente examinadas na América, com membros, conselhos de voluntários, examinadores federais ou estaduais e parceiros de pagamento, todos observando cada movimento. Fornecer às cooperativas de crédito e CDFIs acesso compatível ao Bitcoin atrás de seus próprios muros significa que seus membros podem participar de uma rede monetária aberta sem deixar a instituição confiável que atende sua vizinhança. Como os testadores de cooperativas de crédito ao vivo estão prontos para submeter esses controles a um exame minucioso hoje, é aqui que começa o Bitcoin Quay.",
-      "ctaLabel": "Cooperativa de crédito ou executivo do CDFI? E-mail para atualizações de lançamento"
+      "kicker": "Onde começamos",
+      "heading": "Por que cooperativas de crédito e CDFIs",
+      "body": "As cooperativas de crédito e as instituições financeiras de desenvolvimento comunitário (CDFIs) servem as comunidades locais e enfrentam revisões regulares. As cooperativas de crédito manifestaram interesse em testar os controles do Quay. Estamos preparando o primeiro perfil do setor pensando em suas necessidades operacionais.",
+      "ctaLabel": "Receba atualizações de lançamento para cooperativas de crédito"
     },
     "deeperDive": {
-      "kicker": "O panorama geral",
-      "heading": "Um kernel compartilhado. Regras modulares para nove setores regulamentados.",
-      "intro": "A conformidade parece totalmente diferente de uma cooperativa de crédito local, de um hospital ou das forças armadas dos EUA – superficialmente. No fundo, quase todas as organizações regulamentadas precisam exatamente dos mesmos mecanismos de segurança: duas pessoas em mudanças sensíveis, um registro não editável do que aconteceu, uma pequena lista de permissões de conexões externas aprovadas e uma visualização somente leitura para os examinadores.",
-      "orderNote": "Estamos mapeando nove setores em ordem de dificuldade regulatória e operacional – sempre mantendo as Cooperativas de Crédito e CDFIs em primeiro lugar, porque os testadores ao vivo já estão prontos, seguidos por Organizações Sem Fins Lucrativos, Educação, Pagamentos/MSB, Bancos e Seguros, Saúde, Energia e Serviços Públicos, Governo Civil e Militar dos EUA.",
+      "kicker": "Como funciona o Quay",
+      "heading": "Controles compartilhados, regras diferentes por setor",
+      "intro": "Uma cooperativa de crédito e um hospital podem exigir que duas pessoas aprovem uma mudança. Eles trabalham com registros diferentes, por isso precisam de regras diferentes sobre o que permanece privado e quais sistemas podem se conectar.",
+      "orderNote": "Para as cooperativas de crédito, estamos começando com as orientações do exame NCUA, o FFIEC IT Handbook e os relatórios SOC 1 e SOC 2. Outros setores enfrentam requisitos diferentes, desde HIPAA e FERPA para privacidade até FedRAMP e CMMC para segurança. Para pagamentos, o PCI DSS cobre os dados do cartão e as Regras Operacionais NACHA regem as transferências ACH.",
       "layers": [
         {
-          "name": "1. Nó (Kernel Compartilhado)",
-          "gloss": "Rastreia o nó BLVM Bitcoin Commons upstream e o emparelha com o mecanismo de controle Quay: controle duplo, evidências somente anexadas, listas de permissões de conexão e recusas de segurança rígidas."
+          "name": "1. Nó e controles",
+          "gloss": "BLVM verifica transações Bitcoin. O Quay funciona separadamente para gerenciar aprovações e registrar decisões. As ferramentas de monitorização planeadas funcionariam de forma privada na instituição."
         },
         {
-          "name": "2. Perfis (pacotes da indústria)",
-          "gloss": "Arquivos de configuração de texto simples que alternam os conectores permitidos de cada setor, as regras de mascaramento de dados e os critérios de mapeamento de auditoria, sem nunca bifurcar o mecanismo principal."
+          "name": "2. Perfis da indústria",
+          "gloss": "Cada perfil é um arquivo de texto que lista conexões aprovadas, dados a serem mascarados e critérios de auditoria para aquele setor."
         },
         {
-          "name": "3. SDK (aplicativos modulares)",
-          "gloss": "Ferramentas separadas criadas na parte superior, como consoles de operador, seletores de provedores de Lightning e exportadores de pacotes de exames, que só se comunicam por meio da lista de permissões do kernel."
+          "name": "3. Aplicativos e ferramentas",
+          "gloss": "Os desenvolvedores podem usar o kit de desenvolvimento de software (SDK) para criar ferramentas como um console do operador ou uma exportação para examinadores. As mesmas regras de conexão se aplicam."
         }
       ],
-      "ctaLabel": "Leia a análise completa e gráficos"
+      "ctaLabel": "Veja a análise completa"
     },
     "commonsStrip": {
-      "kicker": "Fundação a montante",
-      "heading": "Construído em Bitcoin Decoded e The Bitcoin Commons.",
-      "paragraph": "Bitcoin Quay é um fork de conformidade independente do nó completo BTCDecoded/blvm. O Bitcoin Commons mantém o mecanismo de validação upstream do Bitcoin, o binário do nó e as ferramentas de lançamento em aberto. Quay mantém esse consenso e base de nó intactos e adiciona uma camada de conformidade separada para operadores regulamentados. À medida que o upstream envia novos lançamentos de BLVM, o Quay mescla essas tags para que as instituições permaneçam alinhadas com a infraestrutura aberta do Bitcoin. Quay é apenas downstream – nunca enviamos alterações de fork de volta para controles remotos BTCDecoded.",
+      "kicker": "Os bens comuns do Bitcoin",
+      "heading": "Construído no nó completo BLVM",
+      "paragraph": "O Bitcoin Commons mantém o BLVM. Quay segue seus lançamentos e funciona como um processo separado. Isso permite que uma instituição defina regras para seus funcionários sem alterar a forma como o nó verifica as transações de Bitcoin.",
       "ctaLabel": "Visite TheBitcoinCommons.org"
     },
     "contribute": {
-      "kicker": "Junte-se à causa",
-      "heading": "Public MIT repository. Contributions welcome.",
-      "body": "Bitcoin Quay is an open-source mission under the MIT license. The full tree—including the Quay compliance crate, the enclosed lab mint, and this site—is on GitHub. Credit-union profiles are still hardening with live testers; read CONTRIBUTING.md before you open a pull request.",
+      "kicker": "Contribuir",
+      "heading": "Ajude a construir o Bitcoin Quay",
+      "body": "O código e os testes estão no GitHub sob a licença do MIT. Estamos desenvolvendo o primeiro perfil para cooperativas de crédito e CDFIs. Leia CONTRIBUTING.md antes de abrir uma solicitação pull.",
       "ctaInviteLabel": "View on GitHub",
       "ctaProjectLabel": "Veja como o projeto está organizado"
     }
   },
   "industriesPage": {
     "kicker": "Para instituições e equipes de risco",
-    "title": "Nove setores regulamentados. Um kernel de conformidade aberto.",
-    "lede": "Esta página é para operadores, conselhos, diretores de conformidade e examinadores que desejam ver como a infraestrutura soberana do Bitcoin pode caber atrás dos muros institucionais. Não estamos vendendo software – cada perfil de controle está sendo projetado abertamente.",
-    "sectorsHeading": "Segmentar setores em ordem de implementação",
-    "sectorsIntro": "As cooperativas de crédito e CDFIs sempre vêm em primeiro lugar porque os testadores institucionais ao vivo estão prontos hoje. Os oito setores restantes seguem em ordem de dificuldade regulatória e operacional.",
-    "sampleControlsHeading": "Exemplos de temas de controle",
-    "crosswalkHeading": "Estruturas de faixa de pedestres alvo (somente projeto)",
+    "title": "Como os controles diferem em nove setores",
+    "lede": "Cada perfil do setor descreve quais sistemas podem se conectar ao Quay e quais revisores de evidências podem inspecionar. Desenvolvemos os perfis em um repositório público.",
+    "sectorsHeading": "Implementação planejada por setor",
+    "sectorsIntro": "Estamos começando com cooperativas de crédito e CDFIs. Os oito setores restantes seguem em ordem de dificuldade regulatória e operacional estimada.",
+    "sampleControlsHeading": "Controles de exemplo",
+    "crosswalkHeading": "Estruturas e orientações relevantes",
     "difficultySuffix": "dificuldade",
-    "faqHeading": "Dúvidas sobre indústrias e faixas de pedestres",
-    "faqIntro": "Respostas em linguagem simples sobre a ordem de implementação, a governança sem custódia e o que uma verificação cruzada de controles abrange.",
-    "calloutTitle": "Pronto para acompanhar o lançamento da Credit Union e CDFI?",
-    "calloutBody": "As cooperativas de crédito e CDFIs estão provando ser o primeiro perfil neste momento. Procure atualizações de lançamento ou leia o detalhamento técnico completo e as matrizes da estrutura.",
-    "calloutCuCta": "Cooperativa de crédito ou executivo do CDFI? E-mail para atualizações",
+    "faqHeading": "Perguntas sobre perfis da indústria",
+    "faqIntro": "Como escolhemos os setores e o que um revisor pode aprender com um perfil.",
+    "calloutTitle": "Acompanhe o lançamento da cooperativa de crédito",
+    "calloutBody": "Receba atualizações sobre o primeiro perfil ou veja como os controles propostos se adaptam às estruturas de supervisão financeira.",
+    "calloutCuCta": "Receba atualizações de lançamento",
     "calloutBreakdownCta": "Leia a análise completa",
-    "breadcrumbCurrent": "Indústrias e Certificações"
+    "breadcrumbCurrent": "Indústrias e Estruturas"
   },
   "projectPage": {
-    "kicker": "Para colaboradores e construtores",
+    "kicker": "Para contribuidores",
     "title": "Por que o software de compliance pertence ao conhecimento público.",
-    "lede": "O Bitcoin funciona porque qualquer pessoa pode verificar as regras. Os controles de conformidade em torno do Bitcoin devem funcionar da mesma maneira – código simples que engenheiros, conselhos e examinadores possam realmente ler e testar.",
-    "reasonsHeading": "Três razões pelas quais construímos isso como código aberto",
+    "lede": "O Bitcoin funciona porque qualquer pessoa pode verificar as regras. Os controles de conformidade em torno do Bitcoin devem funcionar da mesma maneira: código simples que engenheiros, conselhos e examinadores possam realmente ler e testar.",
+    "reasonsHeading": "Por que publicamos o código",
     "reasons": [
       {
         "title": "Sem binários confie em mim",
         "body": "Se uma regra de conformidade disser que um fabricante não pode aprovar sua própria alteração, qualquer pessoa deverá ser capaz de ler a linha exata do Rust e executar o teste que comprova isso."
       },
       {
-        "title": "Repetição do exame",
-        "body": "Os auditores se preocupam com evidências repetíveis. Esquemas abertos e logs JSON somente anexados permitem que as instituições mostrem seu trabalho sem dependência de fornecedor."
+        "title": "Revise uma alteração",
+        "body": "Um auditor pode usar o formato de log público para reconstruir uma mudança desde a primeira solicitação até a decisão final."
       },
       {
-        "title": "Piso de segurança compartilhado",
-        "body": "Uma cooperativa de crédito em Ohio e um hospital rural partilham 80% das mesmas necessidades de governação. Construir um kernel auditado é melhor do que reinventar wrappers fechados nove vezes."
+        "title": "Controles que outras instituições podem reutilizar",
+        "body": "Uma cooperativa de crédito e um hospital podem exigir que uma segunda pessoa aprove uma mudança. Eles podem testar o mesmo código de aprovação e definir regras diferentes para lidar com dados confidenciais."
       }
     ],
     "layoutHeading": "Como o repositório é organizado",
-    "layoutIntroBeforeLink": "O cais segue rio acima",
-    "layoutIntroAfterLink": "e mantém o próprio código do Quay isolado em diretórios limpos para que as atualizações dos nós upstream permaneçam simples.",
+    "layoutIntroBeforeLink": "Quay acompanha lançamentos de",
+    "layoutIntroAfterLink": "e mantém seus controles em diretórios separados para simplificar as atualizações de nós.",
     "tablePath": "Path",
     "tableRole": "Papel",
     "tableDetails": "O que mora lá",
-    "upstreamNote": "Regra upstream: Quay mescla tags de lançamento BLVM upstream e elimina substituições de caminho local para que as caixas sejam construídas de forma limpa a partir de crates.io. Nunca enviamos o código fork de volta para controles remotos BTCDecoded.",
-    "contributeKicker": "Acesso de Colaborador",
-    "contributeTitle": "Public MIT repository. Contributions welcome.",
-    "contributeBody": "The full Bitcoin Quay tree is on GitHub under the MIT license. Live credit union testers are still hardening the first profile—read CONTRIBUTING.md and run quay/ tests before opening a pull request.",
-    "contributeAreasHeading": "Good first contribution areas",
+    "upstreamNote": "Quay segue as versões upstream do BLVM e deixa o código de consenso inalterado.",
+    "contributeKicker": "Contribuir",
+    "contributeTitle": "Ajude a desenvolver o primeiro perfil",
+    "contributeBody": "Bitcoin Quay está no GitHub sob a licença do MIT. Leia CONTRIBUTING.md e execute os testes em quay/ antes de abrir uma solicitação pull.",
+    "contributeAreasHeading": "Por onde começar",
     "contributeAreas": [
-      "Kernel de ferrugem e testes (quay/): fortalecimento de invariantes de controle duplo, verificações de exportação de evidências e testes de recusa.",
-      "Perfis da indústria (cais/perfis/): elaboração de faixas de pedestres TOML limpas para organizações sem fins lucrativos, educação, MSB, bancos, saúde, energia, governo civil e militares.",
-      "Ferramentas de SDK e fluxo de trabalho: exportadores de examinadores somente leitura, adaptadores de conectores permitidos e UX do operador.",
-      "Documentação em linguagem simples: tradução dos critérios regulatórios em guias de engenharia claros e testáveis."
+      "Teste se o código Rust em quay/ rejeita a autoaprovação e registra cada decisão corretamente.",
+      "Mapeie um requisito de estrutura para um controle testável em quay/profiles/.",
+      "Crie uma exportação somente leitura para examinadores ou um adaptador para uma conexão aprovada.",
+      "Documente como testar um controle em relação a um requisito regulatório."
     ],
     "contributeInviteCta": "View on GitHub",
     "contributeBreakdownCta": "Leia a análise técnica completa",
     "contributeEcosystemCta": "Browse ecosystem listings",
     "securityHeading": "Relatórios de segurança",
-    "securityBodyBeforeContact": "Report vulnerabilities in Quay-authored code (quay/, mint/, or website/) privately via GitHub private vulnerability reporting or our",
+    "securityBodyBeforeContact": "Relate vulnerabilidades no código de autoria do Quay (quay/, mint/ ou website/) de forma privada por meio do relatório de vulnerabilidades privadas do GitHub ou de nosso",
     "securityBodyAfterContact": "Bugs de consenso, P2P ou de nó no BLVM upstream pertencem diretamente a",
     "securityCommonsLink": "Segurança Comum do Bitcoin",
     "faqHeading": "Perguntas sobre o projeto de código aberto",
-    "faqIntro": "How Bitcoin Quay stays aligned with upstream Bitcoin Commons and how to contribute on GitHub.",
+    "faqIntro": "Como o Bitcoin Quay permanece alinhado com o Bitcoin Commons e como contribuir no GitHub.",
     "breadcrumbCurrent": "O Projeto"
   },
   "breakdownPage": {
-    "kicker": "Análise completa do projeto",
-    "title": "Como o Bitcoin Quay divide o nó, as regras e os aplicativos.",
-    "lede": "Um mapa completo e em linguagem simples do que cada instituição regulamentada compartilha no nível do nó, o que permanece modular por setor e para quais barreiras de estrutura estamos projetando.",
-    "archHeading": "1. Arquitetura: Nó, Perfis e SDK",
-    "archIntro": "Em vez de construir nove bifurcações separadas para nove indústrias, Quay separa a mecânica universal das regras específicas da indústria e dos fluxos de trabalho humanos.",
-    "archFigureAria": "Arquitetura Bitcoin Quay de três camadas: kernel de nó, perfis de indústria e aplicativos SDK",
-    "archSdkBadge": "Camada 3 · Aplicativos Modulares",
-    "archSdkTitle": "Aplicativos SDK (fluxos de trabalho humanos e adaptadores)",
+    "kicker": "Visão geral técnica",
+    "title": "Como o nó, as regras e os aplicativos funcionam juntos",
+    "lede": "Veja quais controles as instituições compartilham, quais mudanças por setor e para quais estruturas as estamos mapeando.",
+    "archHeading": "1. O nó, perfis e SDK",
+    "archIntro": "As instituições usam o mesmo processo de aprovação. Eles podem alterar quais conexões permitem escolhendo um perfil diferente.",
+    "archFigureAria": "Três camadas de Bitcoin Quay, desde o nó BLVM e controles Quay até perfis e aplicações do setor",
+    "archSdkBadge": "Camada 3 · Aplicativos",
+    "archSdkTitle": "Ferramentas criadas com o SDK",
     "archSdkChips": [
-      "Console do Operador",
-      "Seleção LSP / Trilho",
-      "Exportador de fichário de exames",
-      "Conectores permitidos"
+      "Console do operador",
+      "Seleção do provedor de pagamento",
+      "Exportação de registros de exames",
+      "Conexões aprovadas"
     ],
-    "archSdkNote": "Fala apenas através da lista de permissões do kernel. Nunca toca em teclas brutas ou ignora caminhos.",
-    "archConnectorProfiles": "↑ lê regras e envia intenções ↓",
-    "archProfilesBadge": "Camada 2 · Pacotes Industriais",
-    "archProfilesTitle": "Perfis e configurações de conversão (TOML)",
-    "archProfilesNote": "Trocas em conectores setoriais, regras de mascaramento e critérios de auditoria. Rejeita atestado = true no tempo de carregamento.",
-    "archConnectorNode": "↑ configura o comportamento do kernel ↓",
-    "archNodeBadge": "Camada 1 · Kernel Compartilhado",
-    "archNodeTitle": "Processo de conformidade do nó BLVM upstream + cais",
+    "archSdkNote": "Os aplicativos usam conexões aprovadas e deixam chaves privadas no sistema de custódia.",
+    "archConnectorProfiles": "↑ lê regras e envia solicitações ↓",
+    "archProfilesBadge": "Camada 2 · Perfis da indústria",
+    "archProfilesTitle": "Configurações de perfil (TOML)",
+    "archProfilesNote": "Define conexões permitidas, regras de mascaramento e critérios de auditoria. Quay rejeita perfis que reivindicam certificação.",
+    "archConnectorNode": "↑ define as regras para Quay ↓",
+    "archNodeBadge": "Camada 1 · Controles compartilhados",
+    "archNodeTitle": "Nó BLVM e processo Quay",
     "archNodeChips": [
-      "Consenso BLVM (a montante)",
-      "Motor de controle duplo",
-      "Evidência somente anexada",
-      "Portão da lista de permissões",
+      "Regras de consenso BLVM",
+      "Aprovação de duas pessoas",
+      "Registro somente anexado",
+      "Verificações de conexão",
       "Exportação de examinador",
-      "Recusas difíceis"
+      "Ações bloqueadas"
     ],
-    "archNodeNoteBefore": "O consenso permanece a montante em",
-    "archNodeNoteAfter": ". O Quay funciona como um processo separado – nunca remendado para um consenso.",
+    "archNodeNoteBefore": "O código de consenso do BLVM vem de",
+    "archNodeNoteAfter": ". Quay é executado separadamente e deixa o código inalterado.",
     "archNodeCommonsLink": "Os bens comuns do Bitcoin",
-    "industriesHeading": "2. Indústrias-alvo classificadas por dificuldade",
-    "industriesIntro": "As cooperativas de crédito e CDFIs sempre ficam em primeiro lugar porque os testadores institucionais ao vivo estão prontos agora. A partir daí, a complexidade aumenta à medida que a sensibilidade dos dados, a supervisão multiagências e as regras de infraestrutura crítica se acumulam.",
+    "industriesHeading": "2. Setores por dificuldade estimada",
+    "industriesIntro": "As cooperativas de crédito e CDFIs vêm em primeiro lugar. As nossas estimativas para sectores posteriores reflectem a sensibilidade dos dados, a supervisão regulamentar e os requisitos de infra-estruturas críticas.",
     "tableOrder": "Ordem",
     "tableSector": "Setor",
     "tableMeter": "Medidor de dificuldade",
     "tableStatus": "Status",
-    "tableWhy": "Por que atrás de suas próprias paredes",
+    "tableWhy": "Por que executar um nó",
     "industriesTableCaption": "Nove setores regulamentados visados ​​pelo Bitcoin Quay classificados por ordem de implementação e dificuldade",
     "meterAriaTemplate": "Dificuldade {pontuação} de 9",
-    "matrixHeading": "3. Certificação e metas de faixa de pedestres",
-    "matrixIntro": "Cada célula abaixo descreve as travessias de design de controle (mapeamento dos controles de Quay para critérios que um auditor já sabe como testar). Carregar um perfil nunca certifica uma instituição – a certificação formal sempre acontece entre a organização e seu auditor independente.",
+    "matrixHeading": "3. Estruturas e controles",
+    "matrixIntro": "Uma faixa de pedestres vincula os controles do Quay aos critérios que um auditor pode testar. A tabela mostra quais mapeamentos estão em andamento e quais estão planejados. Um revisor independente ainda precisa avaliar como a instituição funciona.",
     "matrixTableCaption": "Controle de metas de cruzamento de projetos em estruturas financeiras, de privacidade, do setor público e de infraestrutura crítica",
     "matrixColSector": "Setor",
     "matrixColFinancial": "Financeiro / Auditoria",
     "matrixColPrivacy": "Privacidade/Limite de dados",
     "matrixColPublic": "Setor Público / Defesa",
     "matrixColCritical": "Infraestrutura Crítica",
-    "controlsHeading": "4. Controles compartilhados em nível de nó",
-    "controlsIntro": "Não importa o setor, o kernel Quay aplica essas cinco regras básicas sempre da mesma maneira.",
-    "controlsTableCaption": "Cinco controles de governança compartilhados em nível de nó aplicados pelo kernel Quay",
+    "controlsHeading": "4. Controles compartilhados",
+    "controlsIntro": "Esses cinco controles se aplicam a todos os perfis do setor.",
+    "controlsTableCaption": "Cinco controles de governança em nível de nó compartilhados por todos os perfis do setor",
     "controlsColName": "Controlar",
     "controlsColDoes": "O que o código impõe",
-    "controlsColMatters": "Por que os examinadores se importam",
-    "outOfScopeHeading": "5. O que Quay recusa intencionalmente (fora do escopo)",
-    "outOfScopeIntro": "Um bom software de compliance é definido tanto pelo que ele se recusa a tocar quanto pelo que ele permite.",
-    "glossaryKicker": "Definições em linguagem simples",
-    "glossaryHeading": "6. Glossário de conformidade e arquitetura",
-    "glossaryIntro": "Definições curtas e sem jargões para os termos principais usados ​​no código e nos arquivos de perfil do Bitcoin Quay.",
-    "faqHeading": "Perguntas técnicas e de governança",
-    "faqIntro": "Respostas diretas sobre como a divisão de Node, Profiles e SDK funciona na prática.",
-    "calloutTitle": "Quer ajudar a construir isso ou testá-lo em sua instituição?",
-    "calloutBody": "Contribute on GitHub or sign up for Credit Union and CDFI release updates.",
+    "controlsColMatters": "O que os examinadores podem verificar",
+    "outOfScopeHeading": "5. O que Quay bloqueia",
+    "outOfScopeIntro": "As instituições utilizam sistemas separados para custódia e processamento de pagamentos. Quay registra as decisões que regem esses sistemas.",
+    "glossaryKicker": "Termos-chave",
+    "glossaryHeading": "6. Glossário",
+    "glossaryIntro": "Definições dos termos usados ​​no código e nas configurações do Quay.",
+    "faqHeading": "Perguntas técnicas",
+    "faqIntro": "Como o nó, os perfis e o SDK funcionam na prática.",
+    "calloutTitle": "Ajude a construir ou testar o Quay",
+    "calloutBody": "Contribua no GitHub ou acompanhe o primeiro lançamento para cooperativas de crédito e CDFIs.",
     "calloutInviteCta": "View on GitHub",
-    "calloutCuCta": "Atualizações de lançamento executivo CU / CDFI",
+    "calloutCuCta": "Receba atualizações de lançamento de cooperativas de crédito",
     "calloutProjectCta": "Explorar o projeto",
     "breadcrumbCurrent": "Análise completa",
-    "techArticleHeadline": "Como o Bitcoin Quay divide o nó, as regras e os aplicativos",
-    "techArticleProficiency": "Iniciante a Arquiteto Institucional",
-    "glossarySetName": "Glossário de conformidade em inglês simples do Bitcoin Quay"
+    "techArticleHeadline": "Como o nó, as regras e os aplicativos funcionam juntos",
+    "techArticleProficiency": "Novato",
+    "glossarySetName": "Glossário do Bitcoin Quay"
   },
   "ecosystemPage": {
     "kicker": "Ecosystem",
-    "title": "Projects that moor beside Quay.",
-    "lede": "This catalog is control design. Cards sit in control-design lanes instead of one undivided directory.",
+    "title": "Ferramentas e projetos Bitcoin",
+    "lede": "Navegue pelos projetos pelo que eles fazem. A maioria das conexões do Quay ainda estão planejadas. O status de cada cartão mostra onde está sua conexão Quay, não o projeto em si.",
     "catalogHeading": "Directory",
-    "catalogIntro": "Want your repo listed? Open a pull request on the Bitcoin Quay website with a row in lib/ecosystem-listings.ts — include GitHub URL, license, status, and a one-line Quay fit statement.",
-    "allowlistNote": "Separate from quay/profiles integration allowlists: a listing here does not authorize a connector in your node profile.",
+    "catalogIntro": "Para sugerir um projeto, abra uma solicitação pull com link do GitHub, licença, status e uma frase sobre como funcionaria com o Quay.",
+    "allowlistNote": "Uma listagem não endossa um projeto nem permite uma conexão. O perfil da sua instituição determina quais conexões ela pode aprovar.",
     "linkGitHub": "GitHub",
     "linkWebsite": "Website",
     "linkDocs": "Docs",
@@ -409,20 +397,19 @@ export const ptDictionary: SiteDictionary = {
       "production": "Production"
     },
     "breadcrumbCurrent": "Ecosystem",
-    "emptyState": "No public listings yet — check back after Alpha.",
-    "faqHeading": "Ecosystem & integration questions",
-    "faqIntro": "How the public directory relates to profile allowlists and the Galoy core-query information-sharing beachhead.",
-    "listingsEnglishOnly": "Directory entries below are in English; other site chrome is translated."
+    "faqHeading": "Perguntas sobre conexões",
+    "faqIntro": "Como as instituições aprovam ligações e comparam os seus registos com os livros da casa da moeda.",
+    "listingsEnglishOnly": "As listagens de projetos aparecem em inglês em todas as edições de idiomas."
   },
   "contactPage": {
     "kicker": "Contato",
     "title": "Entre em contato com Bitcoin Quay.",
-    "lede": "Este site não coleta formulários nem armazena dados de membros. Escolha a opção de e-mail que atenda às suas necessidades – seu aplicativo de e-mail será aberto com uma linha de assunto pronta.",
-    "cuCardTitle": "Executivos de cooperativas de crédito e CDFI",
-    "cuCardBody": "Receba atualizações de lançamento enquanto testamos e fortalecemos nosso primeiro perfil institucional.",
+    "lede": "Este site não coleta formulários nem armazena dados de membros. Escolha a opção de e-mail que atenda às suas necessidades. Seu aplicativo de e-mail será aberto com uma linha de assunto pronta.",
+    "cuCardTitle": "Cooperativas de crédito e CDFIs",
+    "cuCardBody": "Receba atualizações de lançamento enquanto preparamos o primeiro perfil para testes de cooperativas de crédito.",
     "cuCardCta": "Solicitar atualizações de lançamento",
     "contributorCardTitle": "Contributors",
-    "contributorCardBody": "Open pull requests on the public MIT repository or email if you want to discuss a control-design change before you start.",
+    "contributorCardBody": "Abra solicitações pull no repositório público do MIT ou por e-mail se quiser discutir uma mudança no design do controle antes de começar.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Briefings e perguntas gerais",
     "generalCardBody": "Perguntas sobre nosso roteiro de código aberto, faixas de pedestres do setor ou política de bifurcação.",
@@ -442,12 +429,12 @@ export const ptDictionary: SiteDictionary = {
       "shortName": "Cooperativas de crédito e CDFIs",
       "difficulty": "First",
       "difficultyScore": 2,
-      "readiness": "Testadores ao vivo prontos agora",
-      "whyBehindTheWall": "As instituições pertencentes a membros podem oferecer acesso ferroviário Bitcoin sem entregar o controle de sua trilha de auditoria ou registros de membros a um fornecedor de caixa preta.",
+      "readiness": "Preparando-se para testes de cooperativas de crédito",
+      "whyBehindTheWall": "As cooperativas de crédito podem verificar elas próprias as transações de Bitcoin e manter o histórico de aprovação sob seu próprio controle.",
       "controlThemes": [
-        "Aprovação do criador/verificador em todas as alterações sensíveis",
-        "Dados de membros mascarados com zero cargas brutas de membros no log",
-        "IDs de decisão do fornecedor nomeado para sanções e verificações do processador"
+        "Uma segunda pessoa analisa alterações sensíveis",
+        "Detalhes dos membros mascarados e registros brutos mantidos fora do log",
+        "Cada sanção ou verificação do processador vinculada ao registro de decisão do fornecedor"
       ],
       "targetFrameworks": [
         "Evidência do exame NCUA",
@@ -455,7 +442,7 @@ export const ptDictionary: SiteDictionary = {
         "Faixa de pedestres de controle SOC 1 / SOC 2"
       ],
       "matrix": {
-        "financial": "Faixa de pedestres ativa (NCUA/FFIEC/SOC)",
+        "financial": "Mapeamento de controle em andamento (NCUA/FFIEC/SOC)",
         "privacy": "Design de dados de membros mascarados",
         "publicSector": "-",
         "criticalInfra": "-"
@@ -468,11 +455,11 @@ export const ptDictionary: SiteDictionary = {
       "shortName": "Organizações sem fins lucrativos e ONGs",
       "difficulty": "Moderate",
       "difficultyScore": 3,
-      "readiness": "Planejado após CU/CDFI",
-      "whyBehindTheWall": "Doadores e instituições de caridade podem aceitar ou encaminhar Bitcoin com controle duplo no nível do conselho e registros limpos de triagem de doadores.",
+      "readiness": "Planejado próximo",
+      "whyBehindTheWall": "Uma instituição de caridade poderia documentar como seu conselho aprovou uma alteração no pagamento e manter um registro da triagem de doadores.",
       "controlThemes": [
-        "Aprovação dupla do conselho ou do comitê financeiro sobre mudanças ferroviárias",
-        "Conectores de triagem OFAC/sanções permitidos",
+        "Duas aprovações do conselho ou comitê financeiro para alterações de pagamento",
+        "Conexões aprovadas para OFAC e outras verificações de sanções",
         "Exportação de auditor somente leitura para revisões de subsídios e impostos"
       ],
       "targetFrameworks": [
@@ -495,10 +482,10 @@ export const ptDictionary: SiteDictionary = {
       "difficulty": "Moderate",
       "difficultyScore": 4,
       "readiness": "Previsto",
-      "whyBehindTheWall": "Escolas e universidades podem realizar experimentos de pagamento ou tesouraria no campus sem expor os registros dos alunos ou violar a supervisão do conselho público.",
+      "whyBehindTheWall": "As escolas poderiam testar os pagamentos em Bitcoin, mantendo os registros dos alunos separados e dando aos curadores uma maneira de revisar as alterações.",
       "controlThemes": [
-        "Separação estrita entre sistemas de dados de alunos e infra-estrutura de Bitcoin",
-        "Conectores somente leitura para ferramentas ERP ou SIS do campus",
+        "Registros de alunos mantidos separados dos sistemas Bitcoin",
+        "Acesso somente leitura às finanças do campus ou aos sistemas de informações estudantis",
         "Histórico de alterações somente anexado para auditorias estaduais e de administrador"
       ],
       "targetFrameworks": [
@@ -521,11 +508,11 @@ export const ptDictionary: SiteDictionary = {
       "difficulty": "Moderate",
       "difficultyScore": 5,
       "readiness": "Previsto",
-      "whyBehindTheWall": "As empresas e processadores de remessas precisam de evidências repetíveis de BSA/AML e listas de permissões de conectores rigorosas, sem misturar controles de conformidade com custódia de chaves.",
+      "whyBehindTheWall": "Os processadores de pagamento precisam de registros de cheques contra lavagem de dinheiro. Eles podem manter esses registros separados dos sistemas que possuem chaves privadas.",
       "controlThemes": [
         "IDs de decisão do fornecedor necessários para sanções e monitoramento de transações",
-        "Recusa severa de armazenamento PAN e geração de arquivos ACH",
-        "Exportações de decisões somente anexadas prontas para o examinador"
+        "Bloqueia o armazenamento de números de cartão e a geração de arquivos ACH",
+        "Histórico de decisões que os examinadores podem exportar e revisar"
       ],
       "targetFrameworks": [
         "Evidência do exame FinCEN MSB",
@@ -534,7 +521,7 @@ export const ptDictionary: SiteDictionary = {
       ],
       "matrix": {
         "financial": "Faixa de pedestres planejada (FinCEN / BSA)",
-        "privacy": "Sem PAN; IDs de assunto mascarados",
+        "privacy": "Números de cartão excluídos, IDs de assunto mascarados",
         "publicSector": "-",
         "criticalInfra": "-"
       }
@@ -547,10 +534,10 @@ export const ptDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 6,
       "readiness": "Previsto",
-      "whyBehindTheWall": "Os bancos e seguradoras credenciados enfrentam exames multiagências onde cada mudança de infraestrutura precisa de uma segunda aprovação verificável e limites claros do fornecedor.",
+      "whyBehindTheWall": "Os bancos e as seguradoras poderão ter de mostrar a vários reguladores quem aprovou uma mudança de infraestrutura e quais os fornecedores que tiveram acesso.",
       "controlThemes": [
         "Segregação de funções entre operações, conformidade e examinadores",
-        "Listas de permissões de integração no escopo do ambiente (UAT x produção)",
+        "Listas separadas de conexões aprovadas para teste e produção",
         "Logs de alterações invioláveis ​​vinculados a tickets de risco externos"
       ],
       "targetFrameworks": [
@@ -573,9 +560,9 @@ export const ptDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 7,
       "readiness": "Previsto",
-      "whyBehindTheWall": "As clínicas e os sistemas hospitalares precisam de controles de faturamento e de fornecedores que nunca toquem em informações de saúde protegidas e, ao mesmo tempo, sejam fáceis de auditar.",
+      "whyBehindTheWall": "Os hospitais precisam de uma maneira de revisar as conexões de cobrança sem colocar os detalhes do paciente no registro de alterações.",
       "controlThemes": [
-        "Zero PHI permitido dentro de registros ou registros do Quay",
+        "Informações de saúde protegidas excluídas dos livros e registros do Quay",
         "Somente conectores de faturamento e câmara de compensação permitidos",
         "Exportação de conformidade somente leitura para revisores internos e externos"
       ],
@@ -588,7 +575,7 @@ export const ptDictionary: SiteDictionary = {
         "financial": "Faixa de pedestres planejada (controles de faturamento)",
         "privacy": "Faixa de pedestres planejada (HIPAA / HITRUST)",
         "publicSector": "-",
-        "criticalInfra": "Postura de tempo de atividade do hospital"
+        "criticalInfra": "Continuidade do serviço hospitalar"
       }
     },
     {
@@ -599,10 +586,10 @@ export const ptDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 7,
       "readiness": "Previsto",
-      "whyBehindTheWall": "Operadores de rede e concessionárias que exploram liquidação ou medição de Bitcoin precisam de um controle rigoroso de mudanças que isole os trilhos financeiros da tecnologia operacional.",
+      "whyBehindTheWall": "As concessionárias que exploram a liquidação do Bitcoin precisam manter os sistemas de pagamento separados dos equipamentos que operam a rede.",
       "controlThemes": [
-        "Limite estrito da lista de permissões mantendo OT e SCADA isolados",
-        "Controle duplo de intenções de mudança para cada atualização de infraestrutura",
+        "Conexões restritas para isolar sistemas de controle industrial",
+        "Aprovação de duas pessoas para mudanças de infraestrutura",
         "Histórico auditável para revisões de comissões de serviços públicos"
       ],
       "targetFrameworks": [
@@ -620,15 +607,15 @@ export const ptDictionary: SiteDictionary = {
     {
       "rank": 8,
       "slug": "government-civil",
-      "name": "Governo - Civil (Local, Estadual, Federal dos EUA, Internacional)",
+      "name": "Governo civil (local, estadual, federal e internacional)",
       "shortName": "Governo Civil",
       "difficulty": "Very High",
       "difficultyScore": 8,
-      "readiness": "Horizonte longo",
-      "whyBehindTheWall": "Os órgãos públicos prestam contas aos contribuintes e aos legisladores, o que significa que todas as regras, aprovações e conexões devem estar abertas à inspeção, e não escondidas no código do fornecedor.",
+      "readiness": "Mais tarde",
+      "whyBehindTheWall": "Os órgãos públicos precisam de registros que possam compartilhar com os órgãos de supervisão quando questionados sobre quem autorizou uma alteração.",
       "controlThemes": [
-        "Código publicamente inspecionável com zero lógica de conformidade de caixa preta",
-        "Sobreposições de jurisdição desde cidade e estado até federal e internacional",
+        "Código-fonte público para regras de aprovação",
+        "Regras adaptadas a cada jurisdição",
         "Registros exportáveis ​​adequados para revisão do inspetor geral e estilo FOIA"
       ],
       "targetFrameworks": [
@@ -640,7 +627,7 @@ export const ptDictionary: SiteDictionary = {
         "financial": "Registros de alterações do tesouro público",
         "privacy": "PII do cidadão mantido fora do registro",
         "publicSector": "Faixa de pedestres planejada (NIST 800-53 / FedRAMP)",
-        "criticalInfra": "Continuidade e separação de ambiente"
+        "criticalInfra": "Continuidade e ambientes separados"
       }
     },
     {
@@ -650,11 +637,11 @@ export const ptDictionary: SiteDictionary = {
       "shortName": "Militar dos EUA",
       "difficulty": "Very High",
       "difficultyScore": 9,
-      "readiness": "Horizonte longo",
-      "whyBehindTheWall": "Os ambientes de defesa exigem construções de código aberto verificáveis ​​e reproduzíveis, com zero conexões externas não aprovadas e integridade estrita de duas pessoas.",
+      "readiness": "Mais tarde",
+      "whyBehindTheWall": "As equipes de defesa precisam verificar as construções de software e restringir as conexões externas de cada sistema.",
       "controlThemes": [
         "Nó de código aberto reproduzível e binários de controle",
-        "Zero CUI nos registros do Cais; limites rígidos de ambiente permitido",
+        "Informações não classificadas controladas (CUI) excluídas dos registros Quay",
         "Regra de duas pessoas aplicada no código para cada mudança de controle"
       ],
       "targetFrameworks": [
@@ -664,7 +651,7 @@ export const ptDictionary: SiteDictionary = {
       ],
       "matrix": {
         "financial": "Integridade de controle de duas pessoas",
-        "privacy": "Recusa zero de carga útil CUI",
+        "privacy": "CUI excluída dos registros",
         "publicSector": "Faixa de pedestres planejada (CMMC/800-171)",
         "criticalInfra": "Faixa de pedestres planejada (amigável ao entreferro)"
       }
@@ -674,71 +661,71 @@ export const ptDictionary: SiteDictionary = {
     {
       "name": "Controle duplo (Maker / Checker)",
       "whatItDoes": "Um Maker ou responsável pela conformidade propõe uma mudança sensível. Um verificador aprova ou rejeita. O código impede que qualquer pessoa aprove sua própria solicitação.",
-      "whyItMatters": "A segregação de funções é o requisito mais comum em auditorias financeiras, de saúde, de serviços públicos e governamentais."
+      "whyItMatters": "O pedido e a decisão mostram se participaram duas pessoas diferentes."
     },
     {
       "name": "Registro de evidências somente anexadas",
-      "whatItDoes": "Cada criação e decisão de intenção anexa um registro não editável contendo o ator, a ação, o carimbo de data/hora e qualquer ID de decisão do fornecedor externo.",
-      "whyItMatters": "Os examinadores não precisam acreditar na palavra de ninguém – eles podem reproduzir o cronograma exato de cada mudança."
+      "whatItDoes": "Cada solicitação e decisão adiciona um registro com a pessoa, ação, horário e qualquer ID de decisão do fornecedor.",
+      "whyItMatters": "Os revisores podem reconstruir uma mudança na ordem em que ela aconteceu."
     },
     {
       "name": "Lista de permissões de integração",
       "whatItDoes": "As conexões externas devem corresponder a um conector nomeado explicitamente no perfil do setor ativo. Conectores desconhecidos são recusados ​​automaticamente.",
-      "whyItMatters": "Interrompe integrações shadow e impõe limites claros de terceiros (como SOC 2 CC9.2)."
+      "whyItMatters": "Os revisores podem comparar a conexão de um fornecedor com a lista aprovada pela instituição."
     },
     {
-      "name": "Postura somente leitura do examinador",
-      "whatItDoes": "As funções de visualizador e examinador podem inspecionar e exportar evidências JSON estruturadas, mas são impedidas de criar ou decidir alterações.",
-      "whyItMatters": "Permite que um auditor inspecione diretamente as evidências reais do sistema, sem criar risco operacional."
+      "name": "Acesso de examinador somente leitura",
+      "whatItDoes": "Os visualizadores e examinadores podem inspecionar e exportar registros JSON. Apenas operadores autorizados podem submeter ou decidir pedidos.",
+      "whyItMatters": "Os auditores podem revisar os registros sem obter permissão para alterá-los."
     },
     {
-      "name": "Recusas severas de segurança",
-      "whatItDoes": "A caixa Quay recusa a custódia de chaves, envios de carteiras de formato livre, números de cartões (PAN), geração de arquivos ACH e cargas úteis de dados brutos de membros ou pacientes.",
-      "whyItMatters": "Mantém a camada de conformidade pequena, auditável e estritamente fora do escopo de custódia de alto risco ou responsabilidades de dados de cartão."
+      "name": "Operações bloqueadas",
+      "whatItDoes": "O processo de controle do Quay rejeita custódia de chaves, transferências irrestritas de carteiras, números de cartões, geração de arquivos ACH e registros brutos de membros ou pacientes.",
+      "whyItMatters": "Os revisores podem testar o que acontece quando um operador tenta uma ação proibida."
     }
   ],
   "outOfScope": [
     {
       "item": "Custódia de chave",
-      "reason": "Quay registra governança e evidências. As chaves privadas permanecem sob custódia dedicada ou em arquiteturas de hardware fora do Quay."
+      "reason": "O processo de controle registra aprovações. Os sistemas de custódia dedicados possuem chaves privadas."
     },
     {
-      "item": "Envio de carteira de forma livre",
-      "reason": "Os operadores não podem digitar um endereço e enviar fundos. As ações sensíveis permanecem como intenções estruturadas e revisáveis."
+      "item": "Transferências para endereços arbitrários",
+      "reason": "Os operadores devem enviar uma solicitação estruturada. Eles não podem enviar fundos digitando um endereço arbitrário."
     },
     {
       "item": "Armazenamento de PAN (número do cartão de pagamento)",
-      "reason": "Manter os números dos cartões completamente fora do Quay evita o alcance acidental dos dados do titular do cartão PCI."
+      "reason": "Quay rejeita números de cartões de pagamento para mantê-los fora do registro de evidências."
     },
     {
       "item": "Geração de arquivo ACH",
-      "reason": "Os arquivos bancários legados permanecem no núcleo ou processador existente da instituição – o Quay registra os IDs de decisão do fornecedor, não os lotes NACHA."
+      "reason": "O sistema bancário ou processador da instituição cria arquivos ACH. Quay registra o ID de decisão do fornecedor."
     },
     {
       "item": "Reivindicações de certificação",
-      "reason": "O software não pode certificar uma organização. Os perfis de cais rejeitam `attestation = true` no momento do carregamento, para que o design do controle nunca seja confundido com uma aprovação de auditoria."
+      "reason": "Quay se recusa a carregar um perfil que reivindica certificação. Um revisor independente avalia os controles da instituição."
     }
   ],
   "repoMap": [
     {
       "path": "quay/",
       "role": "Caixa autônoma de conformidade com ferrugem",
-      "details": "Implementa funções, intenções de controle duplo, exportação de evidências somente anexadas, aplicação de lista de permissões e recusas definitivas. É executado como um processo separado – não vinculado ao binário BLVM padrão."
+      "details": "Lida com funções, aprovação de duas pessoas e exportações de evidências. Ele verifica as conexões na lista aprovada e é executado separadamente do binário BLVM."
     },
     {
       "path": "quay/profiles/",
-      "role": "Pacotes de perfis da indústria (TOML)",
+      "role": "Perfis da indústria (TOML)",
       "details": "Começa com `credit-union.toml` e `soc-crosswalk.toml`. Cada perfil define conectores permitidos, regras de mascaramento e critérios de auditor."
     },
     {
       "path": "mint/",
-      "role": "Enclosed lab mint (regtest/signet only)",
-      "details": "The only directory allowed to hold keys. Cashu CDK mint, vault gate, and lab scenarios. Configuration refuses mainnet."
+      "role": "Lab mint (somente regtest e signet)",
+      "details": "O único diretório com permissão para conter chaves e apenas chaves de teste. Ele contém o Cashu CDK mint, controles de cofre e cenários de laboratório. A casa da moeda rejeita mainnet."
     },
     {
       "path": "website/",
-      "role": "Site de missão pública (Next.js)",
-      "details": "Este site (`bitcoinquay.com`). Compatível com estática, zero dados de membros, zero credenciais."
+      "role": "Site público (Next.js)",
+      "details": "O código para bitcoinquay.com. Mantenha os dados e credenciais dos membros fora deste diretório."
     },
     {
       "path": "Root BLVM tree",
@@ -749,147 +736,143 @@ export const ptDictionary: SiteDictionary = {
   "faqs": {
     "industries": [
       {
-        "question": "Por que o Bitcoin Quay começa primeiro com cooperativas de crédito e CDFIs?",
-        "answer": "As cooperativas de crédito e as Instituições Financeiras de Desenvolvimento Comunitário (CDFIs) são de propriedade dos membros, rigorosamente examinadas e já possuem testadores institucionais ao vivo prontos para revisar os controles do Quay. A comprovação do controle duplo, dos registros de membros mascarados e das evidências de exames com as cooperativas de crédito estabelece primeiro uma base testada para os outros oito setores."
+        "question": "Por que começar com cooperativas de crédito e CDFIs?",
+        "answer": "O seu processo de revisão dá-nos um teste concreto: pode um examinador rastrear uma alteração sensível até duas pessoas diferentes sem ver os registos privados de um membro?"
       },
       {
-        "question": "Uma instituição regulamentada pode administrar Bitcoin atrás de suas próprias paredes, sem um fornecedor de custódia?",
-        "answer": "Sim, esse é o objetivo do Bitcoin Quay. Quay oferece às instituições controles de governança de código aberto em torno de um nó completo upstream de Bitcoin BLVM para que possam verificar aprovações, manter uma trilha de auditoria somente para anexos e restringir conexões externas em seu próprio hardware – enquanto mantém a custódia da chave privada separada fora do Quay."
+        "question": "Uma instituição pode administrar seu próprio nó e escolher quem detém as chaves?",
+        "answer": "Sim. A instituição pode executar o Quay junto com um nó completo BLVM em seu próprio hardware. A instituição escolhe um sistema separado para custódia. O processo de aprovação do Quay funciona sem chaves privadas dos membros."
       },
       {
-        "question": "O uso de um perfil da indústria Bitcoin Quay certifica uma instituição para SOC, NCUA, HIPAA, FedRAMP ou CMMC?",
-        "answer": "Não. Bitcoin Quay publica apenas critérios de projeto de controle e faixa de pedestres do auditor. O software não pode certificar uma organização; o exame ou certificação formal sempre acontece entre uma instituição e seu regulador ou auditor independente."
+        "question": "Um perfil do setor certifica a conformidade?",
+        "answer": "Não. Um perfil mapeia os controles de acordo com critérios que um auditor independente ou regulador pode avaliar. A instituição ainda passa por sua própria revisão, incluindo quaisquer verificações aplicáveis ​​de acordo com o PCI DSS ou as Regras Operacionais NACHA."
       },
       {
-        "question": "Como o Bitcoin Quay protege os dados de membros, pacientes, estudantes ou cidadãos?",
-        "answer": "Mantendo completamente os dados pessoais confidenciais fora do registro de conformidade. Os perfis do Quay impõem sinalizadores de mascaramento de dados e recusam cargas brutas de membros, números de cartão de pagamento (PAN), informações de saúde protegidas (PHI) e informações não classificadas controladas (CUI) dentro dos registros do Quay."
+        "question": "Como os perfis protegem registros confidenciais?",
+        "answer": "Os perfis especificam o que mascarar e o que excluir do log. Os exemplos incluem registros brutos de membros, números de cartões de pagamento, informações de saúde protegidas e informações controladas não classificadas."
       },
       {
-        "question": "Por que os nove setores são encomendados das cooperativas de crédito às forças armadas dos EUA?",
-        "answer": "As cooperativas de crédito e CDFIs estão em primeiro lugar porque os testadores ao vivo estão prontos agora. Os oito setores restantes – organizações sem fins lucrativos, educação, pagamentos/MSB, bancos e seguros, saúde, energia e serviços públicos, governo civil e militar dos EUA – seguem em ordem crescente de sensibilidade dos dados, supervisão multiagências e requisitos de infraestrutura crítica."
+        "question": "Como você escolheu a ordem de lançamento?",
+        "answer": "Após o primeiro perfil, classificamos os setores pela sensibilidade dos seus dados, pelo número de agências envolvidas e pelas regras para infraestrutura crítica. O governo civil e os militares dos EUA são planos a longo prazo."
       }
     ],
     "project": [
       {
-        "question": "Por que o software Bitcoin de alta conformidade deveria ser de código aberto?",
-        "answer": "Ferramentas de conformidade de código fechado forçam os administradores e examinadores de risco a confiar nas afirmações de um fornecedor sem verificar o código. Os controles de código aberto permitem que qualquer engenheiro, membro do conselho ou auditor leia a lógica exata do Rust, execute os testes e verifique se o controle duplo e as listas de permissões não podem ser ignorados silenciosamente."
+        "question": "Porquê publicar o código dos controlos institucionais?",
+        "answer": "Um revisor pode inspecionar como o Quay verifica uma solicitação e executar um teste que tenta contornar a regra. Por exemplo, a pessoa que propõe uma alteração não deverá poder aprová-la."
       },
       {
         "question": "Como o Bitcoin Quay se relaciona com o Bitcoin Decoded e o Bitcoin Commons?",
-        "answer": "Bitcoin Quay é um fork de conformidade independente do nó completo BTCDecoded/blvm mantido pelo The Bitcoin Commons. Quay mantém o consenso upstream e o código do nó intactos, mescla tags de lançamento upstream, adiciona uma caixa de conformidade separada em quay/ e nunca envia alterações de fork de volta para controles remotos BTCDecoded."
+        "answer": "O repositório Bitcoin Quay é um fork do BTCDecoded/blvm, mantido upstream pelo The Bitcoin Commons. Quay rastreia lançamentos BLVM, mantém o código de consenso intacto e adiciona uma caixa de conformidade separada em quay/."
       },
       {
         "question": "Como os desenvolvedores ou revisores de conformidade podem contribuir agora?",
-        "answer": "Clone https://github.com/Bitcoin-Quay/Bitcoin_Quay (MIT license), read CONTRIBUTING.md, and open pull requests against main. Start with quay/ tests (`cargo test --manifest-path quay/Cargo.toml`) or docs. Credit-union profiles are still maturing with live testers—expect review on control-design changes."
+        "answer": "Clone https://github.com/Bitcoin-Quay/Bitcoin_Quay e leia CONTRIBUTING.md. Comece com a documentação ou execute `cargo test --manifest-path quay/Cargo.toml`. Abra solicitações pull em main."
       },
       {
         "question": "Onde as vulnerabilidades de segurança devem ser relatadas?",
-        "answer": "Relate bugs no código de autoria do Quay (quay/ou site/) em particular aos mantenedores do Bitcoin Quay por meio de relatórios de vulnerabilidade privados do GitHub ou de nosso e-mail de contato público. Vulnerabilidades de consenso, P2P ou nó no BLVM upstream devem ser relatadas diretamente ao Bitcoin Commons Security."
+        "answer": "Relate vulnerabilidades em quay/, mint/ ou website/ de forma privada por meio do recurso de relatório de vulnerabilidades do GitHub ou por e-mail para a equipe do Quay. Envie problemas de nó BLVM upstream, consenso ou peer-to-peer diretamente para Bitcoin Commons Security."
       }
     ],
     "breakdown": [
       {
-        "question": "Qual é a diferença entre as camadas Node, Profiles e SDK?",
-        "answer": "A camada Node emparelha o nó completo BLVM upstream com o kernel de conformidade Quay compartilhado (controle duplo, evidências somente anexadas, listas de permissões e recusas definitivas). Os perfis são arquivos TOML simples que trocam os conectores aprovados de cada setor e os critérios de passagem do auditor. Os aplicativos SDK são fluxos de trabalho humanos opcionais, como consoles ou exportadores de pacotes de exames, que se comunicam apenas por meio da lista de permissões do kernel."
+        "question": "O que cada camada faz?",
+        "answer": "BLVM verifica transações. Quay corre ao lado dele e aplica regras de aprovação. Os perfis definem requisitos específicos do setor. Os desenvolvedores usam o SDK para criar aplicativos que funcionem dentro dessas regras."
       },
       {
         "question": "Como funciona o controle duplo maker/checker no Bitcoin Quay?",
-        "answer": "Uma função de Criador ou Conformidade cria uma intenção estruturada para uma alteração sensível e um Verificador separado a aprova ou rejeita. O kernel Quay impõe no código que o criador de uma intenção nunca pode decidir sua própria solicitação, enquanto as funções de Visualizador e Examinador permanecem estritamente somente leitura."
+        "answer": "Um Maker ou responsável pela conformidade envia uma solicitação. Um verificador separado aprova ou rejeita. Os visualizadores e examinadores só podem ler os registros."
       },
       {
         "question": "O que acontece se um aplicativo tentar se conectar a um fornecedor não aprovado?",
-        "answer": "O kernel recusa automaticamente. Cada integração externa deve nomear um conector explicitamente listado na lista de permissões do perfil ativo do setor, bloqueando conexões shadow ou ad-hoc antes de serem executadas."
+        "answer": "Quay verifica o perfil ativo e bloqueia a conexão se o conector do fornecedor estiver faltando na lista de aprovados."
       },
       {
-        "question": "Por que o Bitcoin Quay recusa a custódia de chaves, envios de formato livre, armazenamento PAN e arquivos ACH?",
-        "answer": "Recusar essas superfícies intencionalmente mantém a camada de conformidade pequena, testável e livre de custódia de alto risco ou escopo de dados do titular do cartão. As chaves privadas, o core banking, o processamento de cartões e a originação de ACH permanecem em sistemas institucionais dedicados, enquanto o Quay rastreia as intenções de governança e os IDs de decisão do fornecedor."
+        "question": "Por que manter a custódia e o processamento de pagamentos separados?",
+        "answer": "As instituições utilizam sistemas separados para custódia e processamento de pagamentos. Eles avaliam o processamento do cartão em relação ao processamento PCI DSS e ACH em relação às Regras Operacionais NACHA, quando aplicável. Quay precisa do registro de aprovação e do ID de decisão do fornecedor para documentar uma alteração."
       },
       {
         "question": "Como os examinadores ou auditores analisam as evidências do Bitcoin Quay?",
-        "answer": "Os examinadores recebem uma exportação somente leitura do log de evidências JSON somente anexado contendo cada ator, ação, carimbo de data/hora e ID de decisão do fornecedor externo. Como os perfis rejeitam atestado = verdadeiro no momento do carregamento, os critérios de faixa de pedestres servem estritamente como mapas de projeto testáveis ​​para revisão independente."
+        "answer": "Os examinadores podem exportar um log JSON somente leitura mostrando quem agiu, o que fez, quando o fez e qualquer ID de decisão do fornecedor vinculado. As faixas de pedestres mostram quais critérios um auditor pode testar em relação a esses registros."
       }
     ],
     "ecosystem": [
       {
-        "question": "Is an ecosystem listing on bitcoinquay.com the same as approving a connector in my profile?",
-        "answer": "No. The website directory is discovery only. Authorizing `core-query`, `sanctions-vendor`, or any other connector still requires a dual-controlled integration intent on your active TOML profile allowlist. A Galoy card on the site does not enroll Galoy by itself."
+        "question": "Como aprovamos uma conexão?",
+        "answer": "O perfil ativo deve listar a conexão. Uma pessoa solicita e uma segunda pessoa analisa a solicitação."
       },
       {
-        "question": "Does Bitcoin Quay ship Galoy's closed banking core in this repository?",
-        "answer": "No. This MIT repository ships Quay governance (`quay/`), the lab enclosed mint (`mint/`), and public contracts such as core-query totals JSON under mint/fixtures/core-query/. Galoy's proprietary core is not vendored here. Galoy is named as a preferred producer of the totals report for the information-sharing beachhead."
+        "question": "O repositório Quay inclui o software bancário de Galoy?",
+        "answer": "Não. O repositório inclui o formato do relatório e arquivos de amostra. Galoy fornece seu próprio software bancário."
       },
       {
-        "question": "What does the Galoy / core-query beachhead actually share today?",
-        "answer": "Read-only aggregates only: a `CoreTotals` JSON file with four fields (unit, member_liabilities_minor, net_settled_minor, closed_minor) — no member identifiers — plus vendor decision ids recorded when Maker and Checker approve a `core-query` integration intent. It is not a payment rail, not Lightning quotes, and not ACH."
+        "question": "Que informações Galoy compartilha?",
+        "answer": "O relatório fornece a unidade de conta e três totais que cobrem as responsabilidades dos membros, a liquidação líquida e os valores fechados. Exclui identificadores de membros. Quay registra o ID de decisão do fornecedor separadamente quando a equipe aprova a conexão."
       },
       {
-        "question": "Can a credit union that does not run Galoy still use the same core-query schema?",
-        "answer": "Yes. The file format is vendor-agnostic. A credit union on another core exports the same four fields, or uses a Galoy lab tenant clearly labeled not the system of record. `mint-auditor --core-totals` compares net_settled_minor and closed_minor to mint books when the enclosed mint profile is in use."
+        "question": "Outro sistema bancário pode fornecer o mesmo relatório?",
+        "answer": "Sim. Qualquer sistema bancário central pode exportar os mesmos quatro campos. O auditor da Casa da Moeda compara os totais de liquidação e fechamento com os livros da Casa da Moeda."
       }
     ]
   },
   "glossaryTerms": [
     {
       "slug": "quay",
-      "term": "Cais",
-      "definition": "Uma aterrissagem sólida ao longo de águas navegáveis ​​– e, em Bitcoin Quay, o muro de conformidade inspecionável onde instituições regulamentadas atracam para o Bitcoin soberano atrás de seus próprios muros."
+      "term": "Quay",
+      "definition": "Um pouso em águas navegáveis. No Bitcoin Quay, é onde uma instituição se conecta ao Bitcoin e gerencia como ele executa seu nó."
     },
     {
       "slug": "dual-control",
-      "term": "Controle duplo (criador/verificador)",
-      "definition": "Uma regra de duas pessoas aplicada no código: uma pessoa autorizada propõe uma alteração sensível (Maker) e uma pessoa diferente aprova ou rejeita (Checker). Ninguém pode aprovar seu próprio pedido."
+      "term": "Controle duplo (Maker / Checker)",
+      "definition": "Uma pessoa propõe uma mudança (Maker) e outra aprova ou rejeita (Checker). O software bloqueia a autoaprovação."
     },
     {
       "slug": "append-only-evidence-log",
       "term": "Registro de evidências somente anexadas",
-      "definition": "Uma linha do tempo não editável onde cada proposta e decisão adiciona um novo registro mostrando quem agiu, o que aconteceu, quando ocorreu e qualquer ID de decisão de fornecedor externo vinculado."
+      "definition": "Uma história que cresce somando registros. Uma nova decisão deixa o pedido original intacto."
     },
     {
       "slug": "integration-allowlist",
       "term": "Lista de permissões de integração",
-      "definition": "Uma lista curta e explícita de sistemas externos aprovados declarados em um perfil do setor. Qualquer conector que não esteja nessa lista será recusado automaticamente."
+      "definition": "A lista de conexões externas permitidas por um perfil. Quay bloqueia conexões ausentes na lista."
     },
     {
       "slug": "industry-profile-pack",
-      "term": "Pacote de perfil da indústria",
-      "definition": "Um arquivo de configuração TOML de texto simples que adapta o kernel Quay compartilhado a um setor regulamentado específico, nomeando seus conectores permitidos, configurações de mascaramento e critérios de faixa de pedestres."
+      "term": "Perfil da indústria",
+      "definition": "Um arquivo de texto em formato TOML que define as conexões permitidas, regras de mascaramento e critérios de auditoria para um setor."
     },
     {
       "slug": "regulatory-control-crosswalk",
       "term": "Faixa de pedestres de controle regulatório",
-      "definition": "Um mapa escrito mostrando como os controles técnicos correspondem aos critérios que os auditores já testam (como NCUA, SOC 2, HIPAA ou CMMC). Descreve o projeto de controle e nunca é uma certificação."
+      "definition": "Um mapa que liga cada controle a um requisito que um auditor pode testar. Por exemplo, um log de aprovação pode mostrar se duas pessoas revisaram uma alteração."
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Recusa dura de segurança",
-      "definition": "Um limite integrado onde o software rejeita explicitamente operações fora do escopo, incluindo custódia de chaves, envios de carteiras de formato livre, números de cartões de pagamento (PAN), geração de arquivos ACH e cargas úteis de dados pessoais brutos."
+      "term": "Recusa severa de segurança",
+      "definition": "Uma operação que o software bloqueia intencionalmente, como armazenar um número de cartão de pagamento."
     }
   ],
   "mailto": {
     "cuUpdates": {
-      "subject": "Bitcoin Quay – Atualizações de lançamento da Credit Union / CDFI",
-      "body": "Olá equipe Bitcoin Quay,\n\nSou um líder de cooperativa de crédito ou CDFI interessado em lançar atualizações à medida que o projeto avança em direção ao Alpha.\n\nOrganização:\nFunção:"
-    },
-    "contributeInvite": {
-      "subject": "Bitcoin Quay — Solicitação de convite para contribuidor pré-alfa",
-      "body": "Olá equipe Bitcoin Quay,\n\nGostaria de solicitar um convite para o repositório pré-alfa.\n\nIdentificador do GitHub:\nHistórico/área de interesse (kernel Rust, perfis de conformidade, SDK, documentos):"
+      "subject": "Bitcoin Quay novidades de versões para cooperativas de crédito e CDFIs",
+      "body": "Olá equipe Bitcoin Quay,\n\nTrabalho em uma cooperativa de crédito ou CDFI e gostaria de receber novidades sobre as versões.\n\nOrganização:\nFunção:"
     },
     "general": {
-      "subject": "Bitcoin Quay – Pergunta ou Briefing",
+      "subject": "Pergunta sobre Bitcoin Quay ou solicitação de briefing",
       "body": "Olá equipe Bitcoin Quay,"
     }
   },
   "ogCard": {
-    "badge": "MIT · BLVM FORK",
-    "headline": "Bitcoin atrás de muros institucionais.",
-    "subheadline": "Controle duplo de código aberto, evidências somente anexadas e listas de permissões para nove setores regulamentados, começando com cooperativas de crédito e CDFIs.",
+    "badge": "MIT · CONSTRUÍDO NO BLVM",
+    "headline": "Verifique você mesmo as transações Bitcoin.",
+    "subheadline": "Ferramentas de código aberto para executar um nó Bitcoin e documentar mudanças, começando com cooperativas de crédito e CDFIs.",
     "nonCertShort": "Somente design de controle (não uma certificação)",
     "footerLeft": "Bitcoin Quay · Somente design de controle (não uma certificação)",
     "domain": "bitcoinquay.com"
   },
   "llms": {
-    "missionHeading": "Missão em linguagem simples",
-    "missionBody": "Bitcoin Quay é uma missão de código aberto – não uma proposta comercial de SaaS. Ele fornece às instituições regulamentadas ferramentas gratuitas e inspecionáveis ​​para executar o Bitcoin soberanamente atrás de suas próprias paredes, usando controle duplo, registros de evidências somente anexados e listas de permissão de integração rigorosas.",
+    "missionHeading": "Sobre Bitcoin Quay",
+    "missionBody": "O Bitcoin Quay ajuda as cooperativas de crédito e CDFIs a administrar seu próprio nó Bitcoin e registrar quem aprovou cada alteração. É de código aberto e construído no nó Bitcoin Commons BLVM.",
     "architectureHeading": "Arquitetura modular (Nó, Perfis, SDK)",
     "sectorsHeading": "Segmentar setores em ordem de implementação",
     "pagesHeading": "Páginas canônicas",
@@ -900,14 +883,14 @@ export const ptDictionary: SiteDictionary = {
       "Uma certificação SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP ou CMMC",
       "Uma carteira de custódia, armazenamento de chaves ou produto de envio de formato livre",
       "Um produto que armazena PANs ou gera arquivos ACH",
-      "An ecosystem directory listing as an authorized profile connector or a shared ISO/SOC attestation with a named vendor"
+      "Um diretório de ecossistema listado como um conector de perfil autorizado ou um atestado ISO/SOC compartilhado com um fornecedor nomeado"
     ],
-    "quayLexiconLine": "Quay (/kiː/, pronunciado \"kee\") — desembarque marítimo e ponto de atracação institucional de conformidade com Bitcoin."
+    "quayLexiconLine": "Cais (/kiː/, pronunciado “chave”) é um pouso ao longo da água. O Bitcoin Quay ajuda as instituições a administrar seu próprio nó Bitcoin."
   },
   "jsonLd": {
     "organizationKnowsAbout": [
-      "Operações de nó completo do Bitcoin soberano",
-      "Bifurcação Bitcoin Commons BLVM",
+      "Executando um nó completo Bitcoin",
+      "Construído no nó Bitcoin Commons BLVM",
       "Controles de conformidade de cooperativas de crédito e CDFI Bitcoin",
       "Governança de criador/verificador de controle duplo",
       "Registros de evidências de conformidade somente anexados",
@@ -916,7 +899,7 @@ export const ptDictionary: SiteDictionary = {
       "SOC 1 e SOC 2 controlam faixas de pedestres",
       "Mapeamento de controle HIPAA, FERPA, NERC CIP, FedRAMP e CMMC"
     ],
-    "softwareDescription": "Fork de conformidade de código aberto do MIT do BTCDecoded/blvm que fornece um kernel de conformidade Rust separado para controle duplo, registros de evidências somente anexados, listas de permissões de integração, exportações somente leitura do examinador e recusas de segurança rígidas (sem custódia de chave, envios de carteira de formato livre, armazenamento PAN ou geração de arquivo ACH).",
+    "softwareDescription": "Software de código aberto desenvolvido em BTCDecoded/blvm sob a licença do MIT. Um processo Rust separado impõe a aprovação de duas pessoas, limita as conexões externas e mantém um registro somente de anexos para revisão do examinador. O processo de controle rejeita custódia de chaves, transferências irrestritas de carteiras, números de cartões e geração de arquivos ACH.",
     "softwareKeywords": "Bitcoin, BLVM, Bitcoin Commons, controles de conformidade, controle duplo, verificador de fabricante, evidência somente anexada, cooperativa de crédito, CDFI, Rust",
     "contactInstitutional": "atualizações institucionais",
     "contactSecurity": "segurança",
