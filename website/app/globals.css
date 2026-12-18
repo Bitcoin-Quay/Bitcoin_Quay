@@ -185,15 +185,6 @@ p {
   margin: 0 0 1.4rem;
 }
 
-.peek-ahead {
-  margin-top: 1.35rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--line);
-  color: var(--ink);
-  font-family: var(--font-display), monospace;
-  font-size: 0.9rem;
-}
-
 .section-intro {
   max-width: 46rem;
   margin-bottom: 1.5rem;
