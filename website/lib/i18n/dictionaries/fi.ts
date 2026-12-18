@@ -2,9 +2,9 @@ import type { SiteDictionary } from "@/lib/i18n/types";
 
 export const fiDictionary: SiteDictionary = {
   "locale": "fi",
-  "siteTagline": "Suvereenin Bitcoinin avoimen lähdekoodin vaatimustenmukaisuuden valvonta institutionaalisten seinien takana.",
-  "description": "Bitcoin Quay on Bitcoin Commons BLVM -solmun avoimen lähdekoodin haarukka. Se antaa korkean vaatimustenmukaisuuden toimiville teollisuudenaloille – luotto-osuuskunnista ja CDFI:istä alkaen – avoimet hallintalaitteet, joita ne tarvitsevat voidakseen ajaa Bitcoinia suvereenisti omien muuriensa takana.",
-  "nonCertificationNotice": "Vain ohjaussuunnittelu. Bitcoin Quay on aktiivisesti kehitteillä, se ei ole tarkoitettu tuotantojäsen- tai asiakastietoihin, eikä se ole SOC-, PCI-, NACHA-, HIPAA-, FERPA-, FedRAMP- tai CMMC-sertifikaatti.",
+  "siteTagline": "Avoimen lähdekoodin työkalut instituutioille, jotka voivat käyttää omaa Bitcoin-solmuaan ja näyttää, kuinka se toimii.",
+  "description": "Bitcoin Quay auttaa luottoliittoja ja CDFI:itä ylläpitämään omaa Bitcoin-solmuaan ja kirjaamaan, kuka hyväksyi jokaisen muutoksen. Se on avoimen lähdekoodin ja rakennettu Bitcoin Commons BLVM -solmuun.",
+  "nonCertificationNotice": "Bitcoin Quay on aktiivisesti kehitteillä. Älä käytä tuotannon jäsen- tai asiakastietoja. Quay tarjoaa ohjaussuunnitelmia eikä myönnä viranomaishyväksyntää tai sertifiointia.",
   "difficultyLabels": {
     "First": "Ensin",
     "Moderate": "Kohtalainen",
@@ -23,8 +23,8 @@ export const fiDictionary: SiteDictionary = {
       "breakdown": "Erittely",
       "contact": "Ota yhteyttä"
     },
-    "footBrand": "MIT License. Independent compliance fork of BTCDecoded/blvm. Public on GitHub — contributions welcome.",
-    "footNotice": "Vain ohjaussuunnittelu. Bitcoin Quay on aktiivisesti kehitteillä, se ei ole tarkoitettu tuotantojäsen- tai asiakastietoihin, eikä se ole SOC-, PCI-, NACHA-, HIPAA-, FERPA-, FedRAMP- tai CMMC-sertifikaatti.",
+    "footBrand": "Rakennettu BTCDecoded/blvm:lle konsensuskoodilla ennallaan. MIT:n lisensoitu. Lähde saatavilla GitHubista.",
+    "footNotice": "Bitcoin Quay on aktiivisesti kehitteillä. Älä käytä tuotannon jäsen- tai asiakastietoja. Quay tarjoaa ohjaussuunnitelmia eikä myönnä viranomaishyväksyntää tai sertifiointia.",
     "footLinks": {
       "industries": "Toimialat",
       "project": "Projekti",
@@ -50,16 +50,16 @@ export const fiDictionary: SiteDictionary = {
   "faqSection": {
     "kicker": "Kysymyksiä ja vastauksia",
     "defaultHeading": "Yleisiä kysymyksiä",
-    "defaultIntro": "Suorat vastaukset selkeällä englannin kielellä ohjauksen suunnitteludokumentaatiomme mukaisesti."
+    "defaultIntro": "Kysymyksiä siitä, miten Quayn säätimet toimivat."
   },
   "routes": {
     "home": {
       "key": "home",
       "path": "/",
       "navLabel": "Kotiin",
-      "title": "Bitcoin Quay — Avoimet hallintalaitteet suvereenille Bitcoinille",
-      "ogTitle": "Bitcoin institutionaalisten seinien takana – avoin valvonta suvereenille Bitcoinille",
-      "description": "Bitcoin Quay on Bitcoin Commons BLVM -solmun avoimen lähdekoodin haarukka. Se antaa korkean vaatimustenmukaisuuden toimiville teollisuudenaloille – luotto-osuuskunnista ja CDFI:istä alkaen – avoimet hallintalaitteet, joita ne tarvitsevat voidakseen ajaa Bitcoinia suvereenisti omien muuriensa takana.",
+      "title": "Bitcoin Quay | Suorita oma Bitcoin-solmuasi",
+      "ogTitle": "Suorita oma Bitcoin-solmuasi. Näytä, miten se toimii.",
+      "description": "Bitcoin Quay auttaa luottoliittoja ja CDFI:itä ylläpitämään omaa Bitcoin-solmuaan ja kirjaamaan, kuka hyväksyi jokaisen muutoksen. Se on avoimen lähdekoodin ja rakennettu Bitcoin Commons BLVM -solmuun.",
       "keywords": [
         "Bitcoin Quay",
         "suvereeni Bitcoin-yhteensopivuus",
@@ -78,20 +78,15 @@ export const fiDictionary: SiteDictionary = {
       "key": "industries",
       "path": "/industries",
       "navLabel": "Toimialat",
-      "title": "Toimialat ja sertifioinnit",
-      "ogTitle": "Yhdeksän korkean vaatimusten mukaista sektoria yhdessä avoimessa Bitcoin-ytimessä",
-      "description": "Tutustu yhdeksään säänneltyyn sektoriin, joihin Bitcoin Quay on kohdistettu – alkaen luottoyhtiöistä ja CDFI:istä – sekä NCUA:n, SOC:n, FERPA:n, FinCENin, HIPAA:n, NERC CIP:n, FedRAMP:n ja CMMC:n valvontateitä. Vain ohjaussuunnittelu.",
+      "title": "Industries & Frameworks",
+      "ogTitle": "Kuinka Bitcoin Quayn valvontaa sovelletaan yhdeksällä sektorilla",
+      "description": "Katso, kuinka Bitcoin Quay kartoittaa ehdotetut säädöt alan kehyksiin, alkaen luottoyhtiöistä ja CDFI:istä.",
       "keywords": [
-        "Bitcoin luottoliittoille",
-        "CDFI Bitcoin -infrastruktuuri",
-        "NCUA-kokeen todisteet Bitcoin-solmu",
-        "voittoa tavoittelematon Bitcoinin hallinto",
-        "koulutus FERPA Bitcoinin raja",
-        "MSB FinCEN Bitcoin -yhteensopivuuden valvonta",
-        "pankkivakuutus Bitcoinin kaksoishallinta",
-        "terveydenhuollon HIPAA Bitcoin-ohjausristeys",
-        "energia NERC CIP Bitcoinin hallinto",
-        "hallituksen FedRAMP CMMC Bitcoin-ohjauskartoitus"
+        "luottoyhtiöt",
+        "CDFI:t",
+        "Bitcoin-solmuohjaimet",
+        "NCUA",
+        "FFIEC"
       ],
       "sitemapPriority": 0.9,
       "changeFrequency": "monthly"
@@ -101,16 +96,14 @@ export const fiDictionary: SiteDictionary = {
       "path": "/project",
       "navLabel": "Projekti",
       "title": "Projekti",
-      "ogTitle": "Miksi korkean tason Bitcoin-ohjelmisto kuuluu julkisuuteen",
-      "description": "Why regulated Bitcoin controls should be open source, how the Bitcoin Quay repository tracks BTCDecoded/blvm under the MIT license, and how to contribute on GitHub.",
+      "ogTitle": "Miksi Bitcoin Quay julkaisee koodinsa ja testinsä",
+      "description": "Miksi säänneltyjen Bitcoin-ohjaimien tulisi olla avoimen lähdekoodin, kuinka Bitcoin Quay -tietovarasto seuraa BTCDecoded/blvm:ää MIT-lisenssin alaisena ja miten osallistua GitHubiin.",
       "keywords": [
-        "avoimen lähdekoodin vaatimustenmukaisuusohjelmisto",
-        "Rust Bitcoin -yhteensopivuuslaatikko",
-        "Bitcoin Commons BLVM -haarukka",
-        "kaksoisohjauksen tarkastuslokikoodi",
-        "MIT lisensoi Bitcoin-yhteensopivuus",
-        "avoimen lähdekoodin talouskokeen todisteet",
-        "osallistua Bitcoin Quayyn"
+        "Bitcoin Quay",
+        "BLVM",
+        "Ruoste",
+        "Bitcoin Commons",
+        "avoimen lähdekoodin vaatimustenmukaisuustyökalut"
       ],
       "sitemapPriority": 0.85,
       "changeFrequency": "monthly"
@@ -119,16 +112,15 @@ export const fiDictionary: SiteDictionary = {
       "key": "ecosystem",
       "path": "/ecosystem",
       "navLabel": "Ecosystem",
-      "title": "Ecosystem discovery directory",
-      "ogTitle": "Control-design lanes & core-query producers",
-      "description": "Curated directory grouped by control-design lanes — third-party tools and named core-query totals producers (including Galoy for the information-sharing beachhead). Discovery only — not the TOML integration allowlist or an endorsement.",
+      "title": "Ecosystem",
+      "ogTitle": "Bitcoin-lompakot, solmutyökalut ja muut projektit Quayn rinnalla",
+      "description": "Tutustu Quayssa harkittaviin Bitcoin-lompakoihin, Lightning-työkaluihin ja holveihin. Listaus ei ole suositus eikä aktiivinen yhteys.",
       "keywords": [
-        "Bitcoin Quay ecosystem",
-        "core-query connector",
-        "Galoy core-query",
-        "credit union Bitcoin sidecars",
-        "BLVM compliance integrations",
-        "information sharing beachhead"
+        "Bitcoin Quay",
+        "Salaman lompakot",
+        "Bitcoin-holvit",
+        "BLVM",
+        "Galoy"
       ],
       "sitemapPriority": 0.75,
       "changeFrequency": "monthly"
@@ -137,18 +129,15 @@ export const fiDictionary: SiteDictionary = {
       "key": "breakdown",
       "path": "/breakdown",
       "navLabel": "Erittely",
-      "title": "Täysi erittely",
-      "ogTitle": "Node, profiilit ja SDK – täydellinen Bitcoin Quayn tekninen erittely",
-      "description": "Bitcoin Quayn täydellinen arkkitehtoninen erittely: Solmuydin vs. TOML-alan profiilit vs. SDK-sovellukset, yhdeksän sektorin vaikeusluokitukset, kehyksen ylitysmatriisi, jaetut hallintalaitteet, kovat kieltäytymiset ja sanasto.",
+      "title": "Täysi hajoaminen",
+      "ogTitle": "Kuinka Bitcoin Quayn solmu, profiilit ja sovellukset toimivat yhdessä",
+      "description": "Tutustu Quayn arkkitehtuuriin, vertaa ehdotettuja alan valvontamenetelmiä auditointikehyksiin ja katso, mitä tarkastajat voivat arvioida.",
       "keywords": [
-        "maker checker Bitcoinin hallinto",
-        "liitä vain todisteloki",
-        "Bitcoin-integraation sallittu luettelo",
-        "solmuprofiilien SDK-arkkitehtuuri",
-        "tutkijan vain luku -muotoinen Bitcoin-vienti",
-        "SOC 1 SOC 2 Bitcoin-risteys",
-        "ei-säilöönoton Bitcoin-yhteensopivuuskerros",
-        "BLVM:n erillinen vaatimustenmukaisuusprosessi"
+        "Bitcoin Quay",
+        "BLVM",
+        "kahden hengen hyväksyntä",
+        "tarkastuslokit",
+        "alan profiilit"
       ],
       "sitemapPriority": 0.9,
       "changeFrequency": "monthly"
@@ -158,245 +147,244 @@ export const fiDictionary: SiteDictionary = {
       "path": "/contact",
       "navLabel": "Ota yhteyttä",
       "title": "Ota yhteyttä",
-      "ogTitle": "Contact Bitcoin Quay — CU/CDFI updates and GitHub contributions",
-      "description": "Reach Bitcoin Quay by email for Credit Union and CDFI release updates or institutional briefings. Open-source contributions happen on GitHub. No form storage or member data.",
+      "ogTitle": "Ota yhteyttä Bitcoin Quayyn päivityksiä tai lisäyksiä varten",
+      "description": "Lähetä Bitcoin Quay sähköpostitse luottoyhdistyksen ja CDFI:n julkaisupäivityksiä tai instituutioiden tiedotustilaisuuksia varten. Osallistujat voivat löytää projektin GitHubista.",
       "keywords": [
-        "Credit Union Bitcoin -julkaisupäivitykset",
-        "CDFI Bitcoin pilottipäivitykset",
-        "Bitcoin Quay GitHub contribute",
-        "institutionaalinen Bitcoin-tiedotus",
-        "Bitcoin Quayn yhteystiedot"
+        "Bitcoin Quayn yhteystiedot",
+        "luottoyhdistyksen julkaisupäivitykset",
+        "CDFI-julkaisupäivitykset",
+        "Bitcoin Quay GitHub",
+        "instituutioiden tiedotustilaisuus"
       ],
       "sitemapPriority": 0.6,
       "changeFrequency": "monthly"
     }
   },
   "constellation": {
-    "ariaLabel": "Kohdista korkean vaatimustenmukaisuuden aloille käyttöönottojärjestyksessä, alkaen luottoyhtiöistä ja CDFI:stä",
-    "tag": "Käyttöönoton konstellaatio",
-    "meta": "9 säänneltyä alaa · #1 live-testaajat valmiina",
-    "core": "BLVM + QUAY KERNEL",
-    "firstTierLabel": "Ensimmäinen · live-testaajat"
+    "ariaLabel": "Suunniteltu käyttöönotto sektoreittain, alkaen luottoyhtiöistä ja CDFI:stä",
+    "tag": "Käyttöönottotilaus",
+    "meta": "Luottoyhtiöt ensin, kahdeksan alaa perässä",
+    "core": "BLVM + QUAY",
+    "firstTierLabel": "Ensimmäinen profiili"
   },
   "lexicon": {
-    "sectionAriaLabel": "Quay — sanakirjamerkintä",
+    "sectionAriaLabel": "Sanakirjamerkintä laiturille",
     "kicker": "Etymologia ja merkitys",
     "headword": "quay",
     "pronunciationCue": "äännetään \"kee\" (riimei avaimen kanssa)",
     "partOfSpeech": "substantiivi · meri",
     "originNote": "Vanha ranskalainen kai · Kelttiläinen cai",
     "senseMaritimeTag": "merenkulun",
-    "senseMaritime": "Purjehduskelpoisen veden varrelle rakennettu kiinteä kivi- tai betonilaiva, jossa alukset kiinnittyvät turvallisesti lastaamista ja purkamista varten.",
+    "senseMaritime": "Veden varrella oleva maihinnousu, jossa veneet sitoutuvat lastaamaan ja purkamaan.",
     "senseInstitutionalTag": "Bitcoin Quay",
-    "senseInstitutional": "Vankka vaatimustenmukaisuuden lasku, jossa säännellyt laitokset kiinnittyvät avoimeen Bitcoin-verkkoon turvallisesti omien seinien takana.",
-    "caption": "Avovesi pysyy ylävirtaan The Bitcoin Commonsissa (BTCDecoded/blvm); laituri on tarkastettava satamaseinä, jonka lautasi ja tutkijat voivat tarkistaa.",
-    "institutionalDescription": "Vankka vaatimustenmukaisuuden lasku, jossa säännellyt laitokset kiinnittyvät avoimeen Bitcoin-verkkoon turvallisesti omien seinien takana."
+    "senseInstitutional": "Missä laitos muodostaa yhteyden Bitcoiniin omalla laitteistollaan.",
+    "caption": "Avovesi on Bitcoin. Laituri on se osa, jonka lautakuntasi ja tarkastajat voivat tarkastaa.",
+    "institutionalDescription": "Missä laitos muodostaa yhteyden Bitcoiniin omalla laitteistollaan."
   },
   "home": {
     "hero": {
-      "kicker": "Avoimen lähdekoodin yhteensopivuus suvereenille Bitcoinille",
-      "title": "Bitcoin institutionaalisten seinien takana.",
-      "subtitle": "Avoimet hallintalaitteet maailman korkeimman vaatimustenmukaisuuden aloille.",
-      "catchphrase": "Yhdistämme Bitcoinin luottoliittoihin, sairaaloihin, yleishyödyllisiin laitoksiin ja julkisiin instituutioihin antamalla niille ilmaisia, tarkastettavat työkalut, joilla sitä voidaan käyttää itse – luovuttamatta avaimia tai kirjausketjua suljetulle toimittajalle.",
-      "ctaUsersLabel": "Tutustu toimialoihin ja sertifiointeihin",
+      "kicker": "Avoimen lähdekoodin ohjelmisto",
+      "title": "Miksi rakensimme Quayn",
+      "subtitle": "Oppilaitoksesi ylläpitää solmua ja pitää kirjaa.",
+      "catchphrase": "Rakensimme Quayn, jotta laitokset voivat tarkistaa Bitcoin-tapahtumat itse. Sen hallintalaitteet kattavat henkilöstön solmua koskevat päätökset. Jäsenet, jotka käyttävät omavaraisia ​​lompakoita, pitävät omat avaimensa. Luottoliitto hoitaa sisäisen reskontransa saldot. Quayn ohjaustaso ei koskaan sisällä yksityisiä avaimia.",
+      "ctaUsersLabel": "Katso alat ja viitekehykset",
       "ctaContributorsLabel": "Tutustu projektiin"
     },
     "helloWorld": {
-      "kicker": "Hei maailma",
-      "heading": "Miksi hyvin yhteensopivien ohjelmistojen pitäisi olla avoimen lähdekoodin?",
+      "kicker": "Miksi avoimen lähdekoodin",
+      "heading": "Kuka tarkastaa hyväksymissäännöt?",
       "paragraphs": [
-        "Juuri nyt, jos luottolaitos, sairaala tai kaupungin toimisto haluaa koskea Bitcoiniin, he kohtaavat ruman kompromissin. He joko pysyvät sivussa tai allekirjoittavat sopimuksen suljetun lähdekoodin toimittajan kanssa ja sanovat tutkijalleen: \"Luota meihin, myyjä hoitaa sen.\"",
-        "Tutkijat vihaavat mustia laatikoita. Kun säännöt on piilotettu patentoitujen ohjelmistojen sisään, kukaan – ei riskipäällikkö, ei tilintarkastaja eikä yleisö – voi varmistaa, kuinka hyväksynnät todella toimivat, tai todistaa, ettei yksittäinen henkilö voisi ohittaa niitä.",
-        "Bitcoin Quay kääntää tämän mallin. Jokainen vaatimustenmukaisuuden valvonta – kaksoishyväksyntä, vain liitettävien todisteiden lokit ja tiukat yhteyksien sallittujen luettelot – ovat yksinkertaisessa, luettavassa avoimessa lähdekoodissa. Emme myy SaaS-tilausta; rakennamme julkisen hyvän sillan, jotta säännellyt laitokset voivat käyttää Bitcoinia omalla laitteistollaan ja todistaa toimintansa jokaisen vaiheen."
-      ],
-      "peekAhead": "Seuraavaksi: todellinen ryhmä, jonka kanssa todistamme tämän ensin – ja miksi aloittaminen luottoyhtiön muurien takana avaa kaiken seuraavan."
+        "Oletetaan, että henkilökunnan jäsen ehdottaa uutta yhteyttä solmulle. Mikä estää henkilöä hyväksymästä omaa pyyntöään?",
+        "Kirjallinen käytäntö kertoo tutkijalle, mitä pitäisi tapahtua. Koodiin pääsyn avulla arvioija voi testata, mitä todellisuudessa tapahtuu, kun sama henkilö yrittää hyväksyä.",
+        "Quay julkaisee säännön ja sen testit. Tiimi voi tarkistaa, kuinka Quay tunnistaa arvioijan ja kuinka se kirjaa päätöksen lokiin, joka hyväksyy vain uudet merkinnät."
+      ]
     },
     "sneakPeek": {
-      "kicker": "Sneak Peek · Sektori #1",
-      "heading": "Alkaen luottoyhtiöistä ja CDFI:istä.",
-      "body": "Luottoyhtiöt ja yhteisön kehitysrahoituslaitokset (CDFI) palvelevat oikeita ihmisiä – ei Wall Streetin osakkeenomistajia. Ne ovat myös yksi Amerikan huolellisimmin tutkituista laitoksista, ja jäsenet, vapaaehtoislautakunnat, liittovaltion tai osavaltion tutkijat ja maksukumppanit tarkkailevat jokaista liikettä. Luottoosuuskuntien ja CDFI-yhteensopivien Bitcoinin käyttömahdollisuuksien antaminen omien seinien takana tarkoittaa, että heidän jäsenensä voivat osallistua avoimeen rahaverkkoon poistumatta heidän lähiönsä palvelevasta luotetusta laitoksesta. Koska live-luottoliittojen testaajat ovat valmiita tarkastamaan nämä säädöt todella tänään, Bitcoin Quay alkaa tästä.",
-      "ctaLabel": "Luottoliitto vai CDFI:n johtaja? Sähköposti julkaisupäivityksiä varten"
+      "kicker": "Mistä aloitamme",
+      "heading": "Miksi luottoyhtiöt ja CDFI:t",
+      "body": "Luottoyhtiöt ja yhteisökehitysrahoituslaitokset (CDFI) palvelevat paikallisia yhteisöjä ja joutuvat säännöllisiin tarkastuksiin. Luottoyhtiöt ovat ilmaisseet kiinnostuksensa Quayn valvontalaitteiden testaamiseen. Valmistelemme ensimmäistä toimialaprofiilia heidän toiminnalliset tarpeitaan ajatellen.",
+      "ctaLabel": "Hanki julkaisupäivityksiä luottoyhtiöille"
     },
     "deeperDive": {
-      "kicker": "Iso kuva",
-      "heading": "Yksi jaettu ydin. Modulaariset säännöt yhdeksälle säännellylle alalle.",
-      "intro": "Vaatimustenmukaisuus näyttää villisti erilaiselta kuin paikallinen luottoliitto, sairaala tai Yhdysvaltain armeija – pinnalla. Alla lähes jokainen säännelty organisaatio tarvitsee täsmälleen saman turvallisuusmekaniikka: kaksi henkilöä arkaluontoisissa muutoksissa, ei-muokattava tietue tapahtuneesta, lyhyt sallittu luettelo hyväksytyistä ulkopuolisista yhteyksistä ja vain luku -näkymä tutkijoille.",
-      "orderNote": "Kartoitamme yhdeksän alaa sääntelyn ja toiminnan vaikeusjärjestykseen – pidämme luottoyhtiöt ja CDFI:t aina etusijalla, koska live-testaajat ovat nyt valmiina, ja sen jälkeen tulevat järjestöt, koulutus, maksut/MSB, pankki- ja vakuutusala, terveydenhuolto, energia ja yleishyödylliset palvelut, siviilihallinto ja Yhdysvaltain armeija.",
+      "kicker": "Kuinka Quay toimii",
+      "heading": "Jaettu valvonta, eri säännöt sektoreittain",
+      "intro": "Luottoliitto ja sairaala voivat molemmat vaatia kaksi henkilöä hyväksymään muutoksen. He työskentelevät eri tietueiden kanssa, joten he tarvitsevat eri säännöt sille, mikä pysyy yksityisenä ja mitkä järjestelmät voivat muodostaa yhteyden.",
+      "orderNote": "Luottoyhtiöiden osalta aloitamme NCUA-koeohjeista, FFIEC IT Handbookista ja SOC 1- ja SOC 2 -raportoinneista. Muilla aloilla on erilaisia ​​vaatimuksia, alkaen HIPAA:sta ja FERPA:sta yksityisyyden osalta FedRAMP:iin ja CMMC:hen tietoturvaan. Maksujen osalta PCI DSS kattaa korttitiedot ja NACHA-toimintasäännöt säätelevät ACH-siirtoja.",
       "layers": [
         {
-          "name": "1. Solmu (jaettu ydin)",
-          "gloss": "Seuraa ylävirran Bitcoin Commons BLVM -solmua ja yhdistää sen Quay-ohjausmoottoriin: kaksoisohjaus, vain liitteenä olevat todisteet, yhteyden sallittujen luettelot ja kovat turvakiellot."
+          "name": "1. Solmu ja säätimet",
+          "gloss": "BLVM tarkistaa Bitcoin-tapahtumat. Quay toimii erikseen hyväksyntöjen hallintaan ja päätösten kirjaamiseen. Suunnitellut seurantatyökalut toimisivat yksityisesti laitoksessa."
         },
         {
-          "name": "2. Profiilit (teollisuuspaketit)",
-          "gloss": "Pelkkätekstiset määritystiedostot, jotka vaihtuvat kunkin sektorin sallituissa liittimissä, tietojen peittämissäännöissä ja auditoijan ylityskriteereissä – ilman ydinmoottoria."
+          "name": "2. Toimialaprofiilit",
+          "gloss": "Jokainen profiili on tekstitiedosto, jossa luetellaan hyväksytyt yhteydet, peitettävä data ja tarkastuskriteerit kyseiselle sektorille."
         },
         {
-          "name": "3. SDK (Modulaariset sovellukset)",
-          "gloss": "Päälle rakennetut erilliset työkalut, kuten operaattorikonsolit, Lightning-palveluntarjoajan valitsimet ja koepakettien viejät, jotka käyvät läpi vain ytimen sallittujen luettelon."
+          "name": "3. Sovellukset ja työkalut",
+          "gloss": "Kehittäjät voivat käyttää ohjelmistokehityspakettia (SDK) rakentaakseen työkaluja, kuten operaattorikonsolin tai viennin tutkijoille. Samat yhteyssäännöt ovat voimassa."
         }
       ],
-      "ctaLabel": "Lue koko erittely ja kaaviot"
+      "ctaLabel": "Katso koko erittely"
     },
     "commonsStrip": {
-      "kicker": "Ylävirran säätiö",
-      "heading": "Rakennettu Bitcoin Decodedille ja Bitcoin Commonsille.",
-      "paragraph": "Bitcoin Quay on BTCDecoded/blvm-täyssolmun itsenäinen vaatimustenmukaisuushaarukka. Bitcoin Commons ylläpitää ylävirran Bitcoin-validointimoottoria, solmubinaaria ja julkaisutyökaluja avoimesti. Quay pitää tämän konsensuksen ja solmupohjan koskemattomana ja lisää erillisen vaatimustenmukaisuuskerroksen säänneltyjä operaattoreita varten. Kun alkupäässä toimitetaan uusia BLVM-julkaisuja, Quay yhdistää nämä tunnisteet, jotta instituutiot pysyvät mukana avoimen Bitcoin-infrastruktuurin kanssa. Quay on vain alavirtaan - emme koskaan työnnä haarukanvaihtoja takaisin BTCDecoded-kaukosäätimiin.",
+      "kicker": "Bitcoin Commons",
+      "heading": "Rakennettu BLVM-täyssolmuun",
+      "paragraph": "Bitcoin Commons ylläpitää BLVM:ää. Quay seuraa julkaisujaan ja toimii erillisenä prosessina. Tämä antaa laitokselle mahdollisuuden asettaa sääntöjä henkilöstölleen muuttamatta tapaa, jolla solmu tarkistaa Bitcoin-tapahtumat.",
       "ctaLabel": "Käy osoitteessa TheBitcoinCommons.org"
     },
     "contribute": {
-      "kicker": "Liity Asiaan",
-      "heading": "Public MIT repository. Contributions welcome.",
-      "body": "Bitcoin Quay is an open-source mission under the MIT license. The full tree—including the Quay compliance crate, the enclosed lab mint, and this site—is on GitHub. Credit-union profiles are still hardening with live testers; read CONTRIBUTING.md before you open a pull request.",
+      "kicker": "Osallistu",
+      "heading": "Auta rakentamaan Bitcoin Quayä",
+      "body": "Koodi ja testit ovat GitHubissa MIT-lisenssillä. Kehitämme ensimmäistä profiilia luottoyhtiöille ja CDFI:lle. Lue CONTRIBUTING.md ennen vetopyynnön avaamista.",
       "ctaInviteLabel": "View on GitHub",
       "ctaProjectLabel": "Katso kuinka projekti järjestetään"
     }
   },
   "industriesPage": {
-    "kicker": "Instituutioille ja riskiryhmille",
-    "title": "Yhdeksän säänneltyä alaa. Yksi avoin vaatimustenmukaisuusydin.",
-    "lede": "Tämä sivu on tarkoitettu operaattoreille, johtokunnille, valvontaviranomaisille ja tutkijoille, jotka haluavat nähdä, kuinka suvereeni Bitcoin-infrastruktuuri mahtuu institutionaalisten seinien taakse. Emme myy ohjelmistoja – jokainen ohjausprofiili suunnitellaan avoimesti.",
-    "sectorsHeading": "Kohdesektorit käyttöönottojärjestyksessä",
-    "sectorsIntro": "Luottoyhtiöt ja CDFI:t ovat aina etusijalla, koska live-instituutioiden testaajat ovat valmiita tänään. Loput kahdeksan alaa seuraavat sääntelyn ja toiminnan vaikeusjärjestyksessä.",
-    "sampleControlsHeading": "Esimerkki ohjausteemoja",
-    "crosswalkHeading": "Kohdistustiekehykset (vain suunnittelu)",
+    "kicker": "Laitoksille ja riskiryhmille",
+    "title": "Kuinka säädöt eroavat yhdeksästä sektorista",
+    "lede": "Jokainen toimialaprofiili kuvaa, mitkä järjestelmät voivat muodostaa yhteyden Quayyn ja mitä todisteita arvioijat voivat tarkastaa. Kehitämme profiileja julkisessa arkistossa.",
+    "sectorsHeading": "Suunniteltu käyttöönotto sektoreittain",
+    "sectorsIntro": "Aloitamme luottoyhtiöistä ja CDFI:stä. Loput kahdeksan alaa seuraavat arvioitujen sääntely- ja toimintavaikeuksien järjestyksessä.",
+    "sampleControlsHeading": "Esimerkkiohjaimet",
+    "crosswalkHeading": "Asiaankuuluvat viitekehykset ja opastus",
     "difficultySuffix": "vaikeus",
-    "faqHeading": "Kysymyksiä teollisuudesta ja suojatimistä",
-    "faqIntro": "Selkeäkielisiä vastauksia käyttöönottojärjestyksestä, ei-vapauteen perustuvasta hallinnosta ja siitä, mitä valvontatie kattaa.",
-    "calloutTitle": "Oletko valmis seuraamaan Credit Unionin ja CDFI:n käyttöönottoa?",
-    "calloutBody": "Luottoyhtiöt ja CDFI:t ovat todistamassa ensimmäistä profiilia juuri nyt. Ota yhteyttä julkaisupäivityksiin tai lue koko tekninen erittely ja kehysmatriisit.",
-    "calloutCuCta": "Luottoliitto vai CDFI:n johtaja? Sähköposti päivityksiä varten",
+    "faqHeading": "Kysymyksiä toimialan profiileista",
+    "faqIntro": "Kuinka valitsemme toimialat ja mitä arvioija voi oppia profiilista.",
+    "calloutTitle": "Seuraa luottoyhtiöiden käyttöönottoa",
+    "calloutBody": "Hanki päivityksiä ensimmäisestä profiilista tai katso, kuinka sen ehdotetut kontrollit liittyvät taloudellisen valvontakehykseen.",
+    "calloutCuCta": "Hanki julkaisupäivityksiä",
     "calloutBreakdownCta": "Lue koko erittely",
-    "breadcrumbCurrent": "Toimialat ja sertifioinnit"
+    "breadcrumbCurrent": "Industries & Frameworks"
   },
   "projectPage": {
-    "kicker": "Osallistujille ja rakentajille",
+    "kicker": "Osallistujille",
     "title": "Miksi vaatimustenmukaisuusohjelmistot kuuluvat avoimesti.",
-    "lede": "Bitcoin toimii, koska kuka tahansa voi tarkistaa säännöt. Bitcoinin vaatimustenmukaisuuden valvonnan pitäisi toimia samalla tavalla – pelkkä koodi, jonka insinöörit, lautakunnat ja tutkijat voivat itse lukea ja testata.",
-    "reasonsHeading": "Kolme syytä, miksi rakennamme tämän avoimena lähdekoodina",
+    "lede": "Bitcoin toimii, koska kuka tahansa voi tarkistaa säännöt. Bitcoinin vaatimustenmukaisuuden valvonnan pitäisi toimia samalla tavalla: yksinkertainen koodi, jonka insinöörit, lautakunnat ja tutkijat voivat todella lukea ja testata.",
+    "reasonsHeading": "Miksi julkaisemme koodin",
     "reasons": [
       {
         "title": "Ei luota minuun binäärejä",
         "body": "Jos vaatimustenmukaisuussäännössä sanotaan, että valmistaja ei voi hyväksyä omaa muutostaan, kenen tahansa pitäisi pystyä lukemaan tarkka ruosteen rivi ja suorittamaan sen todistava testi."
       },
       {
-        "title": "Kokeen uusinta",
-        "body": "Tilintarkastajat välittävät toistettavista todisteista. Avointen skeemojen ja vain liittävien JSON-lokien avulla laitokset voivat näyttää työnsä ilman toimittajan lukitusta."
+        "title": "Tarkista muutos",
+        "body": "Tarkastaja voi käyttää julkista lokimuotoa rekonstruoidakseen muutoksen ensimmäisestä pyynnöstä lopulliseen päätökseen."
       },
       {
-        "title": "Jaettu turvalattia",
-        "body": "Ohiossa sijaitseva luottoliitto ja maaseutusairaala jakavat 80 prosenttia samoista hallintotarpeista. Yhden tarkastetun ytimen rakentaminen päihittää suljettujen kääreiden keksimisen uudelleen yhdeksän kertaa."
+        "title": "Muut laitokset voivat käyttää valvontaa uudelleen",
+        "body": "Luottoliitto ja sairaala voivat molemmat vaatia toisen henkilön hyväksymään muutoksen. He voivat testata samaa hyväksyntäkoodia ja asettaa erilaisia ​​sääntöjä arkaluonteisten tietojen käsittelylle."
       }
     ],
     "layoutHeading": "Miten arkisto on järjestetty",
-    "layoutIntroBeforeLink": "Laiturin jäljet ylävirtaan",
-    "layoutIntroAfterLink": "ja pitää Quayn oman koodin eristettynä puhtaissa hakemistoissa, joten solmupäivitykset ovat yksinkertaisia.",
+    "layoutIntroBeforeLink": "Quay seuraa julkaisuja",
+    "layoutIntroAfterLink": "ja pitää säätimet erillisissä hakemistoissa solmupäivitysten yksinkertaistamiseksi.",
     "tablePath": "Polku",
     "tableRole": "Rooli",
     "tableDetails": "Mikä siellä asuu",
-    "upstreamNote": "Ylävirran sääntö: Quay yhdistää ylävirran BLVM-julkaisutunnisteet ja poistaa paikalliset polun ohitukset, jotta laatikot rakennetaan siististi crates.io:sta. Emme koskaan työnnä haarukkakoodia takaisin BTCDecoded-kaukosäätimiin.",
-    "contributeKicker": "Osallistujan käyttöoikeus",
-    "contributeTitle": "Public MIT repository. Contributions welcome.",
-    "contributeBody": "The full Bitcoin Quay tree is on GitHub under the MIT license. Live credit union testers are still hardening the first profile—read CONTRIBUTING.md and run quay/ tests before opening a pull request.",
-    "contributeAreasHeading": "Good first contribution areas",
+    "upstreamNote": "Quay seuraa alkupään BLVM-julkaisuja ja jättää konsensuskoodin ennalleen.",
+    "contributeKicker": "Osallistu",
+    "contributeTitle": "Auta kehittämään ensimmäistä profiilia",
+    "contributeBody": "Bitcoin Quay on GitHubissa MIT-lisenssin alaisena. Lue CONTRIBUTING.md ja suorita testit laiturissa/ ennen vetopyynnön avaamista.",
+    "contributeAreasHeading": "Mistä aloittaa",
     "contributeAreas": [
-      "Ruosteydin ja -testit (laituri/): kaksoisohjausinvarianttien vahvistaminen, todisteiden viennin tarkastukset ja kieltäytymistestit.",
-      "Toimialaprofiilit (laituri/profiilit/): puhtaiden TOML-risteysteiden suunnittelu järjestöille, koulutukselle, MSB:lle, pankkialalle, terveydenhuollolle, energialle, siviilihallitukselle ja armeijalle.",
-      "SDK- ja työnkulkutyökalut: vain luku -tutkijan viejät, sallittujen liitinsovittimet ja operaattorin UX.",
-      "Selkeäkielinen dokumentaatio: säädösten kriteerien muuntaminen selkeiksi, testattavissa oleviksi suunnitteluoppaiksi."
+      "Testaa, hylkääkö ruostekoodi laiturissa itsehyväksynnän ja tallentaa jokaisen päätöksen oikein.",
+      "Kartoita puitevaatimus testattavaan ohjausobjektiin laiturissa/profiileissa/.",
+      "Luo vain luku -vienti tutkijoille tai sovitin hyväksyttyä yhteyttä varten.",
+      "Dokumentoi, kuinka kontrollia testataan säädösvaatimusten mukaisesti."
     ],
     "contributeInviteCta": "View on GitHub",
     "contributeBreakdownCta": "Lue koko tekninen erittely",
     "contributeEcosystemCta": "Browse ecosystem listings",
     "securityHeading": "Turvallisuusraportointi",
-    "securityBodyBeforeContact": "Report vulnerabilities in Quay-authored code (quay/, mint/, or website/) privately via GitHub private vulnerability reporting or our",
+    "securityBodyBeforeContact": "Ilmoita Quayn laatiman koodin (laituri/, mint/ tai verkkosivusto/) haavoittuvuuksista yksityisesti GitHubin yksityisen haavoittuvuusraportoinnin tai meidän kauttamme.",
     "securityBodyAfterContact": "Ylävirran BLVM:n konsensus-, P2P- tai solmuvirheet kuuluvat suoraan",
     "securityCommonsLink": "Bitcoin Commons Security",
     "faqHeading": "Kysymyksiä avoimen lähdekoodin projektista",
-    "faqIntro": "How Bitcoin Quay stays aligned with upstream Bitcoin Commons and how to contribute on GitHub.",
+    "faqIntro": "Kuinka Bitcoin Quay pysyy linjassa alkuvirran Bitcoin Commonsin kanssa ja kuinka osallistua GitHubissa.",
     "breadcrumbCurrent": "Projekti"
   },
   "breakdownPage": {
-    "kicker": "Projektin täydellinen erittely",
-    "title": "Kuinka Bitcoin Quay jakaa solmun, säännöt ja sovellukset.",
-    "lede": "Täydellinen, selkeä kielikartta siitä, mitä jokainen säännelty laitos jakaa solmutasolla, mikä pysyy modulaarisena toimialakohtaisesti ja mitä kehysteitä suunnittelemme.",
-    "archHeading": "1. Arkkitehtuuri: solmu, profiilit ja SDK",
-    "archIntro": "Sen sijaan, että Quay olisi rakentanut yhdeksän erillistä haarukkaa yhdeksälle toimialalle, se erottaa yleismekaniikka toimialakohtaisista säännöistä ja ihmisten työnkuluista.",
-    "archFigureAria": "Kolmikerroksinen Bitcoin Quay -arkkitehtuuri: Solmuydin, teollisuusprofiilit ja SDK-sovellukset",
-    "archSdkBadge": "Taso 3 · Modulaariset sovellukset",
-    "archSdkTitle": "SDK-sovellukset (ihmisen työnkulku ja sovittimet)",
+    "kicker": "Tekninen yleiskatsaus",
+    "title": "Kuinka solmu, säännöt ja sovellukset toimivat yhdessä",
+    "lede": "Katso, mitkä kontrollit instituutiot jakavat, mitä muutoksia sektoreittain ja mihin kehyksiin ne kartoitetaan.",
+    "archHeading": "1. Solmu, profiilit ja SDK",
+    "archIntro": "Toimielimet käyttävät samaa hyväksymisprosessia. He voivat muuttaa sallimiaan yhteyksiä valitsemalla toisen profiilin.",
+    "archFigureAria": "Kolme Bitcoin Quay-kerrosta BLVM-solmusta ja Quay-ohjaimista alan profiileihin ja sovelluksiin",
+    "archSdkBadge": "Taso 3 · Sovellukset",
+    "archSdkTitle": "SDK:lla rakennetut työkalut",
     "archSdkChips": [
       "Käyttökonsoli",
-      "LSP / Rail Valinta",
-      "Tenttikansioiden viejä",
-      "Sallitut liittimet"
+      "Maksupalveluntarjoajan valinta",
+      "Tenttitietueiden vienti",
+      "Hyväksytyt liitännät"
     ],
-    "archSdkNote": "Puhuu vain ytimen sallittujen luettelon kautta. Älä koskaan koske raakanäppäimiin tai ohituspolkuihin.",
-    "archConnectorProfiles": "↑ lukee sääntöjä ja lähettää aikeet ↓",
-    "archProfilesBadge": "Kerros 2 · Teollisuuspakkaukset",
-    "archProfilesTitle": "Profiilit ja Crosswalk-määritykset (TOML)",
-    "archProfilesNote": "Swapit sektoriliittimissä, peittosäännöissä ja tilintarkastuskriteereissä. Hylkää todistuksen = tosi latausaikana.",
-    "archConnectorNode": "↑ määrittää ytimen toiminnan ↓",
-    "archNodeBadge": "Taso 1 · Jaettu ydin",
-    "archNodeTitle": "Ylävirran BLVM-solmun ja laiturin vaatimustenmukaisuusprosessi",
+    "archSdkNote": "Sovellukset käyttävät hyväksyttyjä yhteyksiä ja jättävät yksityiset avaimet säilytysjärjestelmään.",
+    "archConnectorProfiles": "↑ lukee sääntöjä ja lähettää pyyntöjä ↓",
+    "archProfilesBadge": "Kerros 2 · Teollisuusprofiilit",
+    "archProfilesTitle": "Profiiliasetukset (TOML)",
+    "archProfilesNote": "Asettaa sallitut yhteydet, peittosäännöt ja tarkastuskriteerit. Quay hylkää profiilit, jotka vaativat sertifiointia.",
+    "archConnectorNode": "↑ asettaa säännöt Quaylle ↓",
+    "archNodeBadge": "Taso 1 · Jaetut säätimet",
+    "archNodeTitle": "BLVM-solmu ja Quay-prosessi",
     "archNodeChips": [
-      "BLVM-konsensus (ylävirtaan)",
-      "Dual Control Engine",
-      "Liitä vain todisteet",
-      "Sallilistan portti",
-      "Examiner Export",
-      "Kovia kieltäytymisiä"
+      "BLVM:n konsensussäännöt",
+      "Kahden hengen hyväksyntä",
+      "Liitä vain loki",
+      "Yhteystarkistukset",
+      "Tarkastajan vienti",
+      "Estetyt toiminnot"
     ],
-    "archNodeNoteBefore": "Konsensus pysyy ylävirtaan klo",
-    "archNodeNoteAfter": ". Quay toimii erillisenä prosessina – ei koskaan paikattu yksimielisyyteen.",
+    "archNodeNoteBefore": "BLVM:n konsensuskoodi on peräisin",
+    "archNodeNoteAfter": ". Quay toimii erikseen ja jättää koodin ennalleen.",
     "archNodeCommonsLink": "Bitcoin Commons",
-    "industriesHeading": "2. Kohdetoimialat vaikeusjärjestyksessä",
-    "industriesIntro": "Luottoyhtiöt ja CDFI:t ovat aina ykkönen, koska live-instituutioiden testaajat ovat valmiita juuri nyt. Sieltä monimutkaisuus kasvaa, kun datan herkkyys, useiden virastojen valvonta ja kriittisen infrastruktuurin säännöt kasaantuvat.",
+    "industriesHeading": "2. Toimialat arvioitu vaikeusaste mukaan",
+    "industriesIntro": "Luottoyhtiöt ja CDFI:t ovat etusijalla. Arviomme myöhempiä sektoreita varten heijastavat tietojen herkkyyttä, viranomaisvalvontaa ja kriittisen infrastruktuurin vaatimuksia.",
     "tableOrder": "Tilaa",
     "tableSector": "sektori",
     "tableMeter": "Vaikeusmittari",
     "tableStatus": "Tila",
-    "tableWhy": "Miksi omien seinien takana",
+    "tableWhy": "Miksi ajaa solmua",
     "industriesTableCaption": "Yhdeksän säänneltyä sektoria, joihin Bitcoin Quay on kohdistettu, järjestykseen käyttöönottojärjestyksen ja vaikeusasteen mukaan",
     "meterAriaTemplate": "Vaikeusaste {score}/9",
-    "matrixHeading": "3. Sertifiointi- ja suojatietavoitteet",
-    "matrixIntro": "Jokaisessa alla olevassa solussa kuvataan ohjaus-suunniteltuja ylityksiä (kartoittaa Quayn ohjausobjektit kriteereihin, jotka tarkastaja jo osaa testata). Profiilin lataaminen ei koskaan sertifioi oppilaitosta – virallinen sertifiointi tapahtuu aina organisaation ja sen riippumattoman tarkastajan välillä.",
+    "matrixHeading": "3. Kehykset ja säätimet",
+    "matrixIntro": "Suojatie yhdistää Quayn hallintalaitteet kriteereihin, joita tarkastaja voi testata. Taulukosta näkyy, mitkä kartoitukset ovat käynnissä ja mitkä suunnitteilla. Riippumattoman arvioijan on vielä arvioitava laitoksen toimintaa.",
     "matrixTableCaption": "Ohjaus-suunnittelu ylikulkukohteet rahoitus-, yksityisyys-, julkisen sektorin ja kriittisen infrastruktuurin kehyksissä",
     "matrixColSector": "sektori",
     "matrixColFinancial": "Talous / Tilintarkastus",
     "matrixColPrivacy": "Yksityisyys / Tietoraja",
     "matrixColPublic": "Julkinen sektori / puolustus",
     "matrixColCritical": "Kriittinen infrastruktuuri",
-    "controlsHeading": "4. Jaetut solmutason säätimet",
-    "controlsIntro": "Toimialasta riippumatta Quay-ydin noudattaa näitä viittä ydinsääntöä samalla tavalla joka kerta.",
-    "controlsTableCaption": "Viisi jaettua solmutason hallintaa Quay-ytimen toimesta",
+    "controlsHeading": "4. Jaetut säätimet",
+    "controlsIntro": "Nämä viisi säädintä koskevat kaikkia toimialan profiileja.",
+    "controlsTableCaption": "Viisi solmutason hallintaa jaetaan jokaiselle toimialaprofiilille",
     "controlsColName": "Ohjaus",
     "controlsColDoes": "Mitä koodi pakottaa",
-    "controlsColMatters": "Miksi tutkijat välittävät",
-    "outOfScopeHeading": "5. Mitä Quay kieltää suunnittelussa (soveltamisalan ulkopuolella)",
-    "outOfScopeIntro": "Hyvä vaatimustenmukaisuusohjelmisto määritellään yhtä paljon siitä, mihin se kieltäytyy koskemasta, kuin sen, minkä se sallii.",
-    "glossaryKicker": "Pelkät englanninkieliset määritelmät",
-    "glossaryHeading": "6. Vaatimustenmukaisuus ja arkkitehtuurisanasto",
-    "glossaryIntro": "Lyhyet, ammattikieltä sisältämättömät määritelmät Bitcoin Quayn koodi- ja profiilitiedostoissa käytetyille ydintermeille.",
-    "faqHeading": "Tekniset ja hallintokysymykset",
-    "faqIntro": "Suorat vastaukset kuinka solmu-, profiili- ja SDK-jako toimii käytännössä.",
-    "calloutTitle": "Haluatko auttaa rakentamaan tätä – tai testata sitä oppilaitoksessasi?",
-    "calloutBody": "Contribute on GitHub or sign up for Credit Union and CDFI release updates.",
+    "controlsColMatters": "Mitä tutkijat voivat tarkistaa",
+    "outOfScopeHeading": "5. Mitä Quay estää",
+    "outOfScopeIntro": "Säilytys- ja maksujen käsittelyyn laitokset käyttävät erillisiä järjestelmiä. Quay tallentaa näitä järjestelmiä koskevat päätökset.",
+    "glossaryKicker": "Keskeiset termit",
+    "glossaryHeading": "6. Sanasto",
+    "glossaryIntro": "Quayn koodissa ja asetuksissa käytettyjen termien määritelmät.",
+    "faqHeading": "Teknisiä kysymyksiä",
+    "faqIntro": "Kuinka solmu, profiilit ja SDK toimivat käytännössä.",
+    "calloutTitle": "Auta rakentamaan tai testaamaan Quayä",
+    "calloutBody": "Osallistu GitHubissa tai seuraa ensimmäistä luotto-osuuskuntien ja CDFI:n julkaisua.",
     "calloutInviteCta": "View on GitHub",
-    "calloutCuCta": "CU / CDFI Executive-julkaisupäivitykset",
+    "calloutCuCta": "Hanki luottoyhtiön tiedotteet",
     "calloutProjectCta": "Tutustu projektiin",
-    "breadcrumbCurrent": "Täysi erittely",
-    "techArticleHeadline": "Kuinka Bitcoin Quay jakaa solmun, säännöt ja sovellukset",
-    "techArticleProficiency": "Aloittelija instituution arkkitehdiksi",
-    "glossarySetName": "Bitcoin Quay Plain-English Compliance Glossary"
+    "breadcrumbCurrent": "Täysi hajoaminen",
+    "techArticleHeadline": "Kuinka solmu, säännöt ja sovellukset toimivat yhdessä",
+    "techArticleProficiency": "Aloittelija",
+    "glossarySetName": "Bitcoin Quay -sanasto"
   },
   "ecosystemPage": {
     "kicker": "Ecosystem",
-    "title": "Projects that moor beside Quay.",
-    "lede": "This catalog is control design. Cards sit in control-design lanes instead of one undivided directory.",
+    "title": "Bitcoin-työkalut ja -projektit",
+    "lede": "Selaa projekteja niiden tekemisen mukaan. Suurin osa Quay-yhteyksistä on vielä suunnitteilla. Projektin tila kuvaa itse hanketta.",
     "catalogHeading": "Directory",
-    "catalogIntro": "Want your repo listed? Open a pull request on the Bitcoin Quay website with a row in lib/ecosystem-listings.ts — include GitHub URL, license, status, and a one-line Quay fit statement.",
-    "allowlistNote": "Separate from quay/profiles integration allowlists: a listing here does not authorize a connector in your node profile.",
+    "catalogIntro": "Jos haluat ehdottaa projektia, avaa vetopyyntö, joka sisältää sen GitHub-linkin, lisenssin, tilan ja yhden lauseen siitä, kuinka se toimisi Quayn kanssa.",
+    "allowlistNote": "Yritystiedot eivät tue projektia tai mahdollista yhteyttä. Oppilaitoksesi profiili määrittää, mitkä yhteydet se voi hyväksyä.",
     "linkGitHub": "GitHub",
     "linkWebsite": "Website",
     "linkDocs": "Docs",
@@ -409,20 +397,19 @@ export const fiDictionary: SiteDictionary = {
       "production": "Production"
     },
     "breadcrumbCurrent": "Ecosystem",
-    "emptyState": "No public listings yet — check back after Alpha.",
-    "faqHeading": "Ecosystem & integration questions",
-    "faqIntro": "How the public directory relates to profile allowlists and the Galoy core-query information-sharing beachhead.",
-    "listingsEnglishOnly": "Directory entries below are in English; other site chrome is translated."
+    "faqHeading": "Kysymyksiä yhteyksistä",
+    "faqIntro": "Kuinka laitokset hyväksyvät yhteyksiä ja vertaavat tietojaan rahapajan kirjoihin.",
+    "listingsEnglishOnly": "Projektilistaukset näkyvät englanniksi kaikissa kieliversioissa."
   },
   "contactPage": {
     "kicker": "Ota yhteyttä",
     "title": "Ota yhteyttä Bitcoin Quayyn.",
-    "lede": "Tämä sivusto ei kerää lomakkeita tai tallenna jäsentietoja. Valitse sähköpostivaihtoehto, joka sopii tarpeisiisi – sähköpostisovelluksesi avautuu valmiilla aiherivillä.",
-    "cuCardTitle": "Credit Union & CDFI johtajat",
-    "cuCardBody": "Saat julkaisupäivityksiä, kun testaamme ja vahvistamme ensimmäistä institutionaalista profiiliamme.",
+    "lede": "Tämä sivusto ei kerää lomakkeita tai tallenna jäsentietoja. Valitse sähköpostivaihtoehto, joka sopii tarpeisiisi. Sähköpostisovelluksesi avautuu valmiilla aiherivillä.",
+    "cuCardTitle": "Luottoyhtiöt ja CDFI:t",
+    "cuCardBody": "Hanki julkaisupäivityksiä, kun valmistelemme ensimmäistä profiilia luottolaitosten testausta varten.",
     "cuCardCta": "Pyydä julkaisupäivityksiä",
     "contributorCardTitle": "Contributors",
-    "contributorCardBody": "Open pull requests on the public MIT repository or email if you want to discuss a control-design change before you start.",
+    "contributorCardBody": "Avaa vetopyynnöt julkisessa MIT-tietovarastossa tai sähköpostissa, jos haluat keskustella ohjaus-suunnittelun muutoksesta ennen aloittamista.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Tiedotukset ja yleiset kysymykset",
     "generalCardBody": "Kysymyksiä avoimen lähdekoodin etenemissuunnitelmastamme, alan ylityksiä tai haarukkakäytännöistämme.",
@@ -442,12 +429,12 @@ export const fiDictionary: SiteDictionary = {
       "shortName": "Luottoyhtiöt ja CDFI:t",
       "difficulty": "First",
       "difficultyScore": 2,
-      "readiness": "Live-testaajat ovat nyt valmiina",
-      "whyBehindTheWall": "Jäsenten omistamat laitokset voivat tarjota Bitcoin-railille pääsyn luovuttamatta kirjausketjunsa tai jäsentietueidensa hallintaa mustan laatikon toimittajalle.",
+      "readiness": "Valmistautuminen luottolaitosten testaukseen",
+      "whyBehindTheWall": "Luottoyhtiöt voivat tarkistaa Bitcoin-tapahtumat itse ja pitää hyväksymishistorian omassa hallinnassaan.",
       "controlThemes": [
-        "Valmistajan/tarkistajan hyväksyntä jokaiselle herkälle muutokselle",
-        "Peitetyt jäsentiedot, joissa ei ole raakajäsenen hyötykuormia lokissa",
-        "Nimetyt toimittajan päätöstunnukset sanktioita ja käsittelijän tarkastuksia varten"
+        "Toinen henkilö arvioi arkaluonteisia muutoksia",
+        "Jäsentiedot peitetyt ja käsittelemättömät tietueet, jotka pidetään poissa lokista",
+        "Jokainen sanktio tai käsittelijän tarkistus on linkitetty toimittajan päätöstietueeseen"
       ],
       "targetFrameworks": [
         "NCUA kokeen todisteet",
@@ -455,7 +442,7 @@ export const fiDictionary: SiteDictionary = {
         "SOC 1 / SOC 2 ohjaa suojatietä"
       ],
       "matrix": {
-        "financial": "Aktiivinen suojatie (NCUA / FFIEC / SOC)",
+        "financial": "Ohjauskartoitus käynnissä (NCUA / FFIEC / SOC)",
         "privacy": "Naamioitu jäsentietojen suunnittelu",
         "publicSector": "—",
         "criticalInfra": "—"
@@ -468,11 +455,11 @@ export const fiDictionary: SiteDictionary = {
       "shortName": "Järjestöt ja kansalaisjärjestöt",
       "difficulty": "Moderate",
       "difficultyScore": 3,
-      "readiness": "Suunniteltu CU/CDFI:n jälkeen",
-      "whyBehindTheWall": "Apurahanantajat ja hyväntekeväisyysjärjestöt voivat hyväksyä tai reitittää Bitcoineja korttitason kaksoisohjauksella ja puhtailla lahjoittajien seulontarekistereillä.",
+      "readiness": "Suunniteltu seuraavaksi",
+      "whyBehindTheWall": "Hyväntekeväisyysjärjestö voisi dokumentoida, kuinka sen hallitus hyväksyi maksumuutoksen, ja pitää kirjaa luovuttajien seulonnasta.",
       "controlThemes": [
-        "Hallituksen tai talousvaliokunnan kaksoishyväksyntä raidemuutoksille",
-        "Sallitut OFAC-/seulontaliittimet",
+        "Kaksi hyväksyntää hallitukselta tai talousvaliokunnalta maksumuutoksille",
+        "Hyväksytyt liitännät OFAC- ja muita seuraamustarkastuksia varten",
         "Vain luku -muotoinen tarkastajien vienti apuraha- ja verotarkastuksia varten"
       ],
       "targetFrameworks": [
@@ -495,10 +482,10 @@ export const fiDictionary: SiteDictionary = {
       "difficulty": "Moderate",
       "difficultyScore": 4,
       "readiness": "Suunniteltu",
-      "whyBehindTheWall": "Koulut ja yliopistot voivat suorittaa kampusmaksu- tai kassakokeita paljastamatta opiskelijatietoja tai rikkomatta julkista hallintoa.",
+      "whyBehindTheWall": "Koulut voisivat testata Bitcoin-maksuja pitäen samalla oppilaiden asiakirjat erillään ja antamalla luottamushenkilöille tavan tarkastella muutoksia.",
       "controlThemes": [
-        "Tiukka ero opiskelijatietojärjestelmien ja Bitcoinin välillä",
-        "Vain luku -liittimet kampuksen ERP- tai SIS-työkaluihin",
+        "Opiskelijarekisterit pidetään erillään Bitcoin-järjestelmistä",
+        "Vain luku -oikeus kampuksen rahoitus- tai opiskelijatietojärjestelmiin",
         "Liitä vain muutoshistoria valtion ja edunvalvojan tarkastuksiin"
       ],
       "targetFrameworks": [
@@ -521,11 +508,11 @@ export const fiDictionary: SiteDictionary = {
       "difficulty": "Moderate",
       "difficultyScore": 5,
       "readiness": "Suunniteltu",
-      "whyBehindTheWall": "Rahalähetysyritykset ja -käsittelijät tarvitsevat toistettavia BSA/AML-todisteita ja tiukat liitinluettelot ilman, että sääntöjenmukaisuuden valvontaa yhdistetään avainten säilytykseen.",
+      "whyBehindTheWall": "Maksujen käsittelijät tarvitsevat tiedot rahanpesun vastaisista tarkastuksista. He voivat pitää nämä tietueet erillään järjestelmistä, joissa on yksityisiä avaimia.",
       "controlThemes": [
         "Vaaditut toimittajan päätöstunnukset sanktioita ja tapahtumien seurantaa varten",
-        "PAN-tallennus- ja ACH-tiedostojen luomisen ankara kieltäytyminen",
-        "Tarkastaja-valmiudet vain liittävät päätökset"
+        "Estää korttinumeroiden tallennuksen ja ACH-tiedostojen luomisen",
+        "Päätöshistoria, jonka tutkijat voivat viedä ja tarkastella"
       ],
       "targetFrameworks": [
         "FinCEN MSB -kokeen todisteet",
@@ -534,7 +521,7 @@ export const fiDictionary: SiteDictionary = {
       ],
       "matrix": {
         "financial": "Suunniteltu suojatie (FinCEN / BSA)",
-        "privacy": "Ei PANia; peitetyt aihetunnukset",
+        "privacy": "Korttinumerot eivät sisällä, aihetunnukset peitetty",
         "publicSector": "—",
         "criticalInfra": "—"
       }
@@ -547,10 +534,10 @@ export const fiDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 6,
       "readiness": "Suunniteltu",
-      "whyBehindTheWall": "Valtuutetut pankit ja vakuutusyhtiöt kohtaavat useiden virastojen kokeet, joissa jokainen infrastruktuurimuutos vaatii todennettavan toisen allekirjoituksen ja selkeät toimittajarajat.",
+      "whyBehindTheWall": "Pankkien ja vakuutusyhtiöiden on ehkä näytettävä useita sääntelyviranomaisia, jotka hyväksyivät infrastruktuurin muutoksen ja millä toimittajilla oli pääsy.",
       "controlThemes": [
         "Tehtävien erottelu toimintojen, vaatimustenmukaisuuden ja tarkastajien välillä",
-        "Ympäristön kattavat integroinnin sallittujen luettelot (UAT vs. tuotanto)",
+        "Erilliset luettelot hyväksytyistä liitännöistä testausta ja tuotantoa varten",
         "Ulkoisiin riskilippuihin sidotut peukaloinnin ilmeiset muutoslokit"
       ],
       "targetFrameworks": [
@@ -573,9 +560,9 @@ export const fiDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 7,
       "readiness": "Suunniteltu",
-      "whyBehindTheWall": "Klinikat ja sairaalajärjestelmät tarvitsevat laskutuksen ja toimittajan hallintalaitteet, jotka eivät koskaan koske suojattuja terveystietoja ja ovat helposti tarkastettavissa.",
+      "whyBehindTheWall": "Sairaalat tarvitsevat tavan tarkastella laskutusyhteyksiä laittamatta potilastietoja muutoslokiin.",
       "controlThemes": [
-        "Nolla PHI:tä sallittu Quay-kirjasanojen tai lokien sisällä",
+        "Suojatut terveystiedot eivät sisälly Quayn kirjanpitoon ja lokeihin",
         "Vain sallitut laskutus- ja selvityskeskuksen liittimet",
         "Vain luku -muotoinen vaatimustenmukaisuusvienti sisäisille ja ulkoisille tarkastajille"
       ],
@@ -588,7 +575,7 @@ export const fiDictionary: SiteDictionary = {
         "financial": "Suunniteltu suojatie (laskutuksen hallinta)",
         "privacy": "Suunniteltu suojatie (HIPAA / HITRUST)",
         "publicSector": "—",
-        "criticalInfra": "Sairaalan käyttöaika-asento"
+        "criticalInfra": "Sairaalan palvelun jatkuvuus"
       }
     },
     {
@@ -599,10 +586,10 @@ export const fiDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 7,
       "readiness": "Suunniteltu",
-      "whyBehindTheWall": "Verkko-operaattorit ja laitokset, jotka tutkivat Bitcoinin selvitystä tai mittausta, tarvitsevat tiukkaa muutosvalvontaa, joka eristää taloudelliset kiskot operatiivisesta tekniikasta.",
+      "whyBehindTheWall": "Bitcoin-selvitystä tutkivien laitosten on pidettävä maksujärjestelmät erillään verkkoa pyörittävistä laitteista.",
       "controlThemes": [
-        "Tiukat sallittujen listan rajat pitää OT ja SCADA eristettynä",
-        "Kaksoisohjauksen muutostavoitteet jokaiselle infrastruktuuripäivitykselle",
+        "Liitännät rajoitettu teollisuuden ohjausjärjestelmien eristämiseen",
+        "Kahden henkilön hyväksyntä infrastruktuurin muutoksille",
         "Tarkastettava historia yleishyödyllisten laitosten arviointeja varten"
       ],
       "targetFrameworks": [
@@ -620,15 +607,15 @@ export const fiDictionary: SiteDictionary = {
     {
       "rank": 8,
       "slug": "government-civil",
-      "name": "Hallitus – siviili (paikallinen, osavaltio, Yhdysvaltain liittovaltio, kansainvälinen)",
+      "name": "Siviilihallinto (paikallinen, osavaltio, liittovaltio ja kansainvälinen)",
       "shortName": "Kansalaishallinto",
       "difficulty": "Very High",
       "difficultyScore": 8,
-      "readiness": "Pitkä horisontti",
-      "whyBehindTheWall": "Julkiset virastot vastaavat veronmaksajille ja lainsäätäjille – mikä tarkoittaa, että jokaisen säännön, hyväksynnän ja yhteyden on oltava avoimia tarkastettavaksi, ei piilotettu toimittajakoodiin.",
+      "readiness": "Myöhemmin",
+      "whyBehindTheWall": "Julkiset virastot tarvitsevat tietueita, jotka ne voivat jakaa valvontaelimille, kun heiltä kysytään, kuka valtuutti muutoksen.",
       "controlThemes": [
-        "Julkisesti tarkastettava koodi, jossa nolla black-box-yhteensopivuuslogiikka",
-        "Lainkäyttöalueen peittokuvat kaupungista ja osavaltiosta aina liittovaltion ja kansainväliseen",
+        "Hyväksyntäsääntöjen julkinen lähdekoodi",
+        "Jokaiselle lainkäyttöalueelle räätälöidyt säännöt",
         "Viedyt tietueet, jotka sopivat yleistarkastaja- ja FOIA-tyyliin"
       ],
       "targetFrameworks": [
@@ -640,7 +627,7 @@ export const fiDictionary: SiteDictionary = {
         "financial": "Valtionrahaston muutoslokit",
         "privacy": "Kansalaisen henkilötiedot pidettiin poissa lokista",
         "publicSector": "Suunniteltu suojatie (NIST 800-53 / FedRAMP)",
-        "criticalInfra": "Jatkuvuus ja ympäristön erottelu"
+        "criticalInfra": "Jatkuvuus ja erilliset ympäristöt"
       }
     },
     {
@@ -650,11 +637,11 @@ export const fiDictionary: SiteDictionary = {
       "shortName": "Yhdysvaltain armeija",
       "difficulty": "Very High",
       "difficultyScore": 9,
-      "readiness": "Pitkä horisontti",
-      "whyBehindTheWall": "Puolustusympäristöt vaativat todennettavia, toistettavia avoimen lähdekoodin koontiversioita, joissa ei ole hyväksymättömiä ulkoisia yhteyksiä ja tiukka kahden hengen eheys.",
+      "readiness": "Myöhemmin",
+      "whyBehindTheWall": "Puolustusryhmien on tarkistettava ohjelmistoversiot ja rajoitettava kunkin järjestelmän ulkoisia yhteyksiä.",
       "controlThemes": [
         "Toistettavat avoimen lähdekoodin solmu- ja ohjausbinaarit",
-        "Nolla CUI Quay lokeissa; tiukat sallittujen ympäristörajat",
+        "Valvotut luokittelemattomat tiedot (CUI) jätetään pois Quayn lokeista",
         "Kahden henkilön sääntö pakotetaan koodiin jokaista ohjausmuutosta varten"
       ],
       "targetFrameworks": [
@@ -664,7 +651,7 @@ export const fiDictionary: SiteDictionary = {
       ],
       "matrix": {
         "financial": "Kahden henkilön ohjauksen eheys",
-        "privacy": "Nolla CUI-hyötykuorman hylkääminen",
+        "privacy": "CUI suljettu pois tietueista",
         "publicSector": "Suunniteltu suojatie (CMMC / 800-171)",
         "criticalInfra": "Suunniteltu suojatie (ilmarakoystävällinen)"
       }
@@ -674,71 +661,71 @@ export const fiDictionary: SiteDictionary = {
     {
       "name": "Kaksoisohjaus (Maker / Checker)",
       "whatItDoes": "Valmistaja tai valvontaviranomainen ehdottaa arkaluonteista muutosta. Tarkistaja hyväksyy tai hylkää sen. Koodi estää ketään hyväksymästä omaa pyyntöään.",
-      "whyItMatters": "Tehtävien erottaminen on yleisin yksittäinen vaatimus rahoitus-, terveydenhuolto-, yleishyödyllisten ja valtion tilintarkastuksissa."
+      "whyItMatters": "Pyynnöstä ja päätöksestä käy ilmi, osallistuiko kaksi eri henkilöä."
     },
     {
       "name": "Liitä vain todisteloki",
-      "whatItDoes": "Jokainen tarkoitusluonti ja päätös liittää ei-muokattavan tietueen, joka sisältää toimijan, toiminnon, aikaleiman ja mahdollisen ulkoisen toimittajan päätöstunnuksen.",
-      "whyItMatters": "Tarkastajien ei tarvitse uskoa kenenkään sanaa – he voivat toistaa jokaisen muutoksen tarkan aikajanan."
+      "whatItDoes": "Jokainen pyyntö ja päätös lisää tietueen, jossa on henkilö, toiminta, aika ja mahdollinen toimittajan päätöstunnus.",
+      "whyItMatters": "Arvostelijat voivat rekonstruoida muutoksen tapahtumisjärjestyksessä."
     },
     {
       "name": "Integroinnin sallittu luettelo",
       "whatItDoes": "Ulkoisten yhteyksien on vastattava aktiivisessa toimialaprofiilissa nimenomaisesti nimettyä liitintä. Tuntemattomat liittimet hylätään automaattisesti.",
-      "whyItMatters": "Pysäyttää varjointegraatiot ja pakottaa puhtaan kolmannen osapuolen rajan (kuten SOC 2 CC9.2)."
+      "whyItMatters": "Arvioijat voivat verrata toimittajayhteyttä laitoksen hyväksymään luetteloon."
     },
     {
-      "name": "Tarkastajan asento vain luku -tilassa",
-      "whatItDoes": "Katsoja- ja tutkijaroolit voivat tarkastaa ja viedä strukturoituja JSON-todisteita, mutta niitä on estetty luomasta tai päättämästä muutoksia.",
-      "whyItMatters": "Antaa tarkastajan tarkastaa todellisen järjestelmän todisteet suoraan ilman, että se aiheuttaa operatiivista riskiä."
+      "name": "Vain luku -tutkijan käyttöoikeudet",
+      "whatItDoes": "Katsojat ja tutkijat voivat tarkastaa ja viedä JSON-tietueita. Vain valtuutetut toimijat voivat lähettää tai päättää pyyntöjä.",
+      "whyItMatters": "Tilintarkastajat voivat tarkastella tietueita ilman lupaa muuttaa niitä."
     },
     {
-      "name": "Kovia turvallisuuskieltoja",
-      "whatItDoes": "Quay-laatikko kieltäytyy avainten säilytyksestä, vapaamuotoisista lompakkolähetyksistä, korttinumeroista (PAN), ACH-tiedostojen luomisesta ja jäsen- tai potilastietojen raakakuormista.",
-      "whyItMatters": "Pitää vaatimustenmukaisuuskerroksen pienenä, tarkastettavana ja tiukasti riskialttiiden säilytys- tai korttitietovastuiden ulkopuolella."
+      "name": "Estetyt toiminnot",
+      "whatItDoes": "Quay-ohjausprosessi hylkää avainten säilytyksen, rajoittamattomat lompakkosiirrot, korttien numerot, ACH-tiedostojen luomisen ja käsittelemättömät jäsen- tai potilastiedot.",
+      "whyItMatters": "Arvioijat voivat testata, mitä tapahtuu, kun käyttäjä yrittää kiellettyä toimintaa."
     }
   ],
   "outOfScope": [
     {
       "item": "Avainten säilytys",
-      "reason": "Quay tallentaa hallintoa ja todisteita. Yksityiset avaimet pysyvät erillisessä säilytystilassa tai laitteistoarkkitehtuureissa Quayn ulkopuolella."
+      "reason": "Valvontaprosessi kirjaa hyväksynnät. Erillisissä säilytysjärjestelmissä on yksityisiä avaimia."
     },
     {
-      "item": "Vapaamuotoinen lompakkolähetys",
-      "reason": "Operaattorit eivät voi kirjoittaa osoitetta ja irrottaa varoja. Arkaluonteiset toiminnot pysyvät strukturoituina, tarkistettavissa."
+      "item": "Siirrot mielivaltaisiin osoitteisiin",
+      "reason": "Operaattoreiden on lähetettävä jäsennelty pyyntö. He eivät voi lähettää varoja kirjoittamalla mielivaltaisen osoitteen."
     },
     {
       "item": "PAN (maksukortin numero) tallennus",
-      "reason": "Korttinumeroiden pitäminen kokonaan poissa laiturilta estää vahingossa tapahtuvan PCI-kortinhaltijan tietojen laajuuden."
+      "reason": "Quay hylkää maksukorttien numerot pitääkseen ne poissa todisteiden lokista."
     },
     {
       "item": "ACH-tiedoston luominen",
-      "reason": "Vanhat pankkiratatiedostot säilyvät laitoksen olemassa olevassa ytimessä tai prosessorissa – Quay tallentaa toimittajan päätöstunnukset, ei NACHA-eriä."
+      "reason": "Laitoksen pankkijärjestelmä tai prosessori luo ACH-tiedostoja. Quay tallentaa toimittajan päätöstunnuksen."
     },
     {
       "item": "Sertifiointivaatimukset",
-      "reason": "Ohjelmisto ei voi sertifioida organisaatiota. Laituriprofiilit hylkäävät \"attestation = true\" latausaikana, joten ohjaussuunnittelua ei koskaan sekoita tarkastuksen kirjautumiseen."
+      "reason": "Quay kieltäytyy lataamasta profiilia, joka vaatii sertifiointia. Riippumaton arvioija arvioi laitoksen valvontaa."
     }
   ],
   "repoMap": [
     {
       "path": "quay/",
       "role": "Itsenäinen Rust-yhteensopivuuslaatikko",
-      "details": "Toteuttaa roolit, kaksoisohjauksen tavoitteet, vain liitetietojen viennin, sallittujen luettelon täytäntöönpanon ja ankarat kieltäytymiset. Toimii erillisenä prosessina – ei ole linkitetty oletusarvoiseen BLVM-binaariin."
+      "details": "Hoitaa roolit, kahden henkilön hyväksynnän ja todisteiden viennin. Se tarkistaa yhteydet hyväksyttyjen luetteloiden perusteella ja toimii erillään BLVM-binaarista."
     },
     {
       "path": "quay/profiles/",
-      "role": "Toimialaprofiilipaketit (TOML)",
+      "role": "Toimialaprofiilit (TOML)",
       "details": "Alkaa `credit-union.toml` ja `soc-crosswalk.toml`. Jokainen profiili määrittelee sallitut liittimet, peittosäännöt ja tarkastajan kriteerit."
     },
     {
       "path": "mint/",
-      "role": "Enclosed lab mint (regtest/signet only)",
-      "details": "The only directory allowed to hold keys. Cashu CDK mint, vault gate, and lab scenarios. Configuration refuses mainnet."
+      "role": "Lab mint (vain regtest ja signet)",
+      "details": "Ainoa hakemisto, jossa saa olla avaimia, ja vain testiavaimet. Se sisältää Cashu CDK mintun, holvin säätimet ja laboratoriokuvaukset. Rahapaja hylkää mainnetin."
     },
     {
       "path": "website/",
-      "role": "Julkinen tehtäväsivusto (Next.js)",
-      "details": "Tämä sivusto (`bitcoinquay.com`). Staattinen, ei jäsentietoja, nolla valtuustietoja."
+      "role": "Julkinen verkkosivusto (Next.js)",
+      "details": "Koodi sivustolle bitcoinquay.com. Pidä jäsentiedot ja tunnistetiedot poissa tästä hakemistosta."
     },
     {
       "path": "Root BLVM tree",
@@ -749,147 +736,143 @@ export const fiDictionary: SiteDictionary = {
   "faqs": {
     "industries": [
       {
-        "question": "Miksi Bitcoin Quay alkaa ensin luottoyhtiöistä ja CDFI:stä?",
-        "answer": "Luottoyhdistykset ja Community Development Financial Institutions (CDFI) ovat jäsenten omistamia, tiukasti tarkastettuja, ja niillä on jo olemassa olevia institutionaalisia testaajia valmiina tarkistamaan Quayn valvontaa. Kaksoishallinnan, naamioituneiden jäsentietueiden ja kokeiden todisteiden todistaminen luottoliittojen kanssa luo ensin testatun perustan kahdeksalle muulle sektorille."
+        "question": "Miksi aloittaa luottoyhtiöistä ja CDFI:stä?",
+        "answer": "Heidän tarkistusprosessinsa antaa meille konkreettisen testin: voiko tutkija jäljittää arkaluonteisen muutoksen kahteen eri ihmiseen näkemättä jäsenen yksityisiä tietoja?"
       },
       {
-        "question": "Voiko säännelty laitos ajaa Bitcoinia omien seinien takana ilman huoltajaa?",
-        "answer": "Kyllä, se on Bitcoin Quayn tavoite. Quay antaa laitoksille avoimen lähdekoodin hallintaa edeltävän BLVM Bitcoin -täyssolmun ympärillä, jotta ne voivat tarkistaa hyväksynnät, pitää vain liitteenä olevan seurantaketjun ja rajoittaa ulkoisia yhteyksiä omissa laitteistoissaan – samalla kun yksityisen avaimen säilytys on erillään Quayn ulkopuolella."
+        "question": "Voiko laitos ylläpitää omaa solmuaan ja valita, kenellä on avaimet?",
+        "answer": "Kyllä. Laitos voi ajaa Quayta täyden BLVM-solmun rinnalla omalla laitteistollaan. Laitos valitsee erillisen huoltojärjestelmän. Quayn hyväksyntäprosessi toimii ilman jäsenten yksityisiä avaimia."
       },
       {
-        "question": "Sertifioiko Bitcoin Quay -toimialan profiilin käyttö laitoksen SOC:lle, NCUA:lle, HIPAA:lle, FedRAMP:lle tai CMMC:lle?",
-        "answer": "Ei. Bitcoin Quay julkaisee vain ohjaussuunnittelun ja tarkastajan ylityskriteerit. Ohjelmisto ei voi sertifioida organisaatiota; muodollinen tarkastus tai sertifiointi tapahtuu aina laitoksen ja sen riippumattoman sääntelijän tai tilintarkastajan välillä."
+        "question": "Todistaako toimialaprofiili vaatimustenmukaisuuden?",
+        "answer": "Ei. Profiili kartoittaa kontrollit kriteereihin, jotka riippumaton tarkastaja tai sääntelyviranomainen voi arvioida. Laitos käy edelleen läpi oman tarkastuksensa, mukaan lukien kaikki sovellettavat PCI DSS:n tai NACHA-toimintasääntöjen mukaiset tarkastukset."
       },
       {
-        "question": "Kuinka Bitcoin Quay suojaa jäsenten, potilaiden, opiskelijoiden tai kansalaisten tietoja?",
-        "answer": "Pitämällä arkaluonteiset henkilötiedot kokonaan poissa vaatimustenmukaisuusreskontrasta. Quay-profiilit valvovat tietojen peittämistä ja hylkäävät jäsenten raakakuormat, maksukorttinumerot (PAN), suojatut terveystiedot (PHI) ja valvotut luokittelemattomat tiedot (CUI) Quay-lokien sisällä."
+        "question": "Miten profiilit suojaavat arkaluonteisia tietueita?",
+        "answer": "Profiilit määrittelevät, mitä piilottaa ja mitä jättää pois lokista. Esimerkkejä ovat raakajäsentietueet, maksukorttien numerot, suojatut terveystiedot ja valvotut luokittelemattomat tiedot."
       },
       {
-        "question": "Miksi yhdeksän sektoria tilataan luottoyhtiöiltä Yhdysvaltain armeijalle?",
-        "answer": "Luottoyhtiöt ja CDFI:t ovat ykkönen, koska live-testaajat ovat nyt valmiita. Loput kahdeksan alaa – järjestöt, koulutus, maksut/MSB, pankki- ja vakuutusala, terveydenhuolto, energia ja yleishyödylliset palvelut, siviilihallinto ja Yhdysvaltain armeija – seuraavat datan herkkyyden lisäämistä, useiden virastojen valvontaa ja kriittisen infrastruktuurin vaatimuksia."
+        "question": "Miten valitsit käyttöönottojärjestyksen?",
+        "answer": "Ensimmäisen profiilin jälkeen asetimme sektorit paremmuusjärjestykseen niiden tietojen herkkyyden, mukana olevien virastojen määrän ja kriittistä infrastruktuuria koskevien sääntöjen perusteella. Siviilihallitus ja Yhdysvaltain armeija ovat pidemmän aikavälin suunnitelmia."
       }
     ],
     "project": [
       {
-        "question": "Miksi korkean vaatimustenmukaisuuden Bitcoin-ohjelmiston pitäisi olla avoimen lähdekoodin?",
-        "answer": "Suljetun lähdekoodin vaatimustenmukaisuustyökalut pakottavat riskipäälliköt ja tarkastajat luottamaan toimittajan väitteisiin tarkistamatta koodia. Avoimen lähdekoodin ohjaukset antavat jokaisen insinöörin, hallituksen jäsenen tai tarkastajan lukea tarkan Rust-logiikan, suorittaa testit ja varmistaa, että kaksoisohjausta ja sallittuja listoja ei voida ohittaa äänettömästi."
+        "question": "Miksi institutionaalisen valvonnan koodi julkaistaan?",
+        "answer": "Tarkistaja voi tarkastaa, kuinka Quay tarkistaa pyynnön, ja suorittaa testin, joka yrittää ohittaa säännön. Esimerkiksi muutosta ehdottavan henkilön ei pitäisi pystyä hyväksymään sitä."
       },
       {
         "question": "Miten Bitcoin Quay liittyy Bitcoin Decodediin ja The Bitcoin Commonsiin?",
-        "answer": "Bitcoin Quay on The Bitcoin Commonsin ylläpitämä BTCDecoded/blvm full -solmun itsenäinen vaatimustenmukaisuushaarukka. Quay pitää alkupään konsensuksen ja solmukoodin koskemattomana, yhdistää ylävirran julkaisutunnisteet, lisää erillisen vaatimustenmukaisuuslaatikon laiturin alle eikä koskaan työnnä haarukan muutoksia takaisin BTCDecoded-kaukosäätimiin."
+        "answer": "Bitcoin Quay -arkisto on BTCDecoded/blvm:n haarukka, jota ylläpitää The Bitcoin Commons. Quay seuraa BLVM-julkaisuja, pitää konsensuskoodin ennallaan ja lisää erillisen vaatimustenmukaisuuslaatikon laiturin alle/."
       },
       {
         "question": "Miten kehittäjät tai vaatimustenmukaisuuden tarkistajat voivat vaikuttaa juuri nyt?",
-        "answer": "Clone https://github.com/Bitcoin-Quay/Bitcoin_Quay (MIT license), read CONTRIBUTING.md, and open pull requests against main. Start with quay/ tests (`cargo test --manifest-path quay/Cargo.toml`) or docs. Credit-union profiles are still maturing with live testers—expect review on control-design changes."
+        "answer": "Kloonaa https://github.com/Bitcoin-Quay/Bitcoin_Quay ja lue CONTRIBUTING.md. Aloita dokumentaatiosta tai suorita `cargo test --manifest-path quay/Cargo.toml`. Avaa vetopyynnöt main."
       },
       {
         "question": "Mihin tietoturva-aukoista tulee ilmoittaa?",
-        "answer": "Ilmoita Quayn laatiman koodin (laituri/ tai verkkosivusto/) virheistä yksityisesti Bitcoin Quayn ylläpitäjille GitHubin yksityisen haavoittuvuusraportoinnin tai julkisen yhteyssähköpostimme kautta. Ylävirran BLVM:n konsensus-, P2P- tai solmuhaavoittuvuuksista tulee ilmoittaa suoraan Bitcoin Commons Securitylle."
+        "answer": "Ilmoita haavoittuvuuksista laiturilla/, rahapajassa/ tai verkkosivustolla/ yksityisesti GitHubin haavoittuvuusraportointiominaisuuden kautta tai sähköpostitse Quay-tiimille. Lähetä alkupään BLVM-solmu-, konsensus- tai peer-to-peer-ongelmat suoraan Bitcoin Commons Securitylle."
       }
     ],
     "breakdown": [
       {
-        "question": "Mitä eroa on solmu-, profiili- ja SDK-tasojen välillä?",
-        "answer": "Solmukerros yhdistää ylävirran BLVM-täyssolmun jaettuun Quay-yhteensopivuusydin (kaksoishallinta, vain liite -todisteet, sallittujen luettelot ja kovat kieltäytymiset). Profiilit ovat tavallisia TOML-tiedostoja, jotka vaihtuvat kunkin toimialan hyväksytyissä liittimissä ja auditoijan ylikulkukriteereissä. SDK-sovellukset ovat valinnaisia ​​ihmisen työnkulkuja, kuten konsoleita tai koepakettien viejiä, jotka puhuvat vain ytimen sallittujen luettelon kautta."
+        "question": "Mitä kukin kerros tekee?",
+        "answer": "BLVM tarkistaa tapahtumat. Quay kulkee sen rinnalla ja valvoo hyväksymissääntöjä. Profiilit asettavat toimialakohtaisia ​​vaatimuksia. Kehittäjät käyttävät SDK:ta näiden sääntöjen mukaisesti toimivien sovellusten rakentamiseen."
       },
       {
         "question": "Kuinka valmistajan/tarkistimen kaksoisohjaus toimii Bitcoin Quayssa?",
-        "answer": "Maker- tai Compliance-rooli luo jäsennellyn tarkoituksen arkaluonteiselle muutokselle, ja erillinen tarkistaja hyväksyy tai hylkää sen. Quay-ydin pakottaa koodiin, että aikomusten tekijä ei voi koskaan päättää omasta pyynnöstään, kun taas Viewer- ja Examiner-roolit pysyvät tiukasti vain luku -tilassa."
+        "answer": "Valmistaja tai valvontaviranomainen lähettää pyynnön. Erillinen tarkistaja hyväksyy tai hylkää sen. Katsojat ja tutkijat voivat vain lukea pöytäkirjat."
       },
       {
         "question": "Mitä tapahtuu, jos sovellus yrittää muodostaa yhteyden hyväksymättömään toimittajaan?",
-        "answer": "Ydin hylkää sen automaattisesti. Jokaisen ulkoisen integroinnin on nimettävä aktiivisen toimialan profiilin sallittujen luettelossa oleva liitin, joka estää varjo- tai ad-hoc-yhteydet ennen niiden suorittamista."
+        "answer": "Quay tarkistaa aktiivisen profiilin ja estää yhteyden, jos toimittajan liitin puuttuu hyväksyttyjen luettelosta."
       },
       {
-        "question": "Miksi Bitcoin Quay kieltäytyy avainten säilytyksestä, vapaamuotoisista lähetyksistä, PAN-tallennustilasta ja ACH-tiedostoista?",
-        "answer": "Näiden pintojen hylkääminen suunnittelulla pitää vaatimustenmukaisuuskerroksen pienenä, testattavana ja vapaana korkean riskin säilytys- tai kortinhaltijatietojen laajuudesta. Yksityiset avaimet, ydinpankkitoiminta, korttien käsittely ja ACH-alkuperä pysyvät omistetuissa institutionaalisissa järjestelmissä, kun taas Quay seuraa hallintotarkoituksia ja toimittajien päätöstunnuksia."
+        "question": "Miksi säilyttää säilytys ja maksujen käsittely erillään?",
+        "answer": "Säilytys- ja maksujen käsittelyyn laitokset käyttävät erillisiä järjestelmiä. He arvioivat kortin käsittelyn PCI DSS:n ja ACH-käsittelyn NACHA-käyttösääntöjen mukaisesti soveltuvin osin. Quay tarvitsee hyväksyntietueen ja toimittajan päätöstunnuksen dokumentoidakseen muutoksen."
       },
       {
         "question": "Kuinka tutkijat tai tilintarkastajat arvioivat Bitcoin Quayn todisteita?",
-        "answer": "Tarkastajat saavat vain luku -muotoisen viennin JSON-todisteloista, joka sisältää jokaisen toimijan, toiminnon, aikaleiman ja ulkoisen toimittajan päätöstunnuksen. Koska profiilit hylkäävät todistuksen = tosi latausaikana, ylityskriteerit toimivat tiukasti testattavina suunnittelukarttoina riippumatonta tarkastelua varten."
+        "answer": "Tarkastajat voivat viedä vain luku -muotoisen JSON-lokin, josta näkyy, kuka toimi, mitä he tekivät, milloin he tekivät sen ja linkitetyt toimittajan päätöstunnukset. Ylitystiet osoittavat, mitkä kriteerit tarkastaja voi testata näitä tietueita vastaan."
       }
     ],
     "ecosystem": [
       {
-        "question": "Is an ecosystem listing on bitcoinquay.com the same as approving a connector in my profile?",
-        "answer": "No. The website directory is discovery only. Authorizing `core-query`, `sanctions-vendor`, or any other connector still requires a dual-controlled integration intent on your active TOML profile allowlist. A Galoy card on the site does not enroll Galoy by itself."
+        "question": "Kuinka hyväksymme yhteyden?",
+        "answer": "Aktiivisessa profiilissa on lueteltava yhteys. Yksi henkilö pyytää sitä ja toinen henkilö tarkistaa pyynnön."
       },
       {
-        "question": "Does Bitcoin Quay ship Galoy's closed banking core in this repository?",
-        "answer": "No. This MIT repository ships Quay governance (`quay/`), the lab enclosed mint (`mint/`), and public contracts such as core-query totals JSON under mint/fixtures/core-query/. Galoy's proprietary core is not vendored here. Galoy is named as a preferred producer of the totals report for the information-sharing beachhead."
+        "question": "Sisältääkö Quayn arkisto Galoyn pankkiohjelmiston?",
+        "answer": "Ei. Arkisto sisältää raporttimuodon ja mallitiedostot. Galoy toimittaa oman pankkiohjelmistonsa."
       },
       {
-        "question": "What does the Galoy / core-query beachhead actually share today?",
-        "answer": "Read-only aggregates only: a `CoreTotals` JSON file with four fields (unit, member_liabilities_minor, net_settled_minor, closed_minor) — no member identifiers — plus vendor decision ids recorded when Maker and Checker approve a `core-query` integration intent. It is not a payment rail, not Lightning quotes, and not ACH."
+        "question": "Mitä tietoja Galoy jakaa?",
+        "answer": "Raportissa esitetään laskentayksikkö ja kolme loppusummaa, jotka kattavat jäsenvelat, nettoselvityksen ja suljetut summat. Se ei sisällä jäsentunnisteita. Quay tallentaa toimittajan päätöstunnuksen erikseen, kun henkilökunta hyväksyy yhteyden."
       },
       {
-        "question": "Can a credit union that does not run Galoy still use the same core-query schema?",
-        "answer": "Yes. The file format is vendor-agnostic. A credit union on another core exports the same four fields, or uses a Galoy lab tenant clearly labeled not the system of record. `mint-auditor --core-totals` compares net_settled_minor and closed_minor to mint books when the enclosed mint profile is in use."
+        "question": "Voiko toinen pankkijärjestelmä toimittaa saman raportin?",
+        "answer": "Kyllä. Mikä tahansa ydinpankkijärjestelmä voi viedä samat neljä kenttää. Rahapajan tilintarkastaja vertaa selvitys- ja loppusummaa rahapajan kirjanpitoon."
       }
     ]
   },
   "glossaryTerms": [
     {
       "slug": "quay",
-      "term": "Laituri",
-      "definition": "Vankka lasku purjehduskelpoista vettä pitkin – ja Bitcoin Quayssa tarkastettava vaatimustenmukaisuusmuuri, jossa säännellyt laitokset kiinnittyvät suvereeniin Bitcoiniin omien muuriensa takana."
+      "term": "Quay",
+      "definition": "Lasku purjehduskelpoista vettä pitkin. Bitcoin Quayssa laitos muodostaa yhteyden Bitcoiniin ja hallitsee, kuinka se käyttää solmuaan."
     },
     {
       "slug": "dual-control",
       "term": "Kaksoisohjaus (Maker / Checker)",
-      "definition": "Koodilla pakotettu kahden henkilön sääntö: yksi valtuutettu henkilö ehdottaa arkaluonteista muutosta (Maker) ja toinen henkilö hyväksyy tai hylkää sen (Checker). Kukaan ei voi hyväksyä omaa pyyntöään."
+      "definition": "Yksi henkilö ehdottaa muutosta (Maker) ja toinen hyväksyy tai hylkää sen (Checker). Ohjelmisto estää itsehyväksynnän."
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Liitä vain todisteiden loki",
-      "definition": "Aikajana, jota ei voi muokata, jokaiseen ehdotukseen ja päätökseen lisätään uusi tietue, josta näkyy, kuka toimi, mitä tapahtui, milloin se tapahtui, ja kaikki linkitetyt ulkoisen toimittajan päätöstunnukset."
+      "term": "Liitä vain todisteloki",
+      "definition": "Historia, joka kasvaa lisäämällä tietueita. Uusi päätös jättää alkuperäisen pyynnön ennalleen."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Integraation sallittu luettelo",
-      "definition": "Lyhyt, selkeä luettelo hyväksytyistä ulkoisista järjestelmistä, jotka on ilmoitettu toimialaprofiilissa. Kaikki liittimet, jotka eivät ole luettelossa, hylätään automaattisesti."
+      "term": "Integroinnin sallittu luettelo",
+      "definition": "Lista ulkopuolisista yhteyksistä profiilin sallii. Quay estää luettelosta puuttuvat yhteydet."
     },
     {
       "slug": "industry-profile-pack",
-      "term": "Teollisuuden profiilipaketti",
-      "definition": "Selkäteksti-TOML-määritystiedosto, joka mukauttaa jaetun Quay-ytimen tiettyyn säänneltyyn sektoriin nimeämällä sen sallitut liittimet, peittoasetukset ja ylitysehdot."
+      "term": "Toimialan profiili",
+      "definition": "TOML-muodossa oleva tekstitiedosto, joka määrittää sektorille sallitut yhteydet, peittosäännöt ja auditointikriteerit."
     },
     {
       "slug": "regulatory-control-crosswalk",
-      "term": "Viranomaisvalvonta Crosswalk",
-      "definition": "Kirjallinen kartta, joka näyttää, kuinka tekniset kontrollit vastaavat auditoijien jo testaamia kriteerejä (kuten NCUA, SOC 2, HIPAA tai CMMC). Se kuvaa ohjaussuunnittelua, eikä se ole koskaan sertifikaatti."
+      "term": "Viranomaiset valvovat suojatietä",
+      "definition": "Kartta, joka yhdistää kunkin kontrollin vaatimukseen, jonka tarkastaja voi testata. Esimerkiksi hyväksyntäloki voi näyttää, ovatko kaksi henkilöä tarkistaneet muutoksen."
     },
     {
       "slug": "hard-safety-refusal",
       "term": "Kova turvallisuuskielto",
-      "definition": "Sisäänrakennettu raja, jossa ohjelmisto nimenomaisesti hylkää toiminta-alueen ulkopuoliset toiminnot, mukaan lukien avainten säilytys, vapaamuotoiset lompakkolähetykset, maksukorttien numerot (PAN), ACH-tiedostojen luonti ja raaka henkilötietojen hyötykuorma."
+      "definition": "Ohjelmiston suunnittelema estää toiminto, kuten maksukortin numeron tallentaminen."
     }
   ],
   "mailto": {
     "cuUpdates": {
-      "subject": "Bitcoin Quay - Credit Union / CDFI julkaisupäivitykset",
-      "body": "Hei Bitcoin Quay -tiimi,\n\nOlen Credit Union tai CDFI-johtaja, joka on kiinnostunut julkaisupäivityksistä projektin siirtyessä kohti Alphaa.\n\nOrganisaatio:\nRooli:"
-    },
-    "contributeInvite": {
-      "subject": "Bitcoin Quay - Pre-Alpha Contributor -kutsupyyntö",
-      "body": "Hei Bitcoin Quay -tiimi,\n\nHaluaisin pyytää kutsua esialfa-arkistoon.\n\nGitHub-kahva:\nTausta/kiinnostava alue (Rust-ydin, vaatimustenmukaisuusprofiilit, SDK, asiakirjat):"
+      "subject": "Bitcoin Quay julkaisupäivitykset luottoyhtiöille ja CDFI:ille",
+      "body": "Hei Bitcoin Quay -tiimi,\n\nTyöskentelen luottoyhtiössä tai CDFI:ssä ja haluaisin saada julkaisupäivityksiä.\n\nOrganisaatio:\nRooli:"
     },
     "general": {
-      "subject": "Bitcoin Quay - Kysymys tai tiedotus",
+      "subject": "Kysymys tai tiedotuspyyntö Bitcoin Quaysta",
       "body": "Hei Bitcoin Quay -tiimi,"
     }
   },
   "ogCard": {
-    "badge": "MIT · BLVM HAARUKKA",
-    "headline": "Bitcoin institutionaalisten seinien takana.",
-    "subheadline": "Avoimen lähdekoodin kaksoishallinta, vain liitteenä olevat todisteet ja sallittujen luettelot 9 säännellylle sektorille – alkaen Credit Unionista ja CDFI:stä.",
+    "badge": "MIT · RAKENNETTU BLVM:lle",
+    "headline": "Tarkista Bitcoin-tapahtumat itse.",
+    "subheadline": "Avoimen lähdekoodin työkalut Bitcoin-solmun käyttämiseen ja muutosten dokumentointiin, alkaen luotto-osista ja CDFI:stä.",
     "nonCertShort": "Vain ohjaussuunnittelu (ei sertifikaatti)",
     "footerLeft": "Bitcoin Quay · Vain ohjaussuunnittelu (ei sertifikaatti)",
     "domain": "bitcoinquay.com"
   },
   "llms": {
-    "missionHeading": "Tehtävä selkeällä kielellä",
-    "missionBody": "Bitcoin Quay on avoimen lähdekoodin tehtävä – ei kaupallinen SaaS-pitch. Se antaa säännellyille laitoksille tarkastettavat, ilmaiset työkalut, jotka voivat ajaa Bitcoinia suvereenisti omien seinien takana käyttämällä kaksoishallintaa, vain liitettyjä todistelokeja ja tiukkoja integraatiolupia.",
+    "missionHeading": "Tietoja Bitcoin Quaysta",
+    "missionBody": "Bitcoin Quay auttaa luottoliittoja ja CDFI:itä ylläpitämään omaa Bitcoin-solmuaan ja kirjaamaan, kuka hyväksyi jokaisen muutoksen. Se on avoimen lähdekoodin ja rakennettu Bitcoin Commons BLVM -solmuun.",
     "architectureHeading": "Modulaarinen arkkitehtuuri (solmu, profiilit, SDK)",
     "sectorsHeading": "Kohdista toimialat käyttöönottojärjestyksessä",
     "pagesHeading": "Kanoniset sivut",
@@ -900,14 +883,14 @@ export const fiDictionary: SiteDictionary = {
       "SOC-, PCI-, NACHA-, HIPAA-, FERPA-, FedRAMP- tai CMMC-sertifiointi",
       "Säilytyslompakko, avainten säilytys tai vapaamuotoinen lähetystuote",
       "Tuote, joka tallentaa PAN-tiedostoja tai luo ACH-tiedostoja",
-      "An ecosystem directory listing as an authorized profile connector or a shared ISO/SOC attestation with a named vendor"
+      "Ekosysteemihakemistoluettelo valtuutettuna profiililiittimenä tai jaettu ISO/SOC-todistus nimetyn toimittajan kanssa"
     ],
-    "quayLexiconLine": "Quay (/kiː/, lausutaan \"kee\") — merenkulku ja institutionaalinen Bitcoin-yhteensopivuuden telakointipiste."
+    "quayLexiconLine": "Laituri (/kiː/, lausutaan \"avain\") on maihinnousu veden varrella. Bitcoin Quay auttaa instituutioita pyörittämään omia Bitcoin-solmujaan."
   },
   "jsonLd": {
     "organizationKnowsAbout": [
-      "Suvereeni Bitcoinin täydet solmutoiminnot",
-      "Bitcoin Commons BLVM -haarukka",
+      "Bitcoin-täyden solmun käyttäminen",
+      "Rakennettu Bitcoin Commons BLVM -solmuun",
       "Luottoliitto ja CDFI Bitcoin-yhteensopivuuden valvonta",
       "Kaksoisohjauksen valmistaja/tarkistajahallinta",
       "Liitä vain vaatimustenmukaisuustodistuslokit",
@@ -916,7 +899,7 @@ export const fiDictionary: SiteDictionary = {
       "SOC 1 ja SOC 2 ohjaavat ylitysteitä",
       "HIPAA-, FERPA-, NERC CIP-, FedRAMP- ja CMMC-ohjauskartoitus"
     ],
-    "softwareDescription": "BTCDecoded/blvm:n avoimen lähdekoodin MIT-yhteensopivuushaarukka, joka tarjoaa erillisen Rust-yhteensopivuusytimen kaksoishallintaa varten, vain liittävien todisteiden lokien, integroinnin sallittujen luetteloiden, tarkastajan vain luku -viennin ja kovan turvallisuuden kieltäytymisen (ei avainten säilytystä, vapaamuotoisten lompakon lähetyksiä, PAN-tallennustilaa tai ACH-tiedostojen luomista) varten.",
+    "softwareDescription": "Avoimen lähdekoodin ohjelmisto, joka on rakennettu BTCDecoded/blvm:lle MIT-lisenssillä. Erillinen ruosteprosessi pakottaa kahden henkilön hyväksynnän, rajoittaa ulkoisia yhteyksiä ja ylläpitää vain liitetiedostoa tutkijan tarkastusta varten. Valvontaprosessi hylkää avainten säilytyksen, rajoittamattomat lompakkosiirrot, korttinumerot ja ACH-tiedostojen luomisen.",
     "softwareKeywords": "Bitcoin, BLVM, Bitcoin Commons, vaatimustenmukaisuuden hallinta, kaksoishallinta, valmistajan tarkistus, liitä vain todisteet, luottoliitto, CDFI, Rust",
     "contactInstitutional": "institutionaaliset päivitykset",
     "contactSecurity": "turvallisuus",
