@@ -413,7 +413,7 @@ export const enDictionary: SiteDictionary = {
     kicker: "Ecosystem",
     title: "Bitcoin tools and projects",
     lede:
-      "Browse projects by what they do. Most Quay connections are still planned. A project’s status describes the project itself.",
+      "Browse projects by what they do. Most Quay connections are still planned. Each card’s status shows where its Quay connection stands, not the project itself.",
     catalogHeading: "Directory",
     catalogIntro:
       "To suggest a project, open a pull request with its GitHub link, license, status and one sentence about how it would work with Quay.",

@@ -381,7 +381,7 @@ export const svDictionary: SiteDictionary = {
   "ecosystemPage": {
     "kicker": "Ecosystem",
     "title": "Bitcoin verktyg och projekt",
-    "lede": "Bläddra bland projekt efter vad de gör. De flesta Quay-anslutningar är fortfarande planerade. Ett projekts status beskriver själva projektet.",
+    "lede": "Bläddra bland projekt efter vad de gör. De flesta Quay-anslutningar är fortfarande planerade. Varje korts status visar var dess Quay-anslutning står, inte själva projektet.",
     "catalogHeading": "Directory",
     "catalogIntro": "För att föreslå ett projekt, öppna en pull-förfrågan med dess GitHub-länk, licens, status och en mening om hur det skulle fungera med Quay.",
     "allowlistNote": "En lista stöder inte ett projekt eller möjliggör en anslutning. Din institutions profil avgör vilka anslutningar den kan godkänna.",

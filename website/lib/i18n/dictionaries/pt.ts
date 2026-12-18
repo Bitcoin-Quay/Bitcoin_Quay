@@ -381,7 +381,7 @@ export const ptDictionary: SiteDictionary = {
   "ecosystemPage": {
     "kicker": "Ecosystem",
     "title": "Ferramentas e projetos Bitcoin",
-    "lede": "Navegue pelos projetos pelo que eles fazem. A maioria das conexões do Quay ainda estão planejadas. O status de um projeto descreve o próprio projeto.",
+    "lede": "Navegue pelos projetos pelo que eles fazem. A maioria das conexões do Quay ainda estão planejadas. O status de cada cartão mostra onde está sua conexão Quay, não o projeto em si.",
     "catalogHeading": "Directory",
     "catalogIntro": "Para sugerir um projeto, abra uma solicitação pull com link do GitHub, licença, status e uma frase sobre como funcionaria com o Quay.",
     "allowlistNote": "Uma listagem não endossa um projeto nem permite uma conexão. O perfil da sua instituição determina quais conexões ela pode aprovar.",

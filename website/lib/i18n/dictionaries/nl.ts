@@ -381,7 +381,7 @@ export const nlDictionary: SiteDictionary = {
   "ecosystemPage": {
     "kicker": "Ecosystem",
     "title": "Bitcoin-tools en -projecten",
-    "lede": "Blader door projecten op basis van wat ze doen. De meeste Quay-verbindingen zijn nog gepland. De status van een project beschrijft het project zelf.",
+    "lede": "Blader door projecten op basis van wat ze doen. De meeste Quay-verbindingen zijn nog gepland. De status van elke kaart laat zien waar de Quay-verbinding staat, niet het project zelf.",
     "catalogHeading": "Directory",
     "catalogIntro": "Om een project voor te stellen, opent u een pull-request met de GitHub-link, licentie, status en één zin over hoe het met Quay zou werken.",
     "allowlistNote": "Een vermelding onderschrijft geen project en maakt geen verbinding mogelijk. Het profiel van uw instelling bepaalt welke verbindingen zij kan goedkeuren.",

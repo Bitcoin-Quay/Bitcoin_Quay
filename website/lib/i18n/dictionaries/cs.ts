@@ -381,7 +381,7 @@ export const csDictionary: SiteDictionary = {
   "ecosystemPage": {
     "kicker": "Ecosystem",
     "title": "Bitcoinové nástroje a projekty",
-    "lede": "Procházejte projekty podle toho, co dělají. Většina spojení na Quay je stále plánována. Stav projektu popisuje samotný projekt.",
+    "lede": "Procházejte projekty podle toho, co dělají. Většina spojení na Quay je stále plánována. Stav každé karty ukazuje, kde je její připojení Quay, nikoli samotný projekt.",
     "catalogHeading": "Directory",
     "catalogIntro": "Chcete-li navrhnout projekt, otevřete žádost o stažení s jeho odkazem na GitHub, licencí, stavem a jednou větou o tom, jak by to fungovalo s Quay.",
     "allowlistNote": "Zápis nepodporuje projekt ani neumožňuje připojení. Profil vaší instituce určuje, která připojení může schválit.",

@@ -381,7 +381,7 @@ export const gaDictionary: SiteDictionary = {
   "ecosystemPage": {
     "kicker": "Ecosystem",
     "title": "Uirlisí agus tionscadail Bitcoin",
-    "lede": "Déan tionscadail a bhrabhsáil de réir a ndéanann siad. Tá formhór na nasc Quay fós beartaithe. Déanann stádas tionscadail cur síos ar an tionscadal féin.",
+    "lede": "Déan tionscadail a bhrabhsáil de réir a ndéanann siad. Tá formhór na nasc Quay fós beartaithe. Léiríonn stádas gach cárta cá seasann a nasc Quay, ní an tionscadal féin.",
     "catalogHeading": "Directory",
     "catalogIntro": "Chun tionscadal a mholadh, oscail iarratas tarraingt lena nasc GitHub, ceadúnas, stádas agus abairt amháin faoin gcaoi a n-oibreodh sé le Quay.",
     "allowlistNote": "Ní thacaíonn liostú le tionscadal ná ní chumasaíonn sé nasc. Cinneann próifíl d'institiúide cé na naisc is féidir léi a cheadú.",

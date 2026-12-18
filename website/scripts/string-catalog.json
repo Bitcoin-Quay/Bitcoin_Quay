@@ -101,7 +101,7 @@
   "Breakdown",
   "Briefings & general questions",
   "Browse ecosystem listings",
-  "Browse projects by what they do. Most Quay connections are still planned. A project’s status describes the project itself.",
+  "Browse projects by what they do. Most Quay connections are still planned. Each card’s status shows where its Quay connection stands, not the project itself.",
   "BSA / AML control mapping",
   "Build a read-only export for examiners or an adapter for an approved connection.",
   "Built on BTCDecoded/blvm with consensus code unchanged. Licensed under MIT. Source available on GitHub.",

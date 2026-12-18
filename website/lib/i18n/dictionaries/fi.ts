@@ -381,7 +381,7 @@ export const fiDictionary: SiteDictionary = {
   "ecosystemPage": {
     "kicker": "Ecosystem",
     "title": "Bitcoin-työkalut ja -projektit",
-    "lede": "Selaa projekteja niiden tekemisen mukaan. Suurin osa Quay-yhteyksistä on vielä suunnitteilla. Projektin tila kuvaa itse hanketta.",
+    "lede": "Selaa projekteja niiden tekemisen mukaan. Suurin osa Quay-yhteyksistä on vielä suunnitteilla. Kunkin kortin tila näyttää, missä sen Quay-yhteys on, ei itse projekti.",
     "catalogHeading": "Directory",
     "catalogIntro": "Jos haluat ehdottaa projektia, avaa vetopyyntö, joka sisältää sen GitHub-linkin, lisenssin, tilan ja yhden lauseen siitä, kuinka se toimisi Quayn kanssa.",
     "allowlistNote": "Yritystiedot eivät tue projektia tai mahdollista yhteyttä. Oppilaitoksesi profiili määrittää, mitkä yhteydet se voi hyväksyä.",
