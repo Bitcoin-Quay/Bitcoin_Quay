@@ -6,8 +6,7 @@
 //! existing member app (the core-banking vendor app, not Bitcoin Quay) shows
 //! only the rail balance the core records. It does not surface wallet
 //! capabilities. ZEUS is the first reserved wallet name; more Lightning
-//! wallets append to [`BYO_WALLETS`] the same way. Altcoin wallets are a
-//! later lane and are not named here.
+//! wallets append to [`BYO_WALLETS`] the same way.
 //!
 //! Full inbound catalog: [`docs/plans/byow-inbound-integration.md`](../../docs/plans/byow-inbound-integration.md).
 
