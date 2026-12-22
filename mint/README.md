@@ -90,6 +90,8 @@ The `alpha-pqsb` feature compiles `pqsb-gate`. Activation needs three locks:
 
 If either the config or the profile asks for the feature without all three, startup fails and names the missing lock. With all three set, the lane is armed but every spend still refuses. The mint watches a **public** lock index (scriptPubKeys only). Change, when activated, must go to a fresh unused lock. Secrets stay in `mint/` on regtest. Do not list `pqsb-vault` on shipped profiles until a script audit, encrypted lock files, and a recovery path an examiner can test — or until Espresso's Bunker Mode can sit in front of vault-gate.
 
+`pqb-vault` and `qsb-vault` are reserved Quay catalog names only. This tree has no `pqb-gate` or `qsb-gate` yet.
+
 ### Stable Channels (alpha, inactive)
 
 The `alpha-stable-channels` feature compiles a Stable Channels door. Activation needs three locks:

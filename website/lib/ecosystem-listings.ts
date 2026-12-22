@@ -9,6 +9,7 @@ export type EcosystemCategoryId =
   | "member-wallets"
   | "settlement-desks"
   | "treasury-vaults"
+  | "post-quantum"
   | "intelligence"
   | "node-and-mining"
   | "sidechain-beachheads";
@@ -54,6 +55,11 @@ export const ECOSYSTEM_CATEGORIES: readonly EcosystemCategory[] = [
     id: "treasury-vaults",
     heading: "Treasury vaults",
     note: "For institutional reserve. Not member wallets. Not Lightning inbound.",
+  },
+  {
+    id: "post-quantum",
+    heading: "Post-quantum watches",
+    note: "Draft protocol tracking. Not vaults. Not spends. A listing does not authorize a connector.",
   },
   {
     id: "intelligence",
@@ -360,9 +366,42 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/gilrobertsiii/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
     quayFit:
-      "Future vault connector: first name in a reserve-lock catalog, separate from BYO wallets. Treasury moves name `vault-pqsb`; the mint maps that to the next unused public lock. Dual control stays on the Quay ledger. Spends stay refused until a later activation. Shipped profiles do not list `pqsb-vault`. SegWit P2WSH pins only.",
+      "First name in the `PQ_VAULTS` selector: reserve-lock catalog separate from BYO wallets. Treasury moves name `vault-pqsb`; the mint maps that to the next unused public lock. Dual control stays on the Quay ledger. Spends stay refused until a later activation. Shipped profiles do not list `pqsb-vault`. SegWit P2WSH pins only.",
     note:
       "A listing here does not authorize the connector. Quay does not vendor the solver or plaintext lock files. This is not a quantum attestation. Lab mint remains on regtest/signet.",
+  },
+  {
+    id: "pqb-vault",
+    category: "treasury-vaults",
+    name: "Fireblocks PQB",
+    tagline:
+      "Post-Quantum Bitcoin one-time locks under today's consensus rules. Reserved future vault (`pqb-vault`). Unaudited research; transactions break standard relay today.",
+    status: "pre-alpha",
+    githubUrl: "https://github.com/fireblocks-labs/pqb",
+    websiteUrl: "https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch",
+    docsUrl:
+      "https://github.com/gilrobertsiii/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "MIT",
+    quayFit:
+      "Reserved `PQ_VAULTS` entry and destination `vault-pqb`. Catalog only in Quay — no mint gate in this tree. Shipped profiles do not list `pqb-vault`. Not PQSB-legacy.",
+    note:
+      "A listing does not authorize the connector. This is not a quantum attestation. Do not custody mainnet assets against unaudited research code.",
+  },
+  {
+    id: "qsb-vault",
+    category: "treasury-vaults",
+    name: "StarkWare QSB",
+    tagline:
+      "Quantum Safe Bitcoin hash-to-signature puzzle in legacy script. Reserved future vault (`qsb-vault`). Work in progress; spends are nonstandard.",
+    status: "pre-alpha",
+    githubUrl: "https://github.com/avihu28/quantum-safe-bitcoin-transactions",
+    docsUrl:
+      "https://github.com/gilrobertsiii/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "MIT (GPU headers GPL-3.0)",
+    quayFit:
+      "Reserved `PQ_VAULTS` entry and destination `vault-qsb`. Catalog only — no mint gate in this tree. Shipped profiles do not list `qsb-vault`.",
+    note:
+      "A listing does not authorize the connector. This is not a quantum attestation.",
   },
   {
     id: "psbt-multisig",
@@ -378,6 +417,65 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
     quayFit:
       "Future `FUTURE_VAULTS` entry — named destinations only, no embedded Sparrow GUI.",
     note: "Shipped profiles do not list `psbt-multisig`.",
+  },
+  {
+    id: "p2mr-watch",
+    category: "post-quantum",
+    name: "BIP 360 P2MR watch",
+    tagline:
+      "Draft Pay-to-Merkle-Root output type (`p2mr-watch`). Long-exposure hygiene if a soft fork lands; still spends with Schnorr at spend time.",
+    status: "evaluation",
+    docsUrl:
+      "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+    license: "BIP (CC-BY-SA)",
+    quayFit:
+      "Reserved `PQ_WATCHES` connector: dual-controlled enrollment records that a tenant is tracking BIP 360. Not a vault. Not activated on Bitcoin mainnet. Shipped profiles do not list `p2mr-watch`.",
+    note:
+      "A listing does not authorize the connector. This is not a quantum attestation.",
+  },
+  {
+    id: "shrincs-watch",
+    category: "post-quantum",
+    name: "BIP 363 SHRINCS watch",
+    tagline:
+      "Blockstream Research hash-based signature draft (`shrincs-watch`). Needs a later opcode and output type.",
+    status: "evaluation",
+    docsUrl: "https://github.com/bitcoin/bips/pull/2407",
+    license: "BIP draft",
+    quayFit:
+      "Reserved `PQ_WATCHES` connector for tracking the SHRINCS BIP. Read-only protocol watch. Shipped profiles do not list `shrincs-watch`.",
+    note:
+      "A listing does not authorize the connector. Draft is not activated on Bitcoin mainnet. Not a quantum attestation.",
+  },
+  {
+    id: "waystone-watch",
+    category: "post-quantum",
+    name: "Waystone watch",
+    tagline:
+      "December 2026 cryptography-upgrade design (`waystone-watch`). P2MR with optional SHRINCS and P-521. Quay does not pick a winner over Hashstone.",
+    status: "evaluation",
+    docsUrl:
+      "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+    license: "Design discussion",
+    quayFit:
+      "Reserved `PQ_WATCHES` connector. Only a path that requires SHRINCS is post-quantum; P-521 alone is not a PQ migration. Not a vault. Shipped profiles do not list `waystone-watch`.",
+    note:
+      "A listing does not authorize the connector. Not activated on Bitcoin mainnet. This is not a quantum attestation.",
+  },
+  {
+    id: "hashstone-watch",
+    category: "post-quantum",
+    name: "Hashstone watch",
+    tagline:
+      "Rival December 2026 design (`hashstone-watch`). Still allows secp256k1 on its own alongside optional SHRINCS and P-521.",
+    status: "evaluation",
+    docsUrl:
+      "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
+    license: "Design discussion",
+    quayFit:
+      "Reserved `PQ_WATCHES` connector. Quay does not pick Hashstone over Waystone. Not a vault. Shipped profiles do not list `hashstone-watch`.",
+    note:
+      "A listing does not authorize the connector. Not activated on Bitcoin mainnet. This is not a quantum attestation.",
   },
   {
     id: "mempool-overlay",

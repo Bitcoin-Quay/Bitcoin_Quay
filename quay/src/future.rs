@@ -73,6 +73,13 @@ pub const BEACHHEAD_CONNECTORS: &[&str] = &[LIQUID_BEACHHEAD, ARK_BEACHHEAD];
 /// do not list it. Intents against it need `alpha_features = ["pqsb"]`.
 pub const PQSB_VAULT: &str = "pqsb-vault";
 
+/// Fireblocks Post-Quantum Bitcoin one-time locks. Catalog only until a
+/// sidecar meets the Espresso relay and audit bar. Not PQSB-legacy.
+pub const PQB_VAULT: &str = "pqb-vault";
+
+/// StarkWare Quantum Safe Bitcoin construction. Catalog only; work in progress.
+pub const QSB_VAULT: &str = "qsb-vault";
+
 /// Sparrow / Specter treasury PSBT coordinators — not BYOW.
 pub const PSBT_MULTISIG: &str = "psbt-multisig";
 
@@ -80,9 +87,31 @@ pub const PSBT_MULTISIG: &str = "psbt-multisig";
 /// never a raw address. Shipped profiles do not list it.
 pub const VAULT_PQSB: &str = "vault-pqsb";
 
+/// Reserved destinations for later PQB and QSB vault lanes. Unused until a
+/// sidecar exists.
+pub const VAULT_PQB: &str = "vault-pqb";
+pub const VAULT_QSB: &str = "vault-qsb";
+
+/// No-fork institutional reserve-lock lanes. [`PSBT_MULTISIG`] is a separate
+/// coordinator catalog; see [`FUTURE_VAULTS`].
+pub const PQ_VAULTS: &[&str] = &[PQSB_VAULT, PQB_VAULT, QSB_VAULT];
+
+/// Read-only protocol draft tracking. Not vaults and not spends.
+pub const P2MR_WATCH: &str = "p2mr-watch";
+pub const SHRINCS_WATCH: &str = "shrincs-watch";
+pub const WAYSTONE_WATCH: &str = "waystone-watch";
+pub const HASHSTONE_WATCH: &str = "hashstone-watch";
+
+pub const PQ_WATCHES: &[&str] = &[
+    P2MR_WATCH,
+    SHRINCS_WATCH,
+    WAYSTONE_WATCH,
+    HASHSTONE_WATCH,
+];
+
 /// Future vault connectors. Separate from [`BYO_WALLETS`]: those are member
 /// wallets; these are institutional reserve locks and treasury coordinators.
-pub const FUTURE_VAULTS: &[&str] = &[PQSB_VAULT, PSBT_MULTISIG];
+pub const FUTURE_VAULTS: &[&str] = &[PQSB_VAULT, PQB_VAULT, QSB_VAULT, PSBT_MULTISIG];
 
 /// Submarine swap tools stay off the catalog until explicitly named.
 pub const LOOP_SWAP: &str = "loop-swap";
@@ -112,7 +141,13 @@ pub const FUTURE_CONNECTORS: &[&str] = &[
     ANTI_FRAUD_CIRCLE,
     MINT_EXPLORER,
     PQSB_VAULT,
+    PQB_VAULT,
+    QSB_VAULT,
     PSBT_MULTISIG,
+    P2MR_WATCH,
+    SHRINCS_WATCH,
+    WAYSTONE_WATCH,
+    HASHSTONE_WATCH,
 ];
 
 pub fn is_byo_wallet_connector(connector: &str) -> bool {
@@ -135,6 +170,14 @@ pub fn is_future_vault_connector(connector: &str) -> bool {
     FUTURE_VAULTS.contains(&connector)
 }
 
+pub fn is_pq_vault_connector(connector: &str) -> bool {
+    PQ_VAULTS.contains(&connector)
+}
+
+pub fn is_pq_watch_connector(connector: &str) -> bool {
+    PQ_WATCHES.contains(&connector)
+}
+
 pub fn is_refused_swap_connector(connector: &str) -> bool {
     matches!(connector, LOOP_SWAP | BOLTZ_SWAP)
 }
@@ -146,6 +189,7 @@ pub fn is_future_connector(connector: &str) -> bool {
         || is_beachhead_connector(connector)
         || is_mempool_overlay_connector(connector)
         || is_future_vault_connector(connector)
+        || is_pq_watch_connector(connector)
 }
 
 /// NWC connection strings are spend capabilities. They must not live on the
