@@ -18,6 +18,7 @@ use rand::RngCore;
 use crate::byow::{self, format_byow_inbound_detail, refuse_non_byo_source};
 use crate::core_bank::CoreBank;
 use crate::desk::{Desk, MeltResult};
+use crate::lnurl_gateway::LnurlGateway;
 
 pub const NET: LabNetwork = LabNetwork::Regtest;
 pub const TREASURY: &str = "treasury";
@@ -391,6 +392,41 @@ backend = "fake"
         Ok(operation)
     }
 
+    /// Mint quote + BYOW evidence, with the same BOLT11 bound on the LNURL
+    /// gateway under the operation id. Settle with [`settle_lightning_receive`]
+    /// after the wallet fetched the invoice through LUD-06 / callback.
+    pub async fn member_receive_lnurl_bound(
+        &self,
+        gateway: &LnurlGateway,
+        member: &str,
+        amount: u64,
+        source_wallet: &str,
+    ) -> LabResult<(OperationId, String)> {
+        refuse_non_byo_source(source_wallet)?;
+        let operation = self.core.begin_receive(member, amount).map_err(err)?;
+        let (quote, invoice) = self.lightning.receive_lightning(&operation, amount).await?;
+        let callback_id = byow::operation_ref(&operation);
+        gateway
+            .bind(&callback_id, invoice.clone(), amount)
+            .await;
+        let payment_hash = byow::bolt11_payment_hash(&invoice)?;
+        self.record_byow_inbound(&operation, source_wallet, &quote, &payment_hash, None)?;
+        Ok((operation, quote))
+    }
+
+    pub async fn settle_lightning_receive(
+        &self,
+        operation: &OperationId,
+        quote: &str,
+    ) -> LabResult<()> {
+        self.lightning
+            .wait_paid(quote, Duration::from_secs(15))
+            .await?;
+        self.lightning.issue(quote).await?;
+        self.core.credit(operation).map_err(err)?;
+        Ok(())
+    }
+
     /// The desk half of a receive, for an operation the core already opened.
     pub async fn receive_for(
         &self,
@@ -414,11 +450,16 @@ backend = "fake"
             let payment_hash = byow::bolt11_payment_hash(&invoice)?;
             self.record_byow_inbound(operation, source, &quote, &payment_hash, last_hop_pubkey)?;
         }
-        self.lightning
-            .wait_paid(&quote, Duration::from_secs(15))
-            .await?;
-        self.lightning.issue(&quote).await?;
+        self.settle_lightning_quote(&quote).await?;
         Ok(quote)
+    }
+
+    async fn settle_lightning_quote(&self, quote: &str) -> LabResult<()> {
+        self.lightning
+            .wait_paid(quote, Duration::from_secs(15))
+            .await?;
+        self.lightning.issue(quote).await?;
+        Ok(())
     }
 
     fn record_byow_inbound(

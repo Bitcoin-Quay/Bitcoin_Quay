@@ -18,7 +18,10 @@ pub fn format_byow_inbound_detail(
     quote_id: &str,
     payment_hash: &str,
 ) -> String {
-    format!("source={source_wallet} quote={quote_id} payment_hash={payment_hash}")
+    format!(
+        "source={source_wallet} settlement={} quote={quote_id} payment_hash={payment_hash}",
+        quay::SETTLEMENT_MINT
+    )
 }
 
 pub fn refuse_non_byo_source(source_wallet: &str) -> LabResult<()> {
