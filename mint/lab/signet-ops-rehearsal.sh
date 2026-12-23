@@ -15,11 +15,19 @@ for port in 18443 18444; do
 done
 
 echo "== Quay: signet mining cap + intelligence / mint-desk lab profiles =="
-(cd "$repo/quay" && cargo test 'signet_ops|credit_union_mint_desk|general_profiles_refuse|shipped_profiles_do_not_list_mempool')
+for test_name in \
+  signet_ops_lab_keeps_mainnet_zero_and_approves_signet_bitaxe \
+  signet_ops_lab_lists_intelligence_not_mint_explorer \
+  credit_union_mint_desk_compliance_decides_mint_explorer \
+  general_profiles_refuse_mint_explorer_at_load \
+  shipped_profiles_do_not_list_mempool_overlay_connectors
+do
+  (cd "$repo/quay" && cargo test "$test_name" -- --exact)
+done
 
 echo "== Mint: Liquid beachhead watch refuses sat credit =="
 cargo test --manifest-path "$repo/mint/Cargo.toml" -p quay-mintd \
   --features alpha-liquid,alpha-rootstock,alpha-wbtc-eth \
-  watch_refuses_sat_credit
+  watch_refuses_sat
 
 echo "signet-ops-rehearsal: ok"
