@@ -138,7 +138,7 @@ Source wallet ids (`zeus-ln`, …) stay separate from settlement ids. The member
 | `pqsb-vault` | [Espresso PQSB](https://github.com/EspressoSystems/pqsb) — see [Future vaults](#future-vaults) |
 | `pqb-vault` | [Fireblocks PQB](https://github.com/fireblocks-labs/pqb) — catalog only |
 | `qsb-vault` | [StarkWare QSB](https://github.com/avihu28/quantum-safe-bitcoin-transactions) — catalog only |
-| `psbt-multisig` | Sparrow / Specter treasury PSBT coordinators via `vault-gate` |
+| `psbt-multisig` | Sparrow / Specter treasury PSBT coordinators via `vault-gate` (lab: `credit-union-mint-treasury.toml`; examiner: `./mint/lab/treasury-psbt-checkpoint.sh`) |
 
 ### Post-quantum selector (`PQ_VAULTS` and `PQ_WATCHES`)
 

@@ -70,11 +70,13 @@ The `descriptor` policy takes any public miniscript descriptor, such as a Liana 
 `vault-gate` holds no key. It lets the co-signer sign only when all of these hold:
 
 - The Quay ledger verifies.
-- The intent is an approved vault rebalance that has not run yet.
+- The intent is an approved vault rebalance or till sweep that has not run yet.
 - The PSBT spends confirmed vault outputs.
-- The PSBT pays the till address of that rebalance exactly once, for the approved amount, and returns change to the vault.
+- The PSBT pays the named payee once (till on rebalance, `vault-reserve` on sweep), for the approved amount, and returns change to the vault.
 - The fee is under the cap.
 - The transaction carries the delay.
+
+Operator PSBT coordinators (Sparrow / Specter) enroll as `psbt-multisig` on the lab profile `credit-union-mint-treasury.toml` only. Keys never enter `quay/`. Examiner command: `./mint/lab/treasury-psbt-checkpoint.sh`.
 
 The gate holds the co-signed spend until its lock time passes, then broadcasts it and records the txid. Cancelling during the delay drops the spend.
 

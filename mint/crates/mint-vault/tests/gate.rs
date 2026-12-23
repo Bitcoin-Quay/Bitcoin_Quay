@@ -66,9 +66,9 @@ fn ledger_store(dir: &std::path::Path) -> LedgerStore {
 name = "vault-test"
 mask_member_data = true
 require_vendor_decision_id = true
-allowed_kinds = ["vault_rebalance"]
-connectors = ["bitvault-vault", "descriptor-vault"]
-destinations = ["till-onchain"]
+allowed_kinds = ["vault_rebalance", "till_sweep"]
+connectors = ["bitvault-vault", "descriptor-vault", "psbt-multisig"]
+destinations = ["till-onchain", "vault-reserve"]
 units = ["sat"]
 "#,
     )
@@ -80,19 +80,19 @@ units = ["sat"]
     store
 }
 
-fn approve_rebalance(store: &LedgerStore, connector: &str, amount: u64) -> String {
+fn approve_movement(
+    store: &LedgerStore,
+    kind: ActionKind,
+    connector: &str,
+    destination: &str,
+    amount: u64,
+    ticket: &str,
+) -> String {
     store
         .update_as(|ledger| {
             let id = ledger.create_governed_intent(
                 &actor("maker-1", Role::Maker),
-                GovernedRequest::movement(
-                    ActionKind::VaultRebalance,
-                    connector,
-                    "till-onchain",
-                    "sat",
-                    amount,
-                    "ticket-7",
-                ),
+                GovernedRequest::movement(kind, connector, destination, "sat", amount, ticket),
                 "t0",
             )?;
             ledger.decide(
@@ -104,6 +104,17 @@ fn approve_rebalance(store: &LedgerStore, connector: &str, amount: u64) -> Strin
             Ok(id)
         })
         .expect("intent")
+}
+
+fn approve_rebalance(store: &LedgerStore, connector: &str, amount: u64) -> String {
+    approve_movement(
+        store,
+        ActionKind::VaultRebalance,
+        connector,
+        "till-onchain",
+        amount,
+        "ticket-7",
+    )
 }
 
 fn till_address() -> Address {
@@ -368,6 +379,33 @@ async fn user_fallback_needs_no_cosigner_after_its_timelock() {
         rig.vault.watch_balance().await.expect("balance"),
         FUNDING - REFILL - 1_000
     );
+    let _ = std::fs::remove_dir_all(&rig.dir);
+}
+
+#[tokio::test]
+async fn till_sweep_psbt_pays_vault_reserve_via_psbt_multisig() {
+    let rig = rig("till-sweep-psbt", bssl(&keys(), 400, 900)).await;
+    let intent = approve_movement(
+        &rig.store,
+        ActionKind::TillSweep,
+        "psbt-multisig",
+        "vault-reserve",
+        REFILL,
+        "sweep-psbt",
+    );
+    let payee = rig.vault.address(10).expect("vault receive");
+    let mut psbt = rig
+        .vault
+        .propose_spend(REFILL, &payee.script_pubkey(), 1_000)
+        .await
+        .expect("proposal");
+    sign_psbt(&mut psbt, &rig.keys.a.master).expect("sign a");
+    let spend = rig
+        .gate
+        .cosign(&intent, psbt)
+        .await
+        .expect("cosign till sweep");
+    assert_eq!(spend.amount, REFILL);
     let _ = std::fs::remove_dir_all(&rig.dir);
 }
 

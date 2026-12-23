@@ -109,6 +109,10 @@ pub struct CheckedSpend {
     pub lock_height: u32,
 }
 
+/// Vault descriptor index for an approved till sweep to `vault-reserve`. Kept
+/// high so change outputs from `propose_spend` do not reuse the same script.
+const TILL_SWEEP_VAULT_INDEX: u32 = 10;
+
 /// The gate. It holds no key. It verifies the Quay ledger, checks the PSBT
 /// against the approved intent and the vault, asks the co-signer to sign,
 /// finalizes (which runs the miniscript interpreter), and holds the result
@@ -174,29 +178,71 @@ impl VaultGate {
             .ok_or_else(|| GateError::UnknownVault(connector.to_string()))
     }
 
-    fn approved_rebalance(&self, intent_id: &str) -> Result<Intent, GateError> {
+    fn approved_spend(&self, intent_id: &str) -> Result<Intent, GateError> {
         let ledger = self.ledger.read()?;
-        mint_core::controls::approved_movement(&ledger, intent_id, ActionKind::VaultRebalance)
-            .cloned()
-            .ok_or_else(|| GateError::NotApproved(intent_id.to_string()))
+        for kind in [ActionKind::VaultRebalance, ActionKind::TillSweep] {
+            if let Some(intent) = mint_core::controls::approved_movement(&ledger, intent_id, kind) {
+                return Ok(intent.clone());
+            }
+        }
+        Err(GateError::NotApproved(intent_id.to_string()))
+    }
+
+    /// `psbt-multisig` names the operator coordinator protocol; the watched
+    /// descriptor stays on `bitvault-vault` or `descriptor-vault`.
+    fn vault_for_connector(&self, connector: &str) -> Result<&Arc<WatchedVault>, GateError> {
+        if let Ok(vault) = self.vault_for(connector) {
+            return Ok(vault);
+        }
+        if connector == "psbt-multisig" && self.vaults.len() == 1 {
+            return Ok(&self.vaults[0]);
+        }
+        Err(GateError::UnknownVault(connector.to_string()))
+    }
+
+    async fn payee_for_intent(
+        &self,
+        intent: &Intent,
+        vault: &WatchedVault,
+    ) -> Result<Address, GateError> {
+        match intent.kind {
+            ActionKind::VaultRebalance => self.till.till_address(&intent.id).await,
+            ActionKind::TillSweep => {
+                let dest = intent.destination.as_deref().unwrap_or_default();
+                if vault.name().as_str() != dest {
+                    return Err(GateError::Refused(format!(
+                        "till sweep destination `{dest}` does not match vault `{}`",
+                        vault.name()
+                    )));
+                }
+                vault
+                    .address(TILL_SWEEP_VAULT_INDEX)
+                    .map_err(|err| GateError::Refused(err.to_string()))
+            }
+            _ => Err(GateError::Refused(format!(
+                "vault-gate does not sign `{}` spends",
+                intent.kind
+            ))),
+        }
     }
 
     /// Checks a PSBT against the approved intent without signing it.
     pub async fn check(&self, intent_id: &str, psbt: &Psbt) -> Result<CheckedSpend, GateError> {
-        let intent = self.approved_rebalance(intent_id)?;
+        let intent = self.approved_spend(intent_id)?;
         let connector = intent.connector.as_deref().unwrap_or_default();
-        let vault = self.vault_for(connector)?;
+        let vault = self.vault_for_connector(connector)?;
         let amount = intent
             .amount_minor
             .ok_or_else(|| GateError::Refused("the intent has no amount".to_string()))?;
-        let till = self.till.till_address(intent_id).await?;
+        let payee = self.payee_for_intent(&intent, vault).await?;
         let tip = vault.sync().await?;
         let utxos = vault.utxos().await?;
-        check_spend(psbt, vault, &utxos, amount, &till, tip, self.max_fee_sat)
+        check_spend(psbt, vault, &utxos, amount, &payee, tip, self.max_fee_sat)
     }
 
     /// Checks, co-signs, finalizes, and holds a spend for an approved vault
-    /// rebalance. The maker's signature (key A) must already be on the PSBT.
+    /// rebalance or till sweep. The maker's signature (key A) must already
+    /// be on the PSBT.
     pub async fn cosign(&self, intent_id: &str, psbt: Psbt) -> Result<PendingSpend, GateError> {
         {
             let pending = self.pending.lock().await;
@@ -205,8 +251,8 @@ impl VaultGate {
             }
         }
         let checked = self.check(intent_id, &psbt).await?;
-        let intent = self.approved_rebalance(intent_id)?;
-        let vault = self.vault_for(intent.connector.as_deref().unwrap_or_default())?;
+        let intent = self.approved_spend(intent_id)?;
+        let vault = self.vault_for_connector(intent.connector.as_deref().unwrap_or_default())?;
         let signed = self.cosigner.sign(psbt).await?;
         let tx = finalize(signed).map_err(|err| {
             GateError::Refused(format!(
@@ -233,10 +279,15 @@ impl VaultGate {
             pending.push(spend.clone());
             self.save(&pending)?;
         }
+        let destination = match intent.kind {
+            ActionKind::VaultRebalance => "the till",
+            ActionKind::TillSweep => intent.destination.as_deref().unwrap_or("vault"),
+            _ => "the named destination",
+        };
         self.ledger.record_observation(
             "vault.cosigned",
             &format!(
-                "{} co-signed {} sat to the till; releases at height {}",
+                "{} co-signed {} sat to {destination}; releases at height {}",
                 vault.name(),
                 spend.amount,
                 spend.release_height
@@ -342,7 +393,7 @@ impl VaultGate {
 /// The policy check, with no network access, so it can be tested on its
 /// own. A spend passes only if:
 /// - every input is a confirmed, unspent output of this vault
-/// - exactly one output pays the till address the approved amount
+/// - exactly one output pays the named payee (till on rebalance, vault on sweep)
 /// - every other output returns change to this vault
 /// - the fee is within the cap
 /// - the lock time is a block height at least the policy's delay past the
