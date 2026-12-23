@@ -211,8 +211,7 @@ impl Vault for WatchedVault {
             while self.descriptor.script_pubkey(index)? == *pay_to {
                 let Some(next) = index.checked_add(1).filter(|next| *next < self.lookahead) else {
                     return Err(VaultError::Policy(
-                        "no change index avoids paying the same script as the sweep"
-                            .to_string(),
+                        "no change index avoids paying the same script as the sweep".to_string(),
                     ));
                 };
                 index = next;
