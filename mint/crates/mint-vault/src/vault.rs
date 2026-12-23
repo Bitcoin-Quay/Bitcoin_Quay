@@ -87,6 +87,13 @@ impl WatchedVault {
         self.lookahead
     }
 
+    /// Descriptor index for an approved till sweep to this vault. Uses the
+    /// highest watched index so `propose_spend` change selection (lowest free
+    /// index) does not collide with the sweep payee.
+    pub fn sweep_receive_index(&self) -> u32 {
+        self.lookahead.saturating_sub(1)
+    }
+
     pub fn chain(&self) -> &Arc<dyn ChainSource> {
         &self.chain
     }
@@ -200,7 +207,16 @@ impl Vault for WatchedVault {
         }];
         let change = total - needed;
         let change_index = if change > DUST_SAT {
-            let index = self.fresh_index().await?;
+            let mut index = self.fresh_index().await?;
+            while self.descriptor.script_pubkey(index)? == *pay_to {
+                let Some(next) = index.checked_add(1).filter(|next| *next < self.lookahead) else {
+                    return Err(VaultError::Policy(
+                        "no change index avoids paying the same script as the sweep"
+                            .to_string(),
+                    ));
+                };
+                index = next;
+            }
             outputs.push(TxOut {
                 value: Amount::from_sat(change),
                 script_pubkey: self.descriptor.script_pubkey(index)?,

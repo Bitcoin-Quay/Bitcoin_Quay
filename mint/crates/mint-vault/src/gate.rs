@@ -109,10 +109,6 @@ pub struct CheckedSpend {
     pub lock_height: u32,
 }
 
-/// Vault descriptor index for an approved till sweep to `vault-reserve`. Kept
-/// high so change outputs from `propose_spend` do not reuse the same script.
-const TILL_SWEEP_VAULT_INDEX: u32 = 10;
-
 /// The gate. It holds no key. It verifies the Quay ledger, checks the PSBT
 /// against the approved intent and the vault, asks the co-signer to sign,
 /// finalizes (which runs the miniscript interpreter), and holds the result
@@ -216,7 +212,7 @@ impl VaultGate {
                     )));
                 }
                 vault
-                    .address(TILL_SWEEP_VAULT_INDEX)
+                    .address(vault.sweep_receive_index())
                     .map_err(|err| GateError::Refused(err.to_string()))
             }
             _ => Err(GateError::Refused(format!(

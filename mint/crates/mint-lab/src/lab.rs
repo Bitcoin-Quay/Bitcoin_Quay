@@ -570,7 +570,10 @@ backend = "fake"
         if intent.status != Status::Approved {
             return Err("till sweep is not approved".to_string());
         }
-        let payee = lab_vault.vault.address(10).map_err(err)?;
+        let payee = lab_vault
+            .vault
+            .address(lab_vault.vault.sweep_receive_index())
+            .map_err(err)?;
         let amount = intent
             .amount_minor
             .ok_or_else(|| "the intent has no amount".to_string())?;

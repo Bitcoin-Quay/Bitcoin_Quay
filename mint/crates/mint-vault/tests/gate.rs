@@ -393,7 +393,10 @@ async fn till_sweep_psbt_pays_vault_reserve_via_psbt_multisig() {
         REFILL,
         "sweep-psbt",
     );
-    let payee = rig.vault.address(10).expect("vault receive");
+    let payee = rig
+        .vault
+        .address(rig.vault.sweep_receive_index())
+        .expect("vault receive");
     let mut psbt = rig
         .vault
         .propose_spend(REFILL, &payee.script_pubkey(), 1_000)
