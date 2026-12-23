@@ -417,11 +417,49 @@ backend = "fake"
         operation: &OperationId,
         quote: &str,
     ) -> LabResult<()> {
+        self.ensure_receive_quote(operation, quote)?;
         self.lightning
             .wait_paid(quote, Duration::from_secs(15))
             .await?;
         self.lightning.issue(quote).await?;
         self.core.credit(operation).map_err(err)?;
+        Ok(())
+    }
+
+    fn ensure_receive_quote(&self, operation: &OperationId, quote: &str) -> LabResult<()> {
+        let operation_ref = operation.as_str();
+        let binding = self
+            .mint
+            .store
+            .binding_by_operation(operation_ref)
+            .map_err(err)?
+            .ok_or_else(|| format!("no mint quote bound to operation `{operation_ref}`"))?;
+        if binding.quote_id != quote {
+            return Err(format!(
+                "quote `{quote}` does not match operation `{operation_ref}` (bound quote `{}`)",
+                binding.quote_id
+            ));
+        }
+        if let Ok(ledger) = self.read_ledger() {
+            let recorded_quote = ledger.evidence().iter().rev().find_map(|event| {
+                if event.kind != "mint.byow_inbound"
+                    || event.vendor_decision_id.as_deref() != Some(operation_ref)
+                {
+                    return None;
+                }
+                event
+                    .detail
+                    .split_whitespace()
+                    .find_map(|token| token.strip_prefix("quote=").map(str::to_string))
+            });
+            if let Some(recorded) = recorded_quote {
+                if recorded != quote {
+                    return Err(format!(
+                        "quote `{quote}` does not match inbound evidence for operation `{operation_ref}` (recorded `{recorded}`)"
+                    ));
+                }
+            }
+        }
         Ok(())
     }
 

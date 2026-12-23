@@ -77,3 +77,36 @@ async fn zeus_receive_via_lnurl_callback_matches_byow_payment_hash() {
     ledger.verify().expect("verify");
     server.abort();
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn settle_lightning_receive_refuses_mismatched_quote() {
+    let gateway = LnurlGateway::new("http://127.0.0.1:9");
+    let lab = Lab::start("quote-mismatch", byow_lab_options())
+        .await
+        .expect("lab");
+    lab.core.open_member("m-0031", 0).expect("member");
+    lab.core.open_member("m-0032", 0).expect("member");
+
+    let (op_a, quote_a) = lab
+        .member_receive_lnurl_bound(&gateway, "m-0031", 1_000, ZEUS_LN)
+        .await
+        .expect("op a");
+    let (_op_b, quote_b) = lab
+        .member_receive_lnurl_bound(&gateway, "m-0032", 2_000, ZEUS_LN)
+        .await
+        .expect("op b");
+
+    let err = lab
+        .settle_lightning_receive(&op_a, &quote_b)
+        .await
+        .expect_err("must refuse wrong quote");
+    assert!(err.contains("does not match"), "{err}");
+    assert!(err.contains(quote_b.as_str()) || err.contains("bound quote"));
+    assert_eq!(lab.core.balance("m-0031").expect("balance"), 0);
+    assert_eq!(lab.core.balance("m-0032").expect("balance"), 0);
+
+    lab.settle_lightning_receive(&op_a, &quote_a)
+        .await
+        .expect("correct quote");
+    assert_eq!(lab.core.balance("m-0031").expect("balance"), 1_000);
+}
