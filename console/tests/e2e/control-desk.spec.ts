@@ -129,6 +129,11 @@ test("clean_start_restart_verify", async ({ browser }: { browser: Browser }) => 
 
   await signIn(makerPage, "maker");
   await makerPage.goto("/setup");
+  await expect(
+    makerPage.getByText(
+      "This loopback lab is governance-only. It does not connect mint doors or member pay.",
+    ),
+  ).toBeVisible();
   await makerPage.getByRole("link", { name: "Run a sample approval" }).click();
   await expect(makerPage).toHaveURL(/add-ons/);
   await makerPage.getByLabel("Credit union review reference").fill("LAB-0043");

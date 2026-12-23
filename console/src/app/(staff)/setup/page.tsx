@@ -57,6 +57,9 @@ export default function SetupPage() {
             <p>
               Locked to {setup.profile}. Not an editable policy control.
             </p>
+            {setup.governanceOnly ? (
+              <p>{setup.governanceOnly.summary}</p>
+            ) : null}
           </div>
         </li>
         <li>

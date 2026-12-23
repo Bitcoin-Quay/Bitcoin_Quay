@@ -17,6 +17,9 @@ pub fn setup_payload(
     json!({
         "mode": "lab",
         "profile": "credit-union",
+        "governanceOnly": {
+            "summary": "This loopback lab is governance-only. It does not connect mint doors or member pay."
+        },
         "rolesReady": roles_ready,
         "ready": ready,
         "banner": "LAB · Governance only",

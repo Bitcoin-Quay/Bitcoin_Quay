@@ -180,6 +180,7 @@ quay-mintd --config mint/lab/regtest/mint.toml
 vault-gate --config mint/lab/regtest/gate.toml
 mint-auditor --config mint/lab/regtest/mint.toml --token-file secrets/auditor.token --out run/examiner-export.json
 mint-auditor ... --core-totals mint/fixtures/core-query/totals.match.json   # optional core-query beachhead
+./mint/lab/examiner-mint-loop.sh   # joined receive → audit → examiner export (see mint/docs/examiner-mint-loop.md)
 quay-lab propose --ledger run/quay-ledger.json --actor maker-1 --kind issuance_halt --connector cdk-mint --unit sat --ref change-42
 quay-lab decide --ledger run/quay-ledger.json --actor checker-1 --role checker --intent int-1 --approve
 ```
