@@ -76,7 +76,7 @@ The `descriptor` policy takes any public miniscript descriptor, such as a Liana 
 - The fee is under the cap.
 - The transaction carries the delay.
 
-Operator PSBT coordinators (Sparrow / Specter) enroll as `psbt-multisig` on the lab profile `credit-union-mint-treasury.toml` only. Keys never enter `quay/`. Examiner command: `./mint/lab/treasury-psbt-checkpoint.sh`.
+Operator PSBT coordinators (Sparrow / Specter) enroll as `psbt-multisig` on the lab profile `credit-union-mint-treasury.toml` only. Treasury moves use `vault_psbt_sweep` (not `till_sweep`, which stays on `bdk-onchain` till-to-vault). Keys never enter `quay/`. Examiner command: `./mint/lab/treasury-psbt-checkpoint.sh`.
 
 The gate holds the co-signed spend until its lock time passes, then broadcasts it and records the txid. Cancelling during the delay drops the spend.
 

@@ -8,6 +8,7 @@ allowed_kinds = [
     "integration",
     "vault_rebalance",
     "till_sweep",
+    "vault_psbt_sweep",
     "keyset_rotation",
     "issuance_halt",
     "issuance_resume",

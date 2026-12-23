@@ -552,8 +552,8 @@ backend = "fake"
         ))
     }
 
-    /// Unsigned PSBT for an approved till sweep to `vault-reserve`. The lab
-    /// uses vault index 1 as the named receive slot, matching the on-chain gate.
+    /// Unsigned PSBT for an approved `vault_psbt_sweep` to `vault-reserve`.
+    /// The payee uses the vault's highest watched descriptor index.
     pub async fn propose_till_sweep_psbt(
         &self,
         intent_id: &str,
@@ -564,11 +564,11 @@ backend = "fake"
         let intent = ledger
             .intent(intent_id)
             .ok_or_else(|| format!("unknown intent `{intent_id}`"))?;
-        if intent.kind != ActionKind::TillSweep {
-            return Err("intent is not a till sweep".to_string());
+        if intent.kind != ActionKind::VaultPsbtSweep {
+            return Err("intent is not a vault PSBT sweep".to_string());
         }
         if intent.status != Status::Approved {
-            return Err("till sweep is not approved".to_string());
+            return Err("vault PSBT sweep is not approved".to_string());
         }
         let payee = lab_vault
             .vault
@@ -593,12 +593,12 @@ backend = "fake"
     ) -> LabResult<(String, PendingSpend, String)> {
         self.enroll_integration(PSBT_MULTISIG, vendor_decision_id)?;
         let intent = self.approve(GovernedRequest::movement(
-            ActionKind::TillSweep,
+            ActionKind::VaultPsbtSweep,
             PSBT_MULTISIG,
             VAULT,
             "sat",
             amount,
-            "till-sweep-psbt",
+            "vault-psbt-sweep",
         ))?;
         let mut psbt = self.propose_till_sweep_psbt(&intent, 1_000).await?;
         let unsigned_hex = psbt

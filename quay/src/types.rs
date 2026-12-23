@@ -56,6 +56,9 @@ pub enum ActionKind {
     AchFile,
     VaultRebalance,
     TillSweep,
+    /// Vault-internal consolidation co-signed through an enrolled
+    /// `psbt-multisig` coordinator. Not a till-to-vault `bdk-onchain` sweep.
+    VaultPsbtSweep,
     KeysetRotation,
     IssuanceHalt,
     IssuanceResume,
@@ -88,7 +91,9 @@ impl ActionKind {
 
     pub fn shape(self) -> Shape {
         match self {
-            ActionKind::VaultRebalance | ActionKind::TillSweep => Shape::Move,
+            ActionKind::VaultRebalance | ActionKind::TillSweep | ActionKind::VaultPsbtSweep => {
+                Shape::Move
+            }
             ActionKind::KeysetRotation | ActionKind::IssuanceHalt | ActionKind::IssuanceResume => {
                 Shape::Unit
             }
@@ -126,6 +131,7 @@ impl Display for ActionKind {
             ActionKind::AchFile => "ach_file",
             ActionKind::VaultRebalance => "vault_rebalance",
             ActionKind::TillSweep => "till_sweep",
+            ActionKind::VaultPsbtSweep => "vault_psbt_sweep",
             ActionKind::KeysetRotation => "keyset_rotation",
             ActionKind::IssuanceHalt => "issuance_halt",
             ActionKind::IssuanceResume => "issuance_resume",
@@ -283,7 +289,8 @@ impl GovernedRequest {
         }
     }
 
-    /// Move value between the vault and the till: `VaultRebalance` or `TillSweep`.
+    /// Move value between the vault and the till: `VaultRebalance`, `TillSweep`,
+    /// or an internal `VaultPsbtSweep` through `psbt-multisig`.
     pub fn movement(
         kind: ActionKind,
         connector: impl Into<String>,

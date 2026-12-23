@@ -66,8 +66,8 @@ fn ledger_store(dir: &std::path::Path) -> LedgerStore {
 name = "vault-test"
 mask_member_data = true
 require_vendor_decision_id = true
-allowed_kinds = ["vault_rebalance", "till_sweep"]
-connectors = ["bitvault-vault", "descriptor-vault", "psbt-multisig"]
+allowed_kinds = ["integration", "vault_rebalance", "till_sweep", "vault_psbt_sweep"]
+connectors = ["bdk-onchain", "bitvault-vault", "descriptor-vault", "psbt-multisig"]
 destinations = ["till-onchain", "vault-reserve"]
 units = ["sat"]
 "#,
@@ -115,6 +115,45 @@ fn approve_rebalance(store: &LedgerStore, connector: &str, amount: u64) -> Strin
         amount,
         "ticket-7",
     )
+}
+
+fn approve_integration(store: &LedgerStore, connector: &str, ticket: &str) {
+    store
+        .update_as(|ledger| {
+            let id = ledger.create_governed_intent(
+                &actor("maker-1", Role::Maker),
+                GovernedRequest::new(ActionKind::Integration, connector, ticket),
+                "t0",
+            )?;
+            ledger.decide(
+                &actor("checker-1", Role::Checker),
+                &id,
+                Decision::Approve,
+                "t1",
+            )?;
+            Ok(())
+        })
+        .expect("integration");
+}
+
+fn shipped_ledger_store(dir: &std::path::Path) -> LedgerStore {
+    let profile = Profile::from_toml_str(
+        r#"
+name = "credit-union-mint"
+mask_member_data = true
+require_vendor_decision_id = true
+allowed_kinds = ["integration", "vault_rebalance", "till_sweep"]
+connectors = ["bdk-onchain", "bitvault-vault", "descriptor-vault"]
+destinations = ["till-onchain", "vault-reserve"]
+units = ["sat"]
+"#,
+    )
+    .expect("profile");
+    let store = LedgerStore::open(dir.join("shipped-ledger.json"), "vault-gate");
+    store
+        .create_if_missing(&Ledger::from_profile(profile))
+        .expect("ledger");
+    store
 }
 
 fn till_address() -> Address {
@@ -385,9 +424,10 @@ async fn user_fallback_needs_no_cosigner_after_its_timelock() {
 #[tokio::test]
 async fn till_sweep_psbt_pays_vault_reserve_via_psbt_multisig() {
     let rig = rig("till-sweep-psbt", bssl(&keys(), 400, 900)).await;
+    approve_integration(&rig.store, "psbt-multisig", "vd-gate-enroll");
     let intent = approve_movement(
         &rig.store,
-        ActionKind::TillSweep,
+        ActionKind::VaultPsbtSweep,
         "psbt-multisig",
         "vault-reserve",
         REFILL,
@@ -409,6 +449,112 @@ async fn till_sweep_psbt_pays_vault_reserve_via_psbt_multisig() {
         .await
         .expect("cosign till sweep");
     assert_eq!(spend.amount, REFILL);
+    let _ = std::fs::remove_dir_all(&rig.dir);
+}
+
+#[tokio::test]
+async fn gate_refuses_till_sweep_on_shipped_profile_naming_vault_connector() {
+    let dir = temp_dir("shipped-till-sweep");
+    let store = shipped_ledger_store(&dir);
+    let chain = Arc::new(MemoryChain::new());
+    let keys = keys();
+    let vault = Arc::new(
+        WatchedVault::new(
+            "vault-reserve".parse().expect("name"),
+            bssl(&keys, 400, 900),
+            NET,
+            10,
+            0,
+            chain.clone() as Arc<dyn ChainSource>,
+        )
+        .expect("vault"),
+    );
+    chain.fund(
+        &vault.descriptor().script_pubkey(0).expect("script"),
+        FUNDING,
+    );
+    let gate = VaultGate::new(
+        NET,
+        store.clone(),
+        vec![vault.clone()],
+        Arc::new(LabCoSigner::new(keys.c.master, NET).expect("cosigner")),
+        Arc::new(FixedTill(till_address())),
+        5_000,
+        dir.join("pending.json"),
+    )
+    .expect("gate");
+    let intent = approve_movement(
+        &store,
+        ActionKind::TillSweep,
+        "bitvault-vault",
+        "vault-reserve",
+        REFILL,
+        "shipped-sweep",
+    );
+    let payee = vault.address(vault.sweep_receive_index()).expect("payee");
+    let psbt = vault
+        .propose_spend(REFILL, &payee.script_pubkey(), 1_000)
+        .await
+        .expect("psbt");
+    let err = gate.check(&intent, &psbt).await.expect_err("refuse");
+    assert!(matches!(err, GateError::Refused(_)), "{err:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[tokio::test]
+async fn gate_refuses_vault_psbt_sweep_without_psbt_multisig_enrollment() {
+    let rig = rig("unenrolled-psbt", bssl(&keys(), 400, 900)).await;
+    let intent = approve_movement(
+        &rig.store,
+        ActionKind::VaultPsbtSweep,
+        "psbt-multisig",
+        "vault-reserve",
+        REFILL,
+        "no-enroll",
+    );
+    let payee = rig
+        .vault
+        .address(rig.vault.sweep_receive_index())
+        .expect("payee");
+    let mut psbt = rig
+        .vault
+        .propose_spend(REFILL, &payee.script_pubkey(), 1_000)
+        .await
+        .expect("psbt");
+    sign_psbt(&mut psbt, &rig.keys.a.master).expect("sign");
+    let err = rig.gate.check(&intent, &psbt).await.expect_err("refuse");
+    assert!(
+        matches!(err, GateError::Refused(ref msg) if msg.contains("not enrolled")),
+        "{err:?}"
+    );
+    let _ = std::fs::remove_dir_all(&rig.dir);
+}
+
+#[tokio::test]
+async fn gate_refuses_till_sweep_with_bdk_onchain_connector() {
+    let rig = rig("bdk-till-sweep", bssl(&keys(), 400, 900)).await;
+    let intent = approve_movement(
+        &rig.store,
+        ActionKind::TillSweep,
+        "bdk-onchain",
+        "vault-reserve",
+        REFILL,
+        "bdk-sweep",
+    );
+    let payee = rig
+        .vault
+        .address(rig.vault.sweep_receive_index())
+        .expect("payee");
+    let psbt = rig
+        .vault
+        .propose_spend(REFILL, &payee.script_pubkey(), 1_000)
+        .await
+        .expect("psbt");
+    let err = rig.gate.check(&intent, &psbt).await.expect_err("refuse");
+    assert!(
+        matches!(err, GateError::Refused(ref msg) if msg.contains("bdk-onchain") || msg.contains("on-chain till")),
+        "{err:?}"
+    );
     let _ = std::fs::remove_dir_all(&rig.dir);
 }
 

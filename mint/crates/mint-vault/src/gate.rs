@@ -7,6 +7,8 @@ use bitcoin::consensus::encode::{deserialize_hex, serialize_hex};
 use bitcoin::{Address, Psbt, Transaction, Txid};
 use mint_core::{LabNetwork, LedgerStore, now_rfc3339, unix_now};
 use quay::{ActionKind, Intent, Outcome, Status};
+
+const PSBT_MULTISIG: &str = "psbt-multisig";
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tokio::sync::Mutex;
@@ -174,9 +176,24 @@ impl VaultGate {
             .ok_or_else(|| GateError::UnknownVault(connector.to_string()))
     }
 
-    fn approved_spend(&self, intent_id: &str) -> Result<Intent, GateError> {
+    fn refuse_if_till_sweep(&self, intent_id: &str) -> Result<(), GateError> {
         let ledger = self.ledger.read()?;
-        for kind in [ActionKind::VaultRebalance, ActionKind::TillSweep] {
+        let Some(intent) = ledger.intent(intent_id) else {
+            return Ok(());
+        };
+        if intent.kind == ActionKind::TillSweep && intent.status == Status::Approved {
+            return Err(GateError::Refused(
+                "vault-gate does not co-sign till_sweep; use the on-chain till door (for example bdk-onchain)"
+                    .to_string(),
+            ));
+        }
+        Ok(())
+    }
+
+    fn approved_spend(&self, intent_id: &str) -> Result<Intent, GateError> {
+        self.refuse_if_till_sweep(intent_id)?;
+        let ledger = self.ledger.read()?;
+        for kind in [ActionKind::VaultRebalance, ActionKind::VaultPsbtSweep] {
             if let Some(intent) = mint_core::controls::approved_movement(&ledger, intent_id, kind) {
                 return Ok(intent.clone());
             }
@@ -184,16 +201,48 @@ impl VaultGate {
         Err(GateError::NotApproved(intent_id.to_string()))
     }
 
-    /// `psbt-multisig` names the operator coordinator protocol; the watched
-    /// descriptor stays on `bitvault-vault` or `descriptor-vault`.
-    fn vault_for_connector(&self, connector: &str) -> Result<&Arc<WatchedVault>, GateError> {
-        if let Ok(vault) = self.vault_for(connector) {
-            return Ok(vault);
+    fn require_psbt_multisig_enrolled(&self) -> Result<(), GateError> {
+        let ledger = self.ledger.read()?;
+        if !ledger.allows_connector(PSBT_MULTISIG) {
+            return Err(GateError::Refused(
+                "profile does not allowlist psbt-multisig".to_string(),
+            ));
         }
-        if connector == "psbt-multisig" && self.vaults.len() == 1 {
-            return Ok(&self.vaults[0]);
+        if !ledger.integration_enrolled(PSBT_MULTISIG) {
+            return Err(GateError::Refused(
+                "psbt-multisig is not enrolled".to_string(),
+            ));
         }
-        Err(GateError::UnknownVault(connector.to_string()))
+        Ok(())
+    }
+
+    fn vault_for_movement(&self, intent: &Intent) -> Result<&Arc<WatchedVault>, GateError> {
+        match intent.kind {
+            ActionKind::VaultRebalance => {
+                let connector = intent.connector.as_deref().unwrap_or_default();
+                self.vault_for(connector)
+            }
+            ActionKind::VaultPsbtSweep => {
+                let connector = intent.connector.as_deref().unwrap_or_default();
+                if connector != PSBT_MULTISIG {
+                    return Err(GateError::Refused(format!(
+                        "vault PSBT sweep must use connector `{PSBT_MULTISIG}`, not `{connector}`"
+                    )));
+                }
+                self.require_psbt_multisig_enrolled()?;
+                if self.vaults.len() == 1 {
+                    Ok(&self.vaults[0])
+                } else {
+                    Err(GateError::Refused(
+                        "vault PSBT sweep needs exactly one watched vault in this gate".to_string(),
+                    ))
+                }
+            }
+            _ => Err(GateError::Refused(format!(
+                "vault-gate does not sign `{}` spends",
+                intent.kind
+            ))),
+        }
     }
 
     async fn payee_for_intent(
@@ -203,11 +252,11 @@ impl VaultGate {
     ) -> Result<Address, GateError> {
         match intent.kind {
             ActionKind::VaultRebalance => self.till.till_address(&intent.id).await,
-            ActionKind::TillSweep => {
+            ActionKind::VaultPsbtSweep => {
                 let dest = intent.destination.as_deref().unwrap_or_default();
                 if vault.name().as_str() != dest {
                     return Err(GateError::Refused(format!(
-                        "till sweep destination `{dest}` does not match vault `{}`",
+                        "vault PSBT sweep destination `{dest}` does not match vault `{}`",
                         vault.name()
                     )));
                 }
@@ -225,8 +274,7 @@ impl VaultGate {
     /// Checks a PSBT against the approved intent without signing it.
     pub async fn check(&self, intent_id: &str, psbt: &Psbt) -> Result<CheckedSpend, GateError> {
         let intent = self.approved_spend(intent_id)?;
-        let connector = intent.connector.as_deref().unwrap_or_default();
-        let vault = self.vault_for_connector(connector)?;
+        let vault = self.vault_for_movement(&intent)?;
         let amount = intent
             .amount_minor
             .ok_or_else(|| GateError::Refused("the intent has no amount".to_string()))?;
@@ -237,7 +285,7 @@ impl VaultGate {
     }
 
     /// Checks, co-signs, finalizes, and holds a spend for an approved vault
-    /// rebalance or till sweep. The maker's signature (key A) must already
+    /// rebalance or vault PSBT sweep. The maker's signature (key A) must already
     /// be on the PSBT.
     pub async fn cosign(&self, intent_id: &str, psbt: Psbt) -> Result<PendingSpend, GateError> {
         {
@@ -248,7 +296,7 @@ impl VaultGate {
         }
         let checked = self.check(intent_id, &psbt).await?;
         let intent = self.approved_spend(intent_id)?;
-        let vault = self.vault_for_connector(intent.connector.as_deref().unwrap_or_default())?;
+        let vault = self.vault_for_movement(&intent)?;
         let signed = self.cosigner.sign(psbt).await?;
         let tx = finalize(signed).map_err(|err| {
             GateError::Refused(format!(
@@ -277,7 +325,7 @@ impl VaultGate {
         }
         let destination = match intent.kind {
             ActionKind::VaultRebalance => "the till",
-            ActionKind::TillSweep => intent.destination.as_deref().unwrap_or("vault"),
+            ActionKind::VaultPsbtSweep => intent.destination.as_deref().unwrap_or("vault"),
             _ => "the named destination",
         };
         self.ledger.record_observation(

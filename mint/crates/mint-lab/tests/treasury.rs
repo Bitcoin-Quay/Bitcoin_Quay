@@ -141,6 +141,10 @@ async fn psbt_multisig_till_sweep_cosigns_through_vault_gate() {
             .any(|event| event.kind == "vault.cosigned"),
         "missing vault.cosigned"
     );
+    assert_eq!(
+        ledger.intent(&intent).expect("intent").kind,
+        ActionKind::VaultPsbtSweep
+    );
     assert!(
         ledger.intent(&intent).expect("intent").connector.as_deref() == Some(PSBT_MULTISIG),
         "sweep should name the coordinator connector"
@@ -160,7 +164,7 @@ async fn till_sweep_psbt_refuses_a_raw_destination_address() {
         .expect("enroll");
     let intent = lab
         .approve(GovernedRequest::movement(
-            ActionKind::TillSweep,
+            ActionKind::VaultPsbtSweep,
             PSBT_MULTISIG,
             VAULT,
             "sat",
@@ -192,6 +196,43 @@ async fn till_sweep_psbt_refuses_a_raw_destination_address() {
         matches!(refused, mint_vault::GateError::Refused(_)),
         "{refused:?}"
     );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn vault_gate_refuses_shipped_profile_till_sweep_vault_connector() {
+    let lab = Lab::start("shipped-gate-refuse", onchain())
+        .await
+        .expect("lab");
+    let lab_vault = lab.vault.as_ref().expect("vault");
+    let intent = lab
+        .approve(GovernedRequest::movement(
+            ActionKind::TillSweep,
+            mint_core::connectors::BITVAULT,
+            VAULT,
+            "sat",
+            10_000,
+            "vd-shipped-gate",
+        ))
+        .expect("intent");
+    let payee = lab_vault
+        .vault
+        .address(lab_vault.vault.sweep_receive_index())
+        .expect("payee");
+    let psbt = lab_vault
+        .vault
+        .propose_spend(10_000, &payee.script_pubkey(), 1_000)
+        .await
+        .expect("psbt");
+    let refused = lab_vault
+        .gate
+        .check(&intent, &psbt)
+        .await
+        .expect_err("gate must refuse");
+    assert!(
+        matches!(refused, mint_vault::GateError::Refused(_)),
+        "{refused:?}"
+    );
+    println!("shipped-profile-till-sweep-vault-refused=ok");
 }
 
 #[test]
