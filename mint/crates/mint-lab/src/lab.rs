@@ -406,9 +406,7 @@ backend = "fake"
         let operation = self.core.begin_receive(member, amount).map_err(err)?;
         let (quote, invoice) = self.lightning.receive_lightning(&operation, amount).await?;
         let callback_id = byow::operation_ref(&operation);
-        gateway
-            .bind(&callback_id, invoice.clone(), amount)
-            .await;
+        gateway.bind(&callback_id, invoice.clone(), amount).await;
         let payment_hash = byow::bolt11_payment_hash(&invoice)?;
         self.record_byow_inbound(&operation, source_wallet, &quote, &payment_hash, None)?;
         Ok((operation, quote))

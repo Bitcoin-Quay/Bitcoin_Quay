@@ -70,7 +70,10 @@ async fn zeus_receive_via_lnurl_callback_matches_byow_payment_hash() {
     assert!(byow.detail.contains("source=zeus-ln"));
     assert!(byow.detail.contains("settlement=settlement-mint"));
     assert!(byow.detail.contains(&format!("quote={quote}")));
-    assert!(byow.detail.contains(&format!("payment_hash={callback_hash}")));
+    assert!(
+        byow.detail
+            .contains(&format!("payment_hash={callback_hash}"))
+    );
     ledger.verify().expect("verify");
     server.abort();
 }
