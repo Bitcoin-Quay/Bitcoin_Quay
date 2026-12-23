@@ -74,7 +74,8 @@ export const ECOSYSTEM_CATEGORIES: readonly EcosystemCategory[] = [
   {
     id: "sidechain-beachheads",
     heading: "Sidechains & BTC-Adjacent Gateways",
-    note: "Optional gateways for bitcoin-denominated assets only. These gateways are currently disabled. Future support would allow institutions to accept these assets through the mint while keeping each balance separate from native bitcoin. No altcoins.",
+    note:
+      "Optional gateways for vetted BTC-denominated assets (sidechains, wrapped bitcoin, and similar). Each gateway stays disabled until a profile turns it on; balances stay separate from native bitcoin until exchange. Quay does not support altcoin assets. Altcoin-chain wallets may join the catalog so an institution can reach BTC-denominated balances those wallets hold (read or pay). Stablecoins and tokenized deposits may become additional optional mint gateways later.",
   },
 ] as const;
 

@@ -93,6 +93,16 @@ Master catalog and build order: [`docs/plans/byow-inbound-integration.md`](../do
 
 `nwc-lightning` must not store `nostr+walletconnect://…` or `secret=` on the ledger. `loop-swap` and `boltz-swap` are **not** catalogued; intents always refuse them as unknown connectors.
 
+## Altcoin-chain wallets (access only, planned catalog)
+
+Some members hold **BTC-denominated** balances inside wallets that run on other chains (for example wrapped-bitcoin or sidechain wallets). Quay does **not** support altcoin assets or trading. An institution still needs a governed path to those wallets so it can **read** or **settle** the vetted BTC-denominated balance the member points at.
+
+That path is a **connector catalog** entry (dual-controlled like BYO Lightning), not a mint float in the altcoin. Only vetted, BTC-denominated representations may flow through a beachhead door. Native altcoin units stay out of scope.
+
+## Future: stablecoin and tokenized-deposit gateways (planned)
+
+**Stablecoins** and **tokenized deposits** may later join the enclosed mint as **optional gateways** (same pattern as sidechain beachheads: separate units, refuse-all until profile-enabled, no mixing into native `sat`). Copy and connector tables reserve this lane; nothing ships here until a credit-union profile and inbound spec say so.
+
 ### Protocol glue (`PROTOCOL_GLUE`)
 
 | Connector | Role |
@@ -163,7 +173,8 @@ Credit unions can later enroll **one** reserved name from this catalog through a
 - Freeform send, NWC/LNDHub attached to mint LDK, or mainnet mint
 - Key custody in `quay/` or `website/`
 - PAN storage or ACH file generation
-- Altcoin / non-Bitcoin wallets
+- Altcoin assets (any token that is not a vetted BTC-denominated representation approved for a beachhead door)
+- Member wallets whose primary purpose is non-Bitcoin assets, except as catalog entries that only reach BTC-denominated balances
 
 ### Activation
 
