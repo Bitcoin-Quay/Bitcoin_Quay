@@ -27,10 +27,15 @@ connectors = [
 # credit union member app shows only the core rail balance. Do not list
 # `zeus-ln` until a sidecar exists. See CONNECTORS.md.
 #
-# `pqsb-vault` is a reserved future vault (Espresso PQSB, SegWit one-time
-# locks). It is not a member wallet. Do not list it, and do not add
-# `vault-pqsb`, until the BLVM spike, lock inventory, and spend sidecar
-# are activated. See CONNECTORS.md.
+# Post-quantum selector (CONNECTORS.md): `PQ_VAULTS` — `pqsb-vault` (Espresso,
+# needs `alpha_features = ["pqsb"]`), `pqb-vault` (Fireblocks), `qsb-vault`
+# (StarkWare). Reserved destinations `vault-pqb` and `vault-qsb` have no mint
+# gate yet. `PQ_WATCHES` — `p2mr-watch`, `shrincs-watch`, `waystone-watch`,
+# `hashstone-watch` (draft tracking only). Do not list any of these on shipped
+# profiles until a sidecar exists. Not a quantum attestation.
+#
+# `pqsb-vault` / `vault-pqsb`: do not add until the BLVM spike, lock inventory,
+# and spend sidecar are activated.
 #
 # Mempool overlay (see MEMPOOL.md / CONNECTORS.md). Do not list these until
 # a sidecar exists.
@@ -74,10 +79,14 @@ criteria = "The auditor halts issuance when notes outstanding exceed backing. On
 control = "keyset-rotation"
 criteria = "The mint rotates a keyset only when an approved keyset-rotation intent names it."
 
-# Draft examiner criteria (not enabled; pqsb-vault and vault-pqsb are not on
-# this profile). PQSB locks are one-time; there is no B-SSL fallback; this is
-# not a quantum attestation. Do not uncomment until Phase 5 hold conditions
-# in mint/README.md are met.
+# Draft examiner criteria (not enabled). PQSB: one-time locks, no B-SSL
+# fallback — not a quantum attestation. Hashed-address hygiene: unused P2WPKH
+# and P2WSH outputs hide the public key until spend; Taproot outputs do not.
+# That is hygiene, not a post-quantum signature. Do not uncomment the PQSB row
+# until Phase 5 hold conditions in mint/README.md are met.
 # [[crosswalk]]
 # control = "pqsb-one-time-locks"
 # criteria = "PQSB locks are one-time; there is no B-SSL fallback; this is not a quantum attestation."
+# [[crosswalk]]
+# control = "hashed-address-hygiene"
+# criteria = "Unused P2WPKH and P2WSH outputs hide the public key until spend. Taproot outputs do not. This is hygiene on today's Bitcoin, not a post-quantum signature."

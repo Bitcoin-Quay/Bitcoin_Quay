@@ -1,12 +1,14 @@
 use quay::{
     ALPHA_ROOTSTOCK, ALPHA_WBTC_ETH, ANTI_FRAUD_CIRCLE, ARK_BEACHHEAD, ActionKind, BOLTZ_SWAP,
-    BYO_WALLETS, Decision, EXPLORERS, FUTURE_CONNECTORS, FUTURE_VAULTS, IntentRequest,
-    LIQUID_BEACHHEAD, LNURL_GATEWAY, LOOP_SWAP, Ledger, MEMPOOL_SPACE, MINT_EXPLORER,
-    NWC_LIGHTNING, PQSB_VAULT, PSBT_MULTISIG, Profile, QuayError, ROOTSTOCK_BEACHHEAD, Role,
-    SETTLEMENT_BTCPAY, SETTLEMENT_GALOY, SETTLEMENT_LND, SETTLEMENT_MINT, UNIT_RBTC, UNIT_WBTC,
-    VAULT_PQSB, WBTC_ETH_BEACHHEAD, ZEUS_LN, actor, is_beachhead_connector,
-    is_byo_wallet_connector, is_future_connector, is_future_vault_connector,
-    is_protocol_glue_connector, is_refused_swap_connector, is_settlement_plugin_connector,
+    BYO_WALLETS, Decision, EXPLORERS, FUTURE_CONNECTORS, FUTURE_VAULTS, HASHSTONE_WATCH,
+    IntentRequest, LIQUID_BEACHHEAD, LNURL_GATEWAY, LOOP_SWAP, Ledger, MEMPOOL_SPACE,
+    MINT_EXPLORER, NWC_LIGHTNING, P2MR_WATCH, PQ_VAULTS, PQ_WATCHES, PQB_VAULT, PQSB_VAULT,
+    PSBT_MULTISIG, Profile, QSB_VAULT, QuayError, ROOTSTOCK_BEACHHEAD, Role, SETTLEMENT_BTCPAY,
+    SETTLEMENT_GALOY, SETTLEMENT_LND, SETTLEMENT_MINT, SHRINCS_WATCH, UNIT_RBTC, UNIT_WBTC,
+    VAULT_PQSB, WAYSTONE_WATCH, WBTC_ETH_BEACHHEAD, ZEUS_LN, actor, is_beachhead_connector,
+    is_byo_wallet_connector, is_future_connector, is_future_vault_connector, is_pq_vault_connector,
+    is_pq_watch_connector, is_protocol_glue_connector, is_refused_swap_connector,
+    is_settlement_plugin_connector,
 };
 
 fn profile_path(name: &str) -> String {
@@ -34,8 +36,22 @@ fn inbound_catalog_lists_every_reserved_name() {
     assert!(!is_settlement_plugin_connector(WBTC_ETH_BEACHHEAD));
     assert!(!is_future_vault_connector(ROOTSTOCK_BEACHHEAD));
     assert!(is_future_vault_connector(PSBT_MULTISIG));
-    assert_eq!(FUTURE_VAULTS, &[PQSB_VAULT, PSBT_MULTISIG]);
+    assert_eq!(PQ_VAULTS.len(), 3);
+    assert!(is_pq_vault_connector(PQB_VAULT));
+    assert!(is_pq_vault_connector(QSB_VAULT));
+    assert_eq!(PQ_WATCHES.len(), 4);
+    assert!(is_pq_watch_connector(P2MR_WATCH));
+    assert!(is_pq_watch_connector(HASHSTONE_WATCH));
+    assert_eq!(
+        FUTURE_VAULTS,
+        &[PQSB_VAULT, PQB_VAULT, QSB_VAULT, PSBT_MULTISIG]
+    );
     assert_eq!(EXPLORERS, &[MEMPOOL_SPACE, MINT_EXPLORER]);
+    for watch in PQ_WATCHES {
+        assert!(FUTURE_CONNECTORS.contains(watch));
+        assert!(is_future_connector(watch));
+        assert!(!is_future_vault_connector(watch));
+    }
     assert!(FUTURE_CONNECTORS.contains(&ZEUS_LN));
     assert!(FUTURE_CONNECTORS.contains(&SETTLEMENT_BTCPAY));
     assert!(FUTURE_CONNECTORS.contains(&ARK_BEACHHEAD));
@@ -215,6 +231,65 @@ fn mint_profile_refuses_pqsb_vault_until_allowlisted() {
         .expect_err("future connector");
     assert!(matches!(err, QuayError::UnknownConnector(name) if name == PQSB_VAULT));
     assert!(ledger.intents().is_empty());
+}
+
+#[test]
+fn mint_profile_refuses_pq_catalog_vaults_and_watches_until_allowlisted() {
+    let mut ledger = Ledger::from_profile(load("credit-union-mint"));
+    for connector in [PQB_VAULT, QSB_VAULT] {
+        let err = ledger
+            .create_intent(
+                &actor("maker-1", Role::Maker),
+                IntentRequest::integration(connector, "vd-pq-vault"),
+                "2026-12-22T12:00:00Z",
+            )
+            .expect_err("future connector");
+        assert!(matches!(err, QuayError::UnknownConnector(name) if name == connector));
+    }
+    for connector in [P2MR_WATCH, SHRINCS_WATCH, WAYSTONE_WATCH, HASHSTONE_WATCH] {
+        let err = ledger
+            .create_intent(
+                &actor("maker-1", Role::Maker),
+                IntentRequest::integration(connector, "vd-pq-watch"),
+                "2026-12-22T12:00:00Z",
+            )
+            .expect_err("future connector");
+        assert!(matches!(err, QuayError::UnknownConnector(name) if name == connector));
+    }
+    assert!(ledger.intents().is_empty());
+}
+
+#[test]
+fn pq_catalog_vault_and_watch_can_enroll_on_a_lab_profile() {
+    for connector in [PQB_VAULT, P2MR_WATCH] {
+        let profile = Profile::from_toml_str(&format!(
+            r#"
+name = "lab-{connector}"
+mask_member_data = true
+require_vendor_decision_id = true
+allowed_kinds = ["integration"]
+connectors = ["{connector}"]
+"#
+        ))
+        .unwrap_or_else(|err| panic!("{connector}: {err}"));
+        let mut ledger = Ledger::from_profile(profile);
+        let id = ledger
+            .create_intent(
+                &actor("maker-1", Role::Maker),
+                IntentRequest::integration(connector, format!("vd-{connector}")),
+                "2026-12-22T12:00:00Z",
+            )
+            .expect("create");
+        ledger
+            .decide(
+                &actor("checker-1", Role::Checker),
+                &id,
+                Decision::Approve,
+                "2026-12-22T12:05:00Z",
+            )
+            .expect("approve");
+        assert_eq!(ledger.intents()[0].connector.as_deref(), Some(connector));
+    }
 }
 
 #[test]

@@ -135,8 +135,33 @@ Source wallet ids (`zeus-ln`, …) stay separate from settlement ids. The member
 
 | Connector | Product |
 |-----------|---------|
-| `pqsb-vault` | [Espresso PQSB](https://github.com/EspressoSystems/pqsb) — see below |
+| `pqsb-vault` | [Espresso PQSB](https://github.com/EspressoSystems/pqsb) — see [Future vaults](#future-vaults) |
+| `pqb-vault` | [Fireblocks PQB](https://github.com/fireblocks-labs/pqb) — catalog only |
+| `qsb-vault` | [StarkWare QSB](https://github.com/avihu28/quantum-safe-bitcoin-transactions) — catalog only |
 | `psbt-multisig` | Sparrow / Specter treasury PSBT coordinators via `vault-gate` |
+
+### Post-quantum selector (`PQ_VAULTS` and `PQ_WATCHES`)
+
+Credit unions can later enroll **one** reserved name from this catalog through a dual-controlled integration intent. Kernel names live in `quay/src/future.rs`. Nothing below ships on shipped profiles until a sidecar exists. A listing on bitcoinquay.com does not authorize a connector. None of these locks or drafts is a quantum attestation.
+
+**Vault lanes (`PQ_VAULTS`).** Institutional reserve locks on today's consensus rules (or the Espresso SegWit path). Spends stay refused until a later activation.
+
+| Connector | Destination | Product | Notes |
+|-----------|-------------|---------|-------|
+| `pqsb-vault` | `vault-pqsb` | Espresso PQSB | Needs `alpha_features = ["pqsb"]`; `pqsb-gate` in `mint/` |
+| `pqb-vault` | `vault-pqb` | Fireblocks PQB | No mint gate yet; breaks standard relay today |
+| `qsb-vault` | `vault-qsb` | StarkWare QSB | No mint gate yet; work in progress |
+
+**Protocol watches (`PQ_WATCHES`).** Read-only tracking that a tenant is following a draft BIP or design thread. Not vaults, not spends, not activated on Bitcoin mainnet. Quay does not pick Waystone over Hashstone.
+
+| Connector | Draft |
+|-----------|-------|
+| `p2mr-watch` | [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) P2MR |
+| `shrincs-watch` | [BIP 363](https://github.com/bitcoin/bips/pull/2407) SHRINCS |
+| `waystone-watch` | [Waystone](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789) |
+| `hashstone-watch` | [Hashstone](https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835) |
+
+**Hashed-address hygiene** is not a connector. Unused P2WPKH and P2WSH till and vault outputs hide the public key until spend. Taproot (P2TR) outputs do not: the output key is on chain from the start. Hashed outputs are available on today's Bitcoin and belong in examiner criteria; they do not replace a post-quantum signature.
 
 `zeus-ln` is **not** a replacement for `ldk-lightning`. ZEUS is one member wallet. `ldk-lightning` is the mint's own Lightning node.
 
@@ -164,7 +189,7 @@ Until a production sidecar ships on a deployed profile, operators should treat `
 
 ## Future vaults
 
-Reserve can sit in a one-time hash-based lock as well as in BitVault B-SSL or a miniscript descriptor. That lane is a **catalog**. Espresso PQSB is the first reserved vault name. It is not a member wallet, not a Lightning door, and not a mining-harbor submission path.
+Reserve can sit in a one-time hash-based lock as well as in BitVault B-SSL or a miniscript descriptor. That lane is a **catalog**. Espresso PQSB is the first reserved vault name in [`PQ_VAULTS`](#post-quantum-selector-pq_vaults-and-pq_watches). `pqb-vault` and `qsb-vault` are reserved catalog names with no mint gate in this tree yet. The vault lane is not a member wallet, not a Lightning door, and not a mining-harbor submission path.
 
 ### Attachment
 

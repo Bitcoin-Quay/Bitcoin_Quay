@@ -9,6 +9,7 @@ export type EcosystemCategoryId =
   | "member-wallets"
   | "settlement-desks"
   | "treasury-vaults"
+  | "post-quantum"
   | "intelligence"
   | "node-and-mining"
   | "sidechain-beachheads";
@@ -54,6 +55,11 @@ export const ECOSYSTEM_CATEGORIES: readonly EcosystemCategory[] = [
     id: "treasury-vaults",
     heading: "Treasury vaults",
     note: "For the institution’s own reserves.",
+  },
+  {
+    id: "post-quantum",
+    heading: "Post-quantum proposals",
+    note: "Draft changes to Bitcoin that Quay is following. None is active on Bitcoin, and none can hold or move funds.",
   },
   {
     id: "intelligence",
@@ -346,6 +352,39 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "Unaudited research. Spending is disabled.",
   },
   {
+    id: "pqb-vault",
+    category: "treasury-vaults",
+    name: "Fireblocks PQB",
+    tagline:
+      "Experimental one-time locks for Bitcoin reserves from Fireblocks, designed to work under today’s Bitcoin rules.",
+    status: "pre-alpha",
+    githubUrl: "https://github.com/fireblocks-labs/pqb",
+    websiteUrl: "https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch",
+    docsUrl:
+      "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "MIT",
+    quayFit:
+      "Quay has reserved a name for this vault so an institution could choose it later. Nothing is connected yet.",
+    note:
+      "Unaudited research. Most Bitcoin nodes would not relay these transactions today.",
+  },
+  {
+    id: "qsb-vault",
+    category: "treasury-vaults",
+    name: "StarkWare QSB",
+    tagline:
+      "Experimental research into quantum-resistant Bitcoin transactions that need no change to Bitcoin’s rules.",
+    status: "pre-alpha",
+    githubUrl: "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions",
+    docsUrl:
+      "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "MIT (GPU headers GPL-3.0)",
+    quayFit:
+      "Quay has reserved a name for this vault so an institution could choose it later. Nothing is connected yet.",
+    note:
+      "Unaudited work in progress. Most Bitcoin nodes would not relay these transactions today.",
+  },
+  {
     id: "psbt-multisig",
     category: "treasury-vaults",
     name: "Treasury multisig",
@@ -359,6 +398,66 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
     quayFit:
       "The planned connection would require two people in Quay to approve a transfer to a named destination.",
     note: "The treasury team would collect signatures separately in Sparrow or Specter.",
+  },
+  {
+    id: "p2mr-watch",
+    category: "post-quantum",
+    name: "BIP 360 (P2MR)",
+    tagline:
+      "A draft Bitcoin address type that keeps public keys off the chain until coins are spent.",
+    status: "evaluation",
+    docsUrl:
+      "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+    license: "BSD-3-Clause",
+    quayFit:
+      "An institution could record, with two approvals, that it is following this proposal.",
+    note:
+      "Draft only. It would need a Bitcoin soft fork, and it does not add a post-quantum signature.",
+  },
+  {
+    id: "shrincs-watch",
+    category: "post-quantum",
+    name: "BIP 363 (SHRINCS)",
+    tagline:
+      "A draft hash-based signature scheme for Bitcoin from Blockstream Research.",
+    status: "evaluation",
+    docsUrl:
+      "https://github.com/bitcoin/bips/pull/2407",
+    license: "BIP draft",
+    quayFit:
+      "An institution could record, with two approvals, that it is following this proposal.",
+    note:
+      "Draft only. Bitcoin would need further changes before anyone could use it.",
+  },
+  {
+    id: "waystone-watch",
+    category: "post-quantum",
+    name: "Waystone",
+    tagline:
+      "A December 2026 proposal to upgrade Bitcoin’s cryptography, with optional SHRINCS and P-521 signatures.",
+    status: "evaluation",
+    docsUrl:
+      "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+    license: "Design discussion",
+    quayFit:
+      "An institution could record, with two approvals, that it is following this proposal. Quay does not favor it over Hashstone.",
+    note:
+      "Discussion only. Only a spending path that requires SHRINCS would be post-quantum; P-521 alone is not.",
+  },
+  {
+    id: "hashstone-watch",
+    category: "post-quantum",
+    name: "Hashstone",
+    tagline:
+      "An alternative December 2026 proposal that keeps today’s signatures available alongside optional SHRINCS and P-521.",
+    status: "evaluation",
+    docsUrl:
+      "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
+    license: "Design discussion",
+    quayFit:
+      "An institution could record, with two approvals, that it is following this proposal. Quay does not favor it over Waystone.",
+    note:
+      "Discussion only. Only a spending path that requires SHRINCS would be post-quantum; P-521 alone is not.",
   },
   {
     id: "mempool-overlay",

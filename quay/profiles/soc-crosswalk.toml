@@ -37,6 +37,10 @@ control = "integration-allowlist"
 criteria = "External systems are limited to connectors named in the profile. An unknown connector is refused."
 
 [[crosswalk]]
+control = "hashed-address-hygiene"
+criteria = "Unused P2WPKH and P2WSH outputs hide the public key until spend. Taproot outputs do not. This is hygiene on today's Bitcoin, not a post-quantum signature."
+
+[[crosswalk]]
 control = "examiner-read-only"
 criteria = "The Examiner role can be given the evidence export. That role cannot create or decide an intent."
 
