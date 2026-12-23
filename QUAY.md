@@ -53,6 +53,9 @@ Profiles:
 - `quay/MEMPOOL.md` — mempool overlay, separate from the enclosed mint. `mempool-space` is a shared intelligence instance (Anti-Fraud Circle first); `mint-explorer` is the mint desk's own explorer and is not general employee access. Neither name is on shipped allowlists. Public mempool.space is not these connectors.
 - `quay/profiles/soc-crosswalk.toml` — the same control set, plus criteria an auditor can test. `attestation = true` is rejected at load.
 - `quay/profiles/credit-union-mint.toml` — the lab profile for `mint/`: governed treasury intents, named destinations, units, thresholds, and alpha features.
+- `quay/profiles/credit-union-signet-ops.toml` — signet ops lab: mining harbor caps unchanged, plus private mempool intelligence (`mempool-space`, `anti-fraud-circle`); no mint doors.
+- `quay/profiles/credit-union-mint-desk.toml` — mint-desk lab: adds `mint-explorer` (Compliance decides) beside mint doors; intelligence stays on signet-ops.
+- `./mint/lab/signet-ops-rehearsal.sh` — loopback examiner rehearsal for signet Bitaxe approval, mainnet refusal, mint-explorer on mint-desk, and shipped profile refusal.
 
 ## The enclosed mint (`mint/`)
 

@@ -49,6 +49,66 @@ fn overlay_splits_intelligence_from_the_mint_desk() {
 }
 
 #[test]
+fn signet_ops_lab_lists_intelligence_not_mint_explorer() {
+    let profile = load("credit-union-signet-ops");
+    for connector in [MEMPOOL_SPACE, ANTI_FRAUD_CIRCLE] {
+        assert!(
+            profile.connectors.iter().any(|listed| listed == connector),
+            "signet-ops lab should allow `{connector}`"
+        );
+    }
+    assert!(
+        !profile
+            .connectors
+            .iter()
+            .any(|listed| listed == MINT_EXPLORER),
+        "signet-ops has no mint doors"
+    );
+    assert!(profile.mining.is_some());
+}
+
+#[test]
+fn credit_union_mint_desk_lists_mint_explorer_only() {
+    let profile = load("credit-union-mint-desk");
+    assert!(profile.connectors.iter().any(|c| c == MINT_EXPLORER));
+    for connector in [MEMPOOL_SPACE, ANTI_FRAUD_CIRCLE] {
+        assert!(
+            !profile.connectors.iter().any(|listed| listed == connector),
+            "mint-desk lab keeps intelligence on signet-ops profile"
+        );
+    }
+}
+
+#[test]
+fn credit_union_mint_desk_compliance_decides_mint_explorer() {
+    let mut ledger = Ledger::from_profile(load("credit-union-mint-desk"));
+    let id = ledger
+        .create_intent(
+            &actor("maker-1", Role::Maker),
+            IntentRequest::integration(MINT_EXPLORER, "vd-mint-desk-lab"),
+            "2026-12-22T12:00:00Z",
+        )
+        .expect("create");
+    let checker_err = ledger
+        .decide(
+            &actor("checker-1", Role::Checker),
+            &id,
+            Decision::Approve,
+            "2026-12-22T12:05:00Z",
+        )
+        .expect_err("checker cannot approve mint explorer");
+    assert!(matches!(checker_err, QuayError::MintExplorerRestricted));
+    ledger
+        .decide(
+            &actor("compliance-1", Role::Compliance),
+            &id,
+            Decision::Approve,
+            "2026-12-22T12:06:00Z",
+        )
+        .expect("compliance decides mint explorer on mint-desk lab");
+}
+
+#[test]
 fn shipped_profiles_do_not_list_mempool_overlay_connectors() {
     for name in ["credit-union", "credit-union-mint", "soc-crosswalk"] {
         let profile = load(name);

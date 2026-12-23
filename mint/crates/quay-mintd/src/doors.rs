@@ -228,6 +228,8 @@ pub fn connector_for_method(method: &str) -> &'static str {
     }
 }
 
+pub mod beachhead_watch;
+
 #[cfg(feature = "alpha-ark")]
 pub mod ark_beachhead;
 #[cfg(feature = "alpha-liquid")]

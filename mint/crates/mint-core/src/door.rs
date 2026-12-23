@@ -62,6 +62,10 @@ pub enum DoorError {
     NotApproved(String),
     #[error("door backend failed: {0}")]
     Backend(String),
+    #[error(
+        "beachhead door `{door}` refuses to credit `{credit}`; sidechain value must not mix into `sat`"
+    )]
+    BeachheadSatCreditRefused { door: String, credit: String },
 }
 
 /// A rail the till holds value on: Lightning, on-chain, and later others.
