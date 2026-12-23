@@ -543,7 +543,8 @@ backend = "fake"
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../fixtures/core-query")
             .join(name);
-        let raw = std::fs::read_to_string(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
+        let raw =
+            std::fs::read_to_string(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
         serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", path.display()))
     }
 

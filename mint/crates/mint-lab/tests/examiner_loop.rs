@@ -27,10 +27,7 @@ async fn lab_after_member_receive() -> Lab {
 async fn examiner_loop_match_fixture_after_receive() {
     let lab = lab_after_member_receive().await;
     let core = Lab::fixture_core_totals("totals.match.json").expect("fixture");
-    let report = lab
-        .audit_with_core(Some(&core))
-        .await
-        .expect("audit");
+    let report = lab.audit_with_core(Some(&core)).await.expect("audit");
     assert!(
         report.is_clean(),
         "expected clean audit with match fixture: {:?}",
@@ -52,10 +49,7 @@ async fn examiner_loop_match_fixture_after_receive() {
 async fn examiner_loop_mismatch_fixture_surfaces_core_total_mismatch() {
     let lab = lab_after_member_receive().await;
     let core = Lab::fixture_core_totals("totals.mismatch.json").expect("fixture");
-    let report = lab
-        .audit_with_core(Some(&core))
-        .await
-        .expect("audit");
+    let report = lab.audit_with_core(Some(&core)).await.expect("audit");
     assert!(
         report
             .findings
@@ -96,10 +90,7 @@ async fn scripted_examiner_mint_loop_export() {
         .write_examiner_export(Some(&core))
         .await
         .expect("export");
-    let report = lab
-        .audit_with_core(Some(&core))
-        .await
-        .expect("audit");
+    let report = lab.audit_with_core(Some(&core)).await.expect("audit");
     assert!(report.is_clean(), "{:?}", report.findings);
     println!("examiner-export={}", export.display());
 }
