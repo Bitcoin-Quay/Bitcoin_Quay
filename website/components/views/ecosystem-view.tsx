@@ -119,26 +119,25 @@ export function EcosystemView({ locale }: EcosystemViewProps) {
       <section className="page-section">
         <p className="section-intro">{ecosystemPage.catalogIntro}</p>
         <p className="muted-note">{ecosystemPage.allowlistNote}</p>
+        {locale !== "en" && ecosystemPage.listingsEnglishOnly ? (
+          <p className="notice">{ecosystemPage.listingsEnglishOnly}</p>
+        ) : null}
 
-        {lanes.length === 0 ? (
-          <p>{ecosystemPage.emptyState}</p>
-        ) : (
-          lanes.map((lane) => (
-            <section key={lane.category.id} className="ecosystem-lane">
-              <h2>{lane.category.heading}</h2>
-              <p className="section-intro">{lane.category.note}</p>
-              <div className="grid">
-                {lane.listings.map((listing) => (
-                  <ListingCard
-                    key={listing.id}
-                    listing={listing}
-                    labels={cardLabels}
-                  />
-                ))}
-              </div>
-            </section>
-          ))
-        )}
+        {lanes.map((lane) => (
+          <section key={lane.category.id} className="ecosystem-lane">
+            <h2>{lane.category.heading}</h2>
+            <p className="section-intro">{lane.category.note}</p>
+            <div className="grid">
+              {lane.listings.map((listing) => (
+                <ListingCard
+                  key={listing.id}
+                  listing={listing}
+                  labels={cardLabels}
+                />
+              ))}
+            </div>
+          </section>
+        ))}
 
         <p className="section-intro">
           <Link href={localizePath("/project", locale)}>

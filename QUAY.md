@@ -49,7 +49,7 @@ Profiles:
 
 - `quay/profiles/credit-union.toml` — exam evidence, masked member data, vendor decision ids, core connectors plus mining harbor connectors; credit-union `[mining]` sets mainnet device cap to 0 and one Bitaxe-class device per signet, testnet, and regtest.
 - `quay/MINING.md` — mining overlay lanes, caps, and coinbase sink pointers (control design, not a mining product).
-- `quay/CONNECTORS.md` — shipped connector names and reserved future lanes. Core-query producers (Galoy preferred) describe the information-sharing beachhead and [`mint/fixtures/core-query/`](../mint/fixtures/core-query/). Bring-your-own wallets are a catalog: the credit union's existing member app shows only the core rail balance; `zeus-ln` (ZEUS Wallet) is the first Lightning name and is not on shipped allowlists. More Lightning wallets append the same way. Altcoin wallets wait for a later lane. Post-quantum work is a **selector** catalog: `PQ_VAULTS` (`pqsb-vault`, `pqb-vault`, `qsb-vault`) and read-only `PQ_WATCHES` for draft protocol tracking. Espresso PQSB is the first vault with mint-side wiring; spends stay refused. None of these names is on shipped allowlists; this is not a quantum attestation.
+- `quay/CONNECTORS.md` — shipped connector names and reserved future lanes. Core-query producers (Galoy preferred) describe the information-sharing beachhead and [`mint/fixtures/core-query/`](../mint/fixtures/core-query/). Bring-your-own wallets are a catalog: the credit union's existing member app shows only the core rail balance; `zeus-ln` (ZEUS Wallet) is the first Lightning name and is not on shipped allowlists. More Lightning wallets append the same way. Post-quantum work is a **selector** catalog: `PQ_VAULTS` (`pqsb-vault`, `pqb-vault`, `qsb-vault`) and read-only `PQ_WATCHES` for draft protocol tracking. Espresso PQSB is the first vault with mint-side wiring; spends stay refused. None of these names is on shipped allowlists; this is not a quantum attestation.
 - `quay/MEMPOOL.md` — mempool overlay, separate from the enclosed mint. `mempool-space` is a shared intelligence instance (Anti-Fraud Circle first); `mint-explorer` is the mint desk's own explorer and is not general employee access. Neither name is on shipped allowlists. Public mempool.space is not these connectors.
 - `quay/profiles/soc-crosswalk.toml` — the same control set, plus criteria an auditor can test. `attestation = true` is rejected at load.
 - `quay/profiles/credit-union-mint.toml` — the lab profile for `mint/`: governed treasury intents, named destinations, units, thresholds, and alpha features.
@@ -82,7 +82,7 @@ See [`mint/README.md`](mint/README.md).
 
 The following stay out of the public tree for now and can be published in a later pass:
 
-- Operator console (RBAC UI, approvals queue, integration boundary UI)
+- Production operator console (RBAC/IAM on bitcoinquay.com)
 - Local planning materials under `planning/` (gitignored)
 
-Until then, dual-control behavior is exercised via the `quay/` crate and its tests, not a shipped web console in this repository.
+A **lab** control desk exists under `console/` and the `quay` Cargo feature `console` (loopback, synthetic Maker/Checker/Viewer). It is not production RBAC, not Vercel, and not on bitcoinquay.com. Dual-control behavior is also exercised via the `quay/` crate tests.

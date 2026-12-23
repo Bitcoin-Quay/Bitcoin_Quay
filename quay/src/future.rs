@@ -6,8 +6,7 @@
 //! existing member app (the core-banking vendor app, not Bitcoin Quay) shows
 //! only the rail balance the core records. It does not surface wallet
 //! capabilities. ZEUS is the first reserved wallet name; more Lightning
-//! wallets append to [`BYO_WALLETS`] the same way. Altcoin wallets are a
-//! later lane and are not named here.
+//! wallets append to [`BYO_WALLETS`] the same way.
 //!
 //! Full inbound catalog: [`docs/plans/byow-inbound-integration.md`](../../docs/plans/byow-inbound-integration.md).
 
@@ -65,8 +64,15 @@ pub const SETTLEMENT_PLUGINS: &[&str] = &[
 /// Read-only mint doors. Not mixable into `sat`.
 pub const LIQUID_BEACHHEAD: &str = "liquid-beachhead";
 pub const ARK_BEACHHEAD: &str = "ark-beachhead";
+pub const ROOTSTOCK_BEACHHEAD: &str = "rootstock-beachhead";
+pub const WBTC_ETH_BEACHHEAD: &str = "wbtc-eth-beachhead";
 
-pub const BEACHHEAD_CONNECTORS: &[&str] = &[LIQUID_BEACHHEAD, ARK_BEACHHEAD];
+pub const BEACHHEAD_CONNECTORS: &[&str] = &[
+    LIQUID_BEACHHEAD,
+    ARK_BEACHHEAD,
+    ROOTSTOCK_BEACHHEAD,
+    WBTC_ETH_BEACHHEAD,
+];
 
 /// Reserved vault connector for Espresso PQSB (Practical Quantum Safe
 /// Bitcoin). This is a reserve lock, not a member wallet. Shipped profiles
@@ -102,12 +108,7 @@ pub const SHRINCS_WATCH: &str = "shrincs-watch";
 pub const WAYSTONE_WATCH: &str = "waystone-watch";
 pub const HASHSTONE_WATCH: &str = "hashstone-watch";
 
-pub const PQ_WATCHES: &[&str] = &[
-    P2MR_WATCH,
-    SHRINCS_WATCH,
-    WAYSTONE_WATCH,
-    HASHSTONE_WATCH,
-];
+pub const PQ_WATCHES: &[&str] = &[P2MR_WATCH, SHRINCS_WATCH, WAYSTONE_WATCH, HASHSTONE_WATCH];
 
 /// Future vault connectors. Separate from [`BYO_WALLETS`]: those are member
 /// wallets; these are institutional reserve locks and treasury coordinators.
@@ -137,6 +138,8 @@ pub const FUTURE_CONNECTORS: &[&str] = &[
     SETTLEMENT_CLN,
     LIQUID_BEACHHEAD,
     ARK_BEACHHEAD,
+    ROOTSTOCK_BEACHHEAD,
+    WBTC_ETH_BEACHHEAD,
     MEMPOOL_SPACE,
     ANTI_FRAUD_CIRCLE,
     MINT_EXPLORER,
@@ -216,6 +219,8 @@ pub fn connector_alpha_feature(connector: &str) -> Option<&'static str> {
         PQSB_VAULT => Some(crate::profile::ALPHA_PQSB),
         LIQUID_BEACHHEAD => Some(crate::profile::ALPHA_LIQUID),
         ARK_BEACHHEAD => Some(crate::profile::ALPHA_ARK),
+        ROOTSTOCK_BEACHHEAD => Some(crate::profile::ALPHA_ROOTSTOCK),
+        WBTC_ETH_BEACHHEAD => Some(crate::profile::ALPHA_WBTC_ETH),
         _ => None,
     }
 }
@@ -276,5 +281,17 @@ mod tests {
             connector_alpha_feature(ARK_BEACHHEAD),
             Some(crate::profile::ALPHA_ARK)
         );
+        assert_eq!(
+            connector_alpha_feature(ROOTSTOCK_BEACHHEAD),
+            Some(crate::profile::ALPHA_ROOTSTOCK)
+        );
+        assert_eq!(
+            connector_alpha_feature(WBTC_ETH_BEACHHEAD),
+            Some(crate::profile::ALPHA_WBTC_ETH)
+        );
+        assert!(!is_byo_wallet_connector(ROOTSTOCK_BEACHHEAD));
+        assert!(!is_byo_wallet_connector(WBTC_ETH_BEACHHEAD));
+        assert!(!is_settlement_plugin_connector(ROOTSTOCK_BEACHHEAD));
+        assert!(!is_future_vault_connector(WBTC_ETH_BEACHHEAD));
     }
 }

@@ -6,13 +6,18 @@ export const SITE_NAME = "Bitcoin Quay";
 export const SITE_URL = "https://www.bitcoinquay.com";
 
 export const SITE_TAGLINE =
-  "Open-source compliance controls for sovereign Bitcoin behind institutional walls.";
+  "Open-source tools for institutions to run their own Bitcoin node and show how it’s run.";
 
-export const CONTACT_EMAIL = "gil@gilroberts.net";
+export const CONTACT_EMAIL = "gil@thebitcoincommons.org";
 
 export const COMMONS_URL = "https://thebitcoincommons.org";
 
 export const UPSTREAM_REPO_URL = "https://github.com/BTCDecoded/blvm";
+
+export const QUAY_REPO_URL = "https://github.com/Bitcoin-Quay/Bitcoin_Quay";
+
+export const QUAY_SECURITY_ADVISORY_URL =
+  "https://github.com/Bitcoin-Quay/Bitcoin_Quay/security/advisories/new";
 
 export const COMMONS_SECURITY_URL =
   "https://github.com/BTCDecoded/blvm/blob/main/SECURITY.md";
@@ -24,7 +29,7 @@ export const SITE_DATE_PUBLISHED = "2026-11-25";
 export const SITE_DATE_MODIFIED = "2026-12-08";
 
 export const DESCRIPTION =
-  "Bitcoin Quay is an open-source fork of the Bitcoin Commons BLVM node. It gives high-compliance industries—starting with credit unions and CDFIs—the open controls they need to run Bitcoin sovereignly behind their own walls.";
+  "Bitcoin Quay helps credit unions and CDFIs run their own Bitcoin node and record who approved each change. It’s open source and built on the Bitcoin Commons BLVM node.";
 
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http://") || path.startsWith("https://")) {
@@ -44,21 +49,16 @@ export function buildLocalizedMailtos(
   locale: Locale,
 ): {
   cuUpdates: string;
-  contributeInvite: string;
   general: string;
 } {
   const tag = locale === "en" ? "" : ` · ${locale.toUpperCase()}`;
   const wrapSubject = (subject: string) =>
-    `[Bitcoin Quay${tag}] ${subject.replace(/^Bitcoin Quay — /, "")}`;
+    `[Bitcoin Quay${tag}] ${subject.replace(/^Bitcoin Quay(?: —)? /, "")}`;
 
   return {
     cuUpdates: buildMailto(
       wrapSubject(dict.mailto.cuUpdates.subject),
       dict.mailto.cuUpdates.body,
-    ),
-    contributeInvite: buildMailto(
-      wrapSubject(dict.mailto.contributeInvite.subject),
-      dict.mailto.contributeInvite.body,
     ),
     general: buildMailto(
       wrapSubject(dict.mailto.general.subject),
@@ -66,18 +66,3 @@ export function buildLocalizedMailtos(
     ),
   };
 }
-
-export const CU_UPDATES_MAILTO = buildMailto(
-  "Bitcoin Quay — Credit Union / CDFI Release Updates",
-  "Hello Bitcoin Quay team,\n\nI am a Credit Union or CDFI leader interested in release updates as the project moves toward Alpha.\n\nOrganization:\nRole:\n",
-);
-
-export const CONTRIBUTE_INVITE_MAILTO = buildMailto(
-  "Bitcoin Quay — Pre-Alpha Contributor Invite Request",
-  "Hello Bitcoin Quay team,\n\nI would like to request an invite to the pre-alpha repository.\n\nGitHub handle:\nBackground / area of interest (Rust kernel, compliance profiles, SDK, docs):\n",
-);
-
-export const GENERAL_MAILTO = buildMailto(
-  "Bitcoin Quay — Question or Briefing",
-  "Hello Bitcoin Quay team,\n\n",
-);

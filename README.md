@@ -122,7 +122,7 @@ RPC defaults: mainnet **8332**, testnet **18332**, regtest **18443**. Details: [
 ## Build from source
 
 ```bash
-git clone https://github.com/gilrobertsiii/Bitcoin_Quay.git
+git clone https://github.com/Bitcoin-Quay/Bitcoin_Quay.git
 cd Bitcoin_Quay
 cargo build --release --locked
 ```

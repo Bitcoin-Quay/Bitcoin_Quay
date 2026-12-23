@@ -72,7 +72,6 @@ body:has(.pulse-home){background:#171022}
 .pulse-home .lexicon-pier-svg{filter:hue-rotate(38deg)}
 .pulse-home .lexicon-pronunciation{flex-wrap:wrap}
 .pulse-home .lexicon-headword{color:var(--ink);font-family:var(--font-sans)}
-.pulse-home .peek-ahead{padding:14px 0 14px 18px;border-inline-start:2px solid #b5ff24}
 .pulse-home .grid{gap:14px}
 .pulse-home .grid .card{background:#251837;border-color:#604777}
 .pulse-home .strip{animation:none;background:#2d1d42;border-color:#604777;padding-block:clamp(36px,6vw,72px)}

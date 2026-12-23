@@ -6,7 +6,7 @@ import { IndustryConstellation } from "@/components/industry-constellation";
 import { JsonLd } from "@/components/json-ld";
 import { MailtoCta } from "@/components/mailto-cta";
 import { QuayLexiconStrip } from "@/components/quay-lexicon-strip";
-import { buildLocalizedMailtos, COMMONS_URL } from "@/lib/copy";
+import { buildLocalizedMailtos, COMMONS_URL, QUAY_REPO_URL } from "@/lib/copy";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/locales";
 import { localizePath } from "@/lib/i18n/paths";
@@ -50,7 +50,7 @@ export function HomeView({ locale }: HomeViewProps) {
             </div>
           </div>
           <div className="container"><div className="pulse-foundation">
-            <span>Built on the open-source BLVM node</span><span>Control you can show.</span>
+            <span>Built on BLVM. Consensus code unchanged.</span><span>The lab mint runs on test networks only. Mainnet is disabled.</span>
           </div></div>
         </section>
       ) : (
@@ -106,7 +106,7 @@ export function HomeView({ locale }: HomeViewProps) {
             <p className="kicker">{home.sneakPeek.kicker}</p>
             <h2>{verificationFirst ? "Credit unions first." : home.sneakPeek.heading}</h2>
             {verificationFirst && (<>
-              <p className="pulse-lede">Credit unions are where Quay starts. Other institutions with a Bitcoin use case can have the same need: a way to verify transactions for themselves.</p>
+              <p className="pulse-lede">When a credit union changes how its node runs, its board may ask who approved the change. An examiner may want to see the record.</p>
               <h3>{home.sneakPeek.heading}</h3>
             </>)}
             <p>{home.sneakPeek.body}</p>
@@ -145,7 +145,6 @@ export function HomeView({ locale }: HomeViewProps) {
           {home.helloWorld.paragraphs.map((text) => (
             <p key={text}>{text}</p>
           ))}
-          <p className="peek-ahead">{home.helloWorld.peekAhead}</p>
         </div>
       </section>
 
@@ -212,10 +211,14 @@ export function HomeView({ locale }: HomeViewProps) {
           <h2>{home.contribute.heading}</h2>
           <p>{home.contribute.body}</p>
           <div className="cta-row">
-            <MailtoCta
-              href={mailtos.contributeInvite}
-              label={home.contribute.ctaInviteLabel}
-            />
+            <a
+              className="action"
+              href={QUAY_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {home.contribute.ctaInviteLabel} ↗
+            </a>
             <Link
               className="action action-secondary"
               href={`${localizePath("/project", locale)}#contribute`}

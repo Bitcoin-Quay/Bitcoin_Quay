@@ -8,6 +8,7 @@ use quay::{Ledger, Profile};
 use quay_mintd::{EnclosedMint, MintdError, Refusal};
 
 const HASH: &str = "abababababababababababababababababababababababababababababababab";
+const AUDITOR_HASH: &str = "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd";
 
 fn dir(tag: &str) -> PathBuf {
     let stamp = std::time::SystemTime::now()
@@ -71,7 +72,7 @@ service_id = "quay-mintd"
 listen = "127.0.0.1:0"
 admin_listen = "127.0.0.1:1"
 admin_token_sha256 = "{HASH}"
-auditor_token_sha256 = "{HASH}"
+auditor_token_sha256 = "{AUDITOR_HASH}"
 
 [[desks]]
 name = "treasury"
@@ -160,29 +161,27 @@ async fn alpha_is_off_by_default_and_the_usd_unit_is_refused() {
     .await
     .expect("start");
     assert_eq!(app.alpha, AlphaStatus::Off);
-    assert_eq!(
-        app.status().await.expect("status").alpha_stable_channels,
-        "off"
-    );
+    assert_eq!(app.alpha_rootstock, AlphaStatus::Off);
+    assert_eq!(app.alpha_wbtc_eth, AlphaStatus::Off);
+    let status = app.status().await.expect("status");
+    assert_eq!(status.alpha_stable_channels, "off");
+    assert_eq!(status.alpha_rootstock, "off");
+    assert_eq!(status.alpha_wbtc_eth, "off");
     let desk = DeskConfig {
         name: "treasury".parse().expect("desk"),
         token_sha256: hash_token("desk"),
         treasury: true,
     };
-    let refusal = app
-        .gate
-        .admit_mint_quote(
-            &desk,
-            &"op-1".parse().expect("op"),
-            "bolt11",
-            "usd",
-            Some(100),
-        )
-        .expect_err("usd");
-    assert!(
-        matches!(refusal, Refusal::AlphaInactive { .. }),
-        "{refusal:?}"
-    );
+    for (unit, op) in [("usd", "op-1"), ("rbtc", "op-rbtc"), ("wbtc", "op-wbtc")] {
+        let refusal = app
+            .gate
+            .admit_mint_quote(&desk, &op.parse().expect("op"), "bolt11", unit, Some(100))
+            .expect_err(unit);
+        assert!(
+            matches!(refusal, Refusal::AlphaInactive { .. }),
+            "{unit}: {refusal:?}"
+        );
+    }
 }
 
 #[tokio::test]
@@ -309,7 +308,7 @@ service_id = "quay-mintd"
 listen = "127.0.0.1:0"
 admin_listen = "127.0.0.1:1"
 admin_token_sha256 = "{HASH}"
-auditor_token_sha256 = "{HASH}"
+auditor_token_sha256 = "{AUDITOR_HASH}"
 
 [[desks]]
 name = "treasury"
@@ -397,5 +396,264 @@ async fn all_three_pqsb_locks_arm_the_lane_but_spends_stay_inactive() {
     assert_eq!(
         app.status().await.expect("status").alpha_pqsb,
         "armed (inactive)"
+    );
+}
+
+fn beachhead_profile(alpha: &str, unit: &str, enabled: bool) -> Profile {
+    let (units, features) = if enabled {
+        (format!("[\"sat\", \"{unit}\"]"), format!("[\"{alpha}\"]"))
+    } else {
+        ("[\"sat\"]".to_string(), "[]".to_string())
+    };
+    Profile::from_toml_str(&format!(
+        r#"
+name = "startup-{alpha}"
+mask_member_data = true
+require_vendor_decision_id = true
+allowed_kinds = ["issuance_halt"]
+connectors = ["cdk-mint"]
+units = {units}
+alpha_features = {features}
+"#
+    ))
+    .expect("profile")
+}
+
+fn beachhead_config(
+    dir: &Path,
+    runtime_key: &str,
+    runtime: bool,
+    extra_unit: Option<&str>,
+) -> Result<MintdConfig, mint_core::ConfigError> {
+    std::fs::write(
+        dir.join("mint.mnemonic"),
+        "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+    )
+    .expect("mnemonic");
+    let units = match extra_unit {
+        Some(unit) => format!("[\"sat\", \"{unit}\"]"),
+        None => "[\"sat\"]".to_string(),
+    };
+    MintdConfig::from_toml_str(&format!(
+        r#"
+network = "regtest"
+
+[node]
+rpc_url = "http://127.0.0.1:18443"
+auth = {{ kind = "cookie", path = "unused" }}
+
+[quay]
+ledger = "{ledger}"
+service_id = "quay-mintd"
+
+[enclosure]
+listen = "127.0.0.1:0"
+admin_listen = "127.0.0.1:1"
+admin_token_sha256 = "{HASH}"
+auditor_token_sha256 = "{AUDITOR_HASH}"
+
+[[desks]]
+name = "treasury"
+token_sha256 = "{desk}"
+treasury = true
+
+[mint]
+data_dir = "{data}"
+units = {units}
+
+[signatory]
+mode = "embedded"
+mnemonic_file = "{mnemonic}"
+
+[lightning]
+backend = "fake"
+
+[alpha]
+{runtime_key} = {runtime}
+"#,
+        ledger = dir.join("ledger.json").display(),
+        desk = hash_token("desk"),
+        data = dir.join("mint").display(),
+        mnemonic = dir.join("mint.mnemonic").display(),
+    ))
+}
+
+fn beachhead_ledger(dir: &Path, alpha: &str, unit: &str, enabled: bool) {
+    LedgerStore::open(dir.join("ledger.json"), "test")
+        .create_if_missing(&Ledger::from_profile(beachhead_profile(
+            alpha, unit, enabled,
+        )))
+        .expect("ledger");
+}
+
+#[tokio::test]
+async fn requesting_rootstock_names_the_missing_lock() {
+    let compiled = cfg!(feature = "alpha-rootstock");
+
+    let dir_a = dir("rootstock-profile-only");
+    beachhead_ledger(&dir_a, "rootstock", "rbtc", true);
+    let err = start(
+        beachhead_config(&dir_a, "rootstock", false, None).expect("config"),
+        regtest(),
+    )
+    .await
+    .err()
+    .expect("profile asks, runtime off");
+    let expected = if compiled {
+        "the runtime [alpha] switch"
+    } else {
+        "the compile-time Cargo feature"
+    };
+    assert!(err.to_string().contains(expected), "{err}");
+
+    let dir_b = dir("rootstock-runtime-only");
+    beachhead_ledger(&dir_b, "rootstock", "rbtc", false);
+    let err = start(
+        beachhead_config(&dir_b, "rootstock", true, None).expect("config"),
+        regtest(),
+    )
+    .await
+    .err()
+    .expect("runtime asks, profile off");
+    let expected = if compiled {
+        "the Quay profile's alpha_features entry"
+    } else {
+        "the compile-time Cargo feature"
+    };
+    assert!(err.to_string().contains(expected), "{err}");
+
+    assert!(
+        beachhead_config(&dir_b, "rootstock", false, Some("rbtc")).is_err(),
+        "the rbtc unit needs the runtime switch"
+    );
+}
+
+#[tokio::test]
+async fn requesting_wbtc_eth_names_the_missing_lock() {
+    let compiled = cfg!(feature = "alpha-wbtc-eth");
+
+    let dir_a = dir("wbtc-profile-only");
+    beachhead_ledger(&dir_a, "wbtc-eth", "wbtc", true);
+    let err = start(
+        beachhead_config(&dir_a, "wbtc_eth", false, None).expect("config"),
+        regtest(),
+    )
+    .await
+    .err()
+    .expect("profile asks, runtime off");
+    let expected = if compiled {
+        "the runtime [alpha] switch"
+    } else {
+        "the compile-time Cargo feature"
+    };
+    assert!(err.to_string().contains(expected), "{err}");
+
+    let dir_b = dir("wbtc-runtime-only");
+    beachhead_ledger(&dir_b, "wbtc-eth", "wbtc", false);
+    let err = start(
+        beachhead_config(&dir_b, "wbtc_eth", true, None).expect("config"),
+        regtest(),
+    )
+    .await
+    .err()
+    .expect("runtime asks, profile off");
+    let expected = if compiled {
+        "the Quay profile's alpha_features entry"
+    } else {
+        "the compile-time Cargo feature"
+    };
+    assert!(err.to_string().contains(expected), "{err}");
+
+    assert!(
+        beachhead_config(&dir_b, "wbtc_eth", false, Some("wbtc")).is_err(),
+        "the wbtc unit needs the runtime switch"
+    );
+}
+
+#[cfg(feature = "alpha-rootstock")]
+#[tokio::test]
+async fn all_three_rootstock_locks_arm_the_door_but_it_stays_inactive() {
+    use mint_core::{Door, DoorError};
+
+    let dir = dir("rootstock-armed");
+    beachhead_ledger(&dir, "rootstock", "rbtc", true);
+    let app = start(
+        beachhead_config(&dir, "rootstock", true, Some("rbtc")).expect("config"),
+        regtest(),
+    )
+    .await
+    .expect("start");
+    assert_eq!(app.alpha_rootstock, AlphaStatus::Armed);
+    assert_eq!(
+        app.status().await.expect("status").alpha_rootstock,
+        "armed (inactive)"
+    );
+    let door = app.rootstock_door.clone().expect("door");
+    assert!(matches!(
+        door.balance().await,
+        Err(DoorError::AlphaDisabled(_))
+    ));
+    let desk = DeskConfig {
+        name: "treasury".parse().expect("desk"),
+        token_sha256: hash_token("desk"),
+        treasury: true,
+    };
+    let refusal = app
+        .gate
+        .admit_mint_quote(
+            &desk,
+            &"op-rbtc-armed".parse().expect("op"),
+            "bolt11",
+            "rbtc",
+            Some(100),
+        )
+        .expect_err("rbtc");
+    assert!(
+        matches!(refusal, Refusal::AlphaInactive { .. }),
+        "{refusal:?}"
+    );
+}
+
+#[cfg(feature = "alpha-wbtc-eth")]
+#[tokio::test]
+async fn all_three_wbtc_eth_locks_arm_the_door_but_it_stays_inactive() {
+    use mint_core::{Door, DoorError};
+
+    let dir = dir("wbtc-armed");
+    beachhead_ledger(&dir, "wbtc-eth", "wbtc", true);
+    let app = start(
+        beachhead_config(&dir, "wbtc_eth", true, Some("wbtc")).expect("config"),
+        regtest(),
+    )
+    .await
+    .expect("start");
+    assert_eq!(app.alpha_wbtc_eth, AlphaStatus::Armed);
+    assert_eq!(
+        app.status().await.expect("status").alpha_wbtc_eth,
+        "armed (inactive)"
+    );
+    let door = app.wbtc_eth_door.clone().expect("door");
+    assert!(matches!(
+        door.balance().await,
+        Err(DoorError::AlphaDisabled(_))
+    ));
+    let desk = DeskConfig {
+        name: "treasury".parse().expect("desk"),
+        token_sha256: hash_token("desk"),
+        treasury: true,
+    };
+    let refusal = app
+        .gate
+        .admit_mint_quote(
+            &desk,
+            &"op-wbtc-armed".parse().expect("op"),
+            "bolt11",
+            "wbtc",
+            Some(100),
+        )
+        .expect_err("wbtc");
+    assert!(
+        matches!(refusal, Refusal::AlphaInactive { .. }),
+        "{refusal:?}"
     );
 }

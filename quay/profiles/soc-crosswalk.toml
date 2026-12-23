@@ -38,7 +38,7 @@ criteria = "External systems are limited to connectors named in the profile. An 
 
 [[crosswalk]]
 control = "hashed-address-hygiene"
-criteria = "Unused hashed till and vault outputs hide the public key until spend. That is hygiene on today's Bitcoin, not a post-quantum signature."
+criteria = "Unused P2WPKH and P2WSH outputs hide the public key until spend. Taproot outputs do not. This is hygiene on today's Bitcoin, not a post-quantum signature."
 
 [[crosswalk]]
 control = "examiner-read-only"

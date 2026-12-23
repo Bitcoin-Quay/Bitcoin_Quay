@@ -43,7 +43,7 @@ flowchart LR
   - Value comes in only as a vault rebalance: the mint quote's operation id is the intent id.
   - Value leaves only as a till sweep, to an address of the named vault.
 - **Member payments.** Lightning payments for members enter only through core operation ids.
-- **Bring-your-own wallets.** Members keep the Lightning wallet they already have. The credit union's existing member app shows only the core rail balance — not wallet capabilities. `zeus-ln` is the first reserved name ([ZEUS Wallet](https://zeusln.com/)); more Lightning wallets enroll the same way. They attach to this mint's Lightning door over BOLT11 under a core operation id and never receive a desk token or mint notes. Altcoin wallets are a later lane. See [`quay/CONNECTORS.md`](../quay/CONNECTORS.md).
+- **Bring-your-own wallets.** Members keep the Lightning wallet they already have. The credit union's existing member app shows only the core rail balance — not wallet capabilities. `zeus-ln` is the first reserved name ([ZEUS Wallet](https://zeusln.com/)); more Lightning wallets enroll the same way. They attach to this mint's Lightning door over BOLT11 under a core operation id and never receive a desk token or mint notes. See [`quay/CONNECTORS.md`](../quay/CONNECTORS.md).
 - **Mempool.** Desk spends are broadcast into the node mempool. `ChainSource::tx_presence` can ask whether a txid is still there, confirmed, or unknown. That helper stays inside `mint/` for lab and gate code. Watch-only balances and the auditor still count confirmed blocks only. The shared intelligence mempool (`mempool-space`, Anti-Fraud Circle, and later tasks) is a separate Quay overlay and must not see till or vault scripts. This mint's own explorer is `mint-explorer`, not general employee access. See [`quay/MEMPOOL.md`](../quay/MEMPOOL.md).
 
 ### Controls taken from GNU Taler
@@ -102,6 +102,26 @@ The `alpha-stable-channels` feature compiles a Stable Channels door. Activation 
 
 If either the config or the profile asks for the feature without all three, startup fails and names the missing lock. With all three set, the door is armed but still refuses every call, and the reserved `usd` unit is refused at the enclosure.
 
+### Rootstock rBTC (alpha, inactive)
+
+The `alpha-rootstock` feature compiles a Rootstock beachhead door. Activation needs three locks:
+
+1. the compile feature
+2. `[alpha] rootstock = true`
+3. `alpha_features = ["rootstock"]` in the Quay profile
+
+If either the config or the profile asks for the feature without all three, startup fails and names the missing lock. With all three set, the door is armed but still refuses every call, and the reserved `rbtc` unit is refused at the enclosure. rBTC is not `sat`.
+
+### Ethereum WBTC (alpha, inactive)
+
+The `alpha-wbtc-eth` feature compiles an Ethereum WBTC beachhead door. Activation needs three locks:
+
+1. the compile feature
+2. `[alpha] wbtc_eth = true`
+3. `alpha_features = ["wbtc-eth"]` in the Quay profile
+
+If either the config or the profile asks for the feature without all three, startup fails and names the missing lock. With all three set, the door is armed but still refuses every call, and the reserved `wbtc` unit is refused at the enclosure. WBTC is not `sat`.
+
 ## Build and test
 
 ```bash
@@ -109,6 +129,7 @@ sudo apt-get install -y protobuf-compiler   # CDK's signatory crate runs prost-b
 cargo test --manifest-path mint/Cargo.toml --workspace
 cargo test --manifest-path mint/Cargo.toml -p quay-mintd --features alpha-stable-channels
 cargo test --manifest-path mint/Cargo.toml -p quay-mintd --features alpha-pqsb
+cargo test --manifest-path mint/Cargo.toml -p quay-mintd --features alpha-rootstock,alpha-wbtc-eth
 cargo test --manifest-path mint/Cargo.toml -p mint-vault --features alpha-pqsb
 ```
 
@@ -140,6 +161,14 @@ This starts BLVM with [`lab/blvm-regtest.toml`](lab/blvm-regtest.toml) and check
 - The lab LP syncs and opens a channel.
 
 [docs/SPIKES.md](docs/SPIKES.md) records what does not work on BLVM yet. LDK channel funding is not mined, and BDK does not start.
+
+## Lab threat model (read before signet deploy)
+
+- **Mainnet** cannot be selected in configuration; startup also checks the node's reported chain.
+- **On-chain vault and till** outflows require approved Quay intents, named destinations, and (for vault spends) the co-signer gate.
+- **Lightning desk tokens** can pay arbitrary BOLT11 invoices under the profile's per-operation threshold without a separate Quay intent today. Treat `lightning-ops` Bearer tokens like hot-wallet keys. Dual-control for Lightning outflows is planned follow-up work.
+- **`X-Quay-Operation-Id`** is syntactically validated but not yet cross-checked against the core bank in every path.
+- **Inbound settlement** (`inbound-settlement`) is lab scaffolding: screening records a vendor id but does not clear credits until a real sanctions integration is wired.
 
 ## Running the binaries
 

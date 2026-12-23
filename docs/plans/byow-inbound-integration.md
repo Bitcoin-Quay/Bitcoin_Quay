@@ -65,7 +65,7 @@ What differs is **which catalog** the name belongs to. Do not collapse them:
 - **Protocol glue** — how an unlisted or LNURL wallet fetches the same invoice (`nwc-lightning`, `lnurl-gateway`).
 - **Settlement plugins** — who issues the invoice (`settlement-mint`, Galoy, BTCPay, CU LND/CLN).
 - **Treasury coordinators** — watch-only + PSBT (`psbt-multisig` / Sparrow / Specter).
-- **Read-only beachheads** — later mint doors that must not mix into `sat` (`liquid-beachhead`, `ark-beachhead`).
+- **Read-only beachheads** — later mint doors that must not mix into `sat` (`liquid-beachhead`, `ark-beachhead`, `rootstock-beachhead`, `wbtc-eth-beachhead`).
 - **Read-only catch-alls** — watch an address without enrolling a brand (`seedsigner`, `address-watch`).
 
 ## Common inbound contract
@@ -205,6 +205,14 @@ Blockstream Liquid is a federated **sidechain** (11-of-15 functionaries), not Bi
 
 Ark is a client-server L2 (VTXOs, ASP). Second (bark/captaind) and Arkade (arkd) are not one wire spec. **Inbound to this CU mint is not specified.** Do not treat Bark/Cashu Lightning-backend posts as a silent replacement for `ldk-lightning`. Alpha `ark`, unit `vtxo`. Same refuse-until-activated locks.
 
+**`rootstock-beachhead`**
+
+Rootstock rBTC is a later observe-only door. The PowPeg is a hybrid federation; this credit union is not a signatory. rBTC is not `sat`. Alpha `rootstock`, unit `rbtc`. Armed still refuses every Door call and every mint quote. Lightning, Zeus, Loop, Boltz, and Atlas Fast Mode stay out of this rail.
+
+**`wbtc-eth-beachhead`**
+
+Ethereum WBTC is a later observe-only door. Mint/burn is BitGo + BiT Global custodial, Ethereum only. WBTC is not `sat`. Alpha `wbtc-eth`, unit `wbtc`. Armed still refuses every Door call and every mint quote. Lightning, Zeus, Loop, Boltz, and Atlas Fast Mode stay out of this rail.
+
 ### Channel screening (CU Lightning node only)
 
 Opening a channel moves on-chain value into a 2-of-2 funding output. After lock-in, HTLCs can move that value with no new paying UTXO. A CU that runs LND/CLN screens **each new channel**. This is **peer** policy, not member identity. Many honest members never open a channel to the CU.
@@ -291,7 +299,7 @@ Do not start adapters for every catalog row before the contract exists.
 6. **Settlement plugins.** `settlement-mint` is the lab default (already `ldk-lightning`). Then `settlement-btcpay` (Greenfield store invoices) if the CU wants webhook-shaped evidence without eCash. `settlement-lnd` / `settlement-cln` if the CU wants its own node (channel acceptor + funding UTXO veto + force-close log). `settlement-galoy` only after the CU picks self-host vs hosted Blink vs (later) Galoy Rust core, and after `externalId` uniqueness is confirmed. *(Done on branch `cursor/byow-settlement-screen-e11d`: `inbound-settlement` crate with BTCPay/LND/CLN fixture adapters and channel/UTXO screening helpers; Galoy remains reserved-only.)*
 7. **On-chain member path.** `address-watch` + UTXO veto; `seedsigner` as an enrolled airgap flavor of the same path. Member on-chain mint door does not exist yet. *(Done: `InboundOnchainCredit` paying-vin extract + lab UTXO veto tests.)*
 8. **Treasury `psbt-multisig`.** Wire operator Sparrow/Specter PSBTs through existing `vault-gate`. Do not embed those GUIs. *(Catalog id reserved in PR1; vault-gate path unchanged — operator PSBT wiring remains follow-up on approved intents.)*
-9. **Beachheads.** Compile `liquid-beachhead` / `ark-beachhead` as refuse-all Door stubs behind alpha locks. Do not credit `sat`. *(Done: `alpha-liquid` / `alpha-ark` refuse-all doors in `quay-mintd`.)*
+9. **Beachheads.** Compile `liquid-beachhead` / `ark-beachhead` / `rootstock-beachhead` / `wbtc-eth-beachhead` as refuse-all Door stubs behind alpha locks. Do not credit `sat`. *(Done: `alpha-liquid` / `alpha-ark` refuse-all doors in `quay-mintd`; Rootstock and Ethereum WBTC are three-lock refuse-all doors, off shipped profiles.)*
 10. **Screening sidecar.** On-chain and channel funding: name paying vins, call `sanctions-vendor`, then credit or force-close. Lightning member pays: record last hop if the door can surface it (enclosure does not today); do not ship a pubkey whitelist as OFAC. Loop/Boltz remain refused. *(Done: `UtxoVetoGate` + `ChannelGate` in `inbound-settlement`.)*
 
 ## Later ecosystem checklist
@@ -316,6 +324,8 @@ Website cards are **out of scope for this research pass**. If a later pass adds 
 - `psbt-multisig` — [sparrowwallet.com/docs](https://sparrowwallet.com/docs/) — [docs.specter.solutions/desktop](https://docs.specter.solutions/desktop/) — treasury coordinators
 - `liquid-beachhead` — [docs.liquid.net](https://docs.liquid.net/) — read-only, not `sat`
 - `ark-beachhead` — Ark protocol / Second / Arkade — read-only, inbound unspecified
+- `rootstock-beachhead` — Rootstock PowPeg hybrid federation — read-only, not `sat`; Lightning/Zeus/Loop/Boltz/Fast Mode stay out
+- `wbtc-eth-beachhead` — Ethereum WBTC (BitGo + BiT Global) — read-only, not `sat`; Lightning/Zeus/Loop/Boltz/Fast Mode stay out
 
 ## Unknowns (do not guess)
 

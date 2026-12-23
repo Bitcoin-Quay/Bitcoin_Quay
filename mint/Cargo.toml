@@ -15,7 +15,7 @@ edition = "2024"
 rust-version = "1.91"
 license = "MIT"
 publish = false
-repository = "https://github.com/gilrobertsiii/Bitcoin_Quay"
+repository = "https://github.com/Bitcoin-Quay/Bitcoin_Quay"
 
 [workspace.dependencies]
 quay = { path = "../quay" }

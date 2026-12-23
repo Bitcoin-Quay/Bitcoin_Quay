@@ -81,11 +81,12 @@ criteria = "The mint rotates a keyset only when an approved keyset-rotation inte
 
 # Draft examiner criteria (not enabled). PQSB: one-time locks, no B-SSL
 # fallback — not a quantum attestation. Hashed-address hygiene: unused P2WPKH
-# and P2TR outputs hide the public key until spend; that is hygiene, not a
-# post-quantum signature.
+# and P2WSH outputs hide the public key until spend; Taproot outputs do not.
+# That is hygiene, not a post-quantum signature. Do not uncomment the PQSB row
+# until Phase 5 hold conditions in mint/README.md are met.
 # [[crosswalk]]
 # control = "pqsb-one-time-locks"
 # criteria = "PQSB locks are one-time; there is no B-SSL fallback; this is not a quantum attestation."
 # [[crosswalk]]
 # control = "hashed-address-hygiene"
-# criteria = "Unused hashed till and vault outputs hide the public key until spend. That is hygiene on today's Bitcoin, not a post-quantum signature."
+# criteria = "Unused P2WPKH and P2WSH outputs hide the public key until spend. Taproot outputs do not. This is hygiene on today's Bitcoin, not a post-quantum signature."

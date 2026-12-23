@@ -2,9 +2,9 @@ import type { SiteDictionary } from "@/lib/i18n/types";
 
 export const csDictionary: SiteDictionary = {
   "locale": "cs",
-  "siteTagline": "Open source kontroly souladu pro suverénní bitcoiny za institucionálními zdmi.",
-  "description": "Bitcoin Quay je open-source fork uzlu Bitcoin Commons BLVM. Odvětvím s vysokými požadavky – počínaje družstevními záložnami a CDFI – poskytuje otevřenou kontrolu, kterou potřebují k suverénnímu řízení bitcoinů za vlastními zdmi.",
-  "nonCertificationNotice": "Pouze návrh ovládání. Bitcoin Quay je v aktivním vývoji, není určen pro produkční členské nebo zákaznické údaje a nemá certifikaci SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP nebo CMMC.",
+  "siteTagline": "Open source nástroje pro instituce, které mohou provozovat svůj vlastní bitcoinový uzel a ukázat, jak to funguje.",
+  "description": "Bitcoin Quay pomáhá družstevním záložnám a CDFI provozovat vlastní bitcoinový uzel a zaznamenávat, kdo schválil každou změnu. Je to open source a je postaven na uzlu Bitcoin Commons BLVM.",
+  "nonCertificationNotice": "Bitcoin Quay je v aktivním vývoji. Nepoužívejte produkční data členů nebo zákazníků. Quay poskytuje návrhy ovládání a neuděluje regulační schválení ani certifikaci.",
   "difficultyLabels": {
     "First": "Za prvé",
     "Moderate": "Mírný",
@@ -23,8 +23,8 @@ export const csDictionary: SiteDictionary = {
       "breakdown": "Členění",
       "contact": "Kontakt"
     },
-    "footBrand": "Licence MIT. Nezávislá větev pro shodu BTCDecoded/blvm. Přístup přispěvatelů ve verzi Pre-Alpha je pouze pro pozvání; veřejný open source ve společnosti Alpha.",
-    "footNotice": "Pouze návrh ovládání. Bitcoin Quay je v aktivním vývoji, není určen pro produkční členské nebo zákaznické údaje a nemá certifikaci SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP nebo CMMC.",
+    "footBrand": "Postaveno na BTCDecoded/blvm s nezměněným konsensuálním kódem. Licencováno pod MIT. Zdroj dostupný na GitHubu.",
+    "footNotice": "Bitcoin Quay je v aktivním vývoji. Nepoužívejte produkční data členů nebo zákazníků. Quay poskytuje návrhy ovládání a neuděluje regulační schválení ani certifikaci.",
     "footLinks": {
       "industries": "Průmyslová odvětví",
       "project": "Projekt",
@@ -50,16 +50,16 @@ export const csDictionary: SiteDictionary = {
   "faqSection": {
     "kicker": "Otázky a odpovědi",
     "defaultHeading": "Běžné otázky",
-    "defaultIntro": "Přímé odpovědi v jednoduché angličtině, v souladu s naší dokumentací k návrhu řízení."
+    "defaultIntro": "Otázky ohledně toho, jak fungují ovládací prvky Quay."
   },
   "routes": {
     "home": {
       "key": "home",
       "path": "/",
       "navLabel": "Domů",
-      "title": "Bitcoin Quay — Otevřené kontroly pro suverénní bitcoiny",
-      "ogTitle": "Bitcoin za institucionálními zdmi – otevřené kontroly pro suverénní Bitcoin",
-      "description": "Bitcoin Quay je open-source fork uzlu Bitcoin Commons BLVM. Odvětvím s vysokými požadavky – počínaje družstevními záložnami a CDFI – poskytuje otevřenou kontrolu, kterou potřebují k suverénnímu řízení bitcoinů za vlastními zdmi.",
+      "title": "Bitcoin Quay | Spusťte svůj vlastní bitcoinový uzel",
+      "ogTitle": "Spusťte svůj vlastní bitcoinový uzel. Ukaž, jak to běží.",
+      "description": "Bitcoin Quay pomáhá družstevním záložnám a CDFI provozovat vlastní bitcoinový uzel a zaznamenávat, kdo schválil každou změnu. Je to open source a je postaven na uzlu Bitcoin Commons BLVM.",
       "keywords": [
         "Bitcoin Quay",
         "suverénní dodržování bitcoinů",
@@ -78,20 +78,15 @@ export const csDictionary: SiteDictionary = {
       "key": "industries",
       "path": "/industries",
       "navLabel": "Průmyslová odvětví",
-      "title": "Průmyslová odvětví a certifikace",
-      "ogTitle": "Devět vysoce vyhovujících sektorů na jednom otevřeném bitcoinovém jádru",
-      "description": "Prozkoumejte devět regulovaných sektorů, na které se zaměřuje Bitcoin Quay – počínaje družstevními záložnami a CDFI – plus kontrolní přechody pro NCUA, SOC, FERPA, FinCEN, HIPAA, NERC CIP, FedRAMP a CMMC. Pouze návrh ovládání.",
+      "title": "Industries & Frameworks",
+      "ogTitle": "Jak se kontroly Bitcoin Quay uplatňují v devíti sektorech",
+      "description": "Podívejte se, jak Bitcoin Quay mapuje navrhované kontroly na průmyslové rámce, počínaje družstevními záložnami a CDFI.",
       "keywords": [
-        "Bitcoin pro družstevní záložny",
-        "CDFI bitcoinová infrastruktura",
-        "Zkouška NCUA důkaz bitcoinového uzlu",
-        "nezisková správa bitcoinů",
-        "vzdělávání FERPA Bitcoin hranice",
-        "MSB FinCEN kontroly shody s bitcoiny",
-        "bankovní pojištění Bitcoin dvojí kontrola",
-        "zdravotnictví HIPAA Bitcoin kontrolní přechod",
-        "energie NERC CIP Správa bitcoinů",
-        "vládní mapování kontroly bitcoinů FedRAMP CMMC"
+        "družstevní záložny",
+        "CDFI",
+        "Ovládání bitcoinových uzlů",
+        "NCUA",
+        "FFIEC"
       ],
       "sitemapPriority": 0.9,
       "changeFrequency": "monthly"
@@ -101,16 +96,14 @@ export const csDictionary: SiteDictionary = {
       "path": "/project",
       "navLabel": "Projekt",
       "title": "Projekt",
-      "ogTitle": "Proč vysoce kompatibilní bitcoinový software patří do otevřeného prostoru",
-      "description": "Proč by regulované bitcoinové kontroly měly být open source, jak úložiště Bitcoin Quay sleduje BTCDecoded/blvm pod licencí MIT a jak se připojit k Pre-Alpha před veřejným Alpha.",
+      "ogTitle": "Proč Bitcoin Quay zveřejňuje svůj kód a testy",
+      "description": "Proč by regulované bitcoinové kontroly měly být open source, jak úložiště Bitcoin Quay sleduje BTCDecoded/blvm pod licencí MIT a jak přispívat na GitHub.",
       "keywords": [
-        "software s otevřeným zdrojovým kódem",
-        "Zrezivělá přepravka pro shodu s bitcoiny",
-        "Fork Bitcoin Commons BLVM",
-        "kód protokolu auditu duální kontroly",
-        "Shoda s bitcoiny s licencí MIT",
-        "otevřený zdroj důkazů o finanční zkoušce",
-        "přispět do Bitcoin Quay"
+        "Bitcoin Quay",
+        "BLVM",
+        "Rust",
+        "Bitcoin Commons",
+        "open-source nástroje pro dodržování předpisů"
       ],
       "sitemapPriority": 0.85,
       "changeFrequency": "monthly"
@@ -119,16 +112,15 @@ export const csDictionary: SiteDictionary = {
       "key": "ecosystem",
       "path": "/ecosystem",
       "navLabel": "Ecosystem",
-      "title": "Ecosystem discovery directory",
-      "ogTitle": "Control-design lanes & core-query producers",
-      "description": "Curated directory grouped by control-design lanes — third-party tools and named core-query totals producers (including Galoy for the information-sharing beachhead). Discovery only — not the TOML integration allowlist or an endorsement.",
+      "title": "Ecosystem",
+      "ogTitle": "Bitcoinové peněženky, nástroje uzlů a další projekty vedle Quay",
+      "description": "Prozkoumejte bitcoinové peněženky, nástroje Lightning a trezory zvažované pro Quay. Nabídka není ani potvrzením, ani aktivním spojením.",
       "keywords": [
-        "Bitcoin Quay ecosystem",
-        "core-query connector",
-        "Galoy core-query",
-        "credit union Bitcoin sidecars",
-        "BLVM compliance integrations",
-        "information sharing beachhead"
+        "Bitcoin Quay",
+        "Bleskové peněženky",
+        "Bitcoinové trezory",
+        "BLVM",
+        "Galoy"
       ],
       "sitemapPriority": 0.75,
       "changeFrequency": "monthly"
@@ -137,18 +129,15 @@ export const csDictionary: SiteDictionary = {
       "key": "breakdown",
       "path": "/breakdown",
       "navLabel": "Členění",
-      "title": "Úplné rozdělení",
-      "ogTitle": "Node, Profiles a SDK – úplný technický rozpis Bitcoin Quay",
-      "description": "Úplné architektonické rozčlenění bitcoinového nábřeží: Node kernel vs. profily odvětví TOML vs. SDK aplikace, devítisektorové hodnocení obtížnosti, framework crosswalk matrix, sdílené ovládací prvky, tvrdá odmítnutí a glosář.",
+      "title": "Úplný rozpis",
+      "ogTitle": "Jak spolupracují uzel, profily a aplikace Bitcoin Quay",
+      "description": "Prozkoumejte architekturu Quay, porovnejte navrhované průmyslové kontroly s rámcem auditu a zjistěte, co mohou zkoušející zkontrolovat.",
       "keywords": [
-        "maker checker Bitcoin Governance",
-        "pouze připojit protokol důkazů",
-        "Seznam povolených pro integraci bitcoinů",
-        "node profiles SDK architektura",
-        "zkoušející export bitcoinů pouze pro čtení",
-        "SOC 1 SOC 2 Bitcoin přechod pro chodce",
-        "neúdržná vrstva souladu s bitcoiny",
-        "BLVM samostatný proces shody"
+        "Bitcoin Quay",
+        "BLVM",
+        "schválení pro dvě osoby",
+        "auditní protokoly",
+        "oborové profily"
       ],
       "sitemapPriority": 0.9,
       "changeFrequency": "monthly"
@@ -158,245 +147,244 @@ export const csDictionary: SiteDictionary = {
       "path": "/contact",
       "navLabel": "Kontakt",
       "title": "Kontakt",
-      "ogTitle": "Kontaktujte Bitcoin Quay – aktualizace CU/CDFI a pozvánky do Pre-Alpha",
-      "description": "Oslovte Bitcoin Quay e-mailem a získejte aktualizace vydání Credit Union a CDFI, pozvánky pro přispěvatele Pre-Alpha nebo institucionální brífinky. Žádné úložiště formulářů ani data členů.",
+      "ogTitle": "Pro aktualizace nebo příspěvky kontaktujte Bitcoin Quay",
+      "description": "Zašlete e-mail Bitcoin Quay pro aktualizace vydání družstevních záložen a CDFI nebo institucionální brífinky. Přispěvatelé najdou projekt na GitHubu.",
       "keywords": [
-        "Aktualizace vydání bitcoinů Credit Union",
-        "Aktualizace pilotního CDFI bitcoinu",
-        "Pozvánka pro přispěvatele Bitcoin Quay",
-        "institucionální bitcoinový briefing",
-        "Kontakt Bitcoin Quay"
+        "Kontakt Bitcoin Quay",
+        "aktualizace vydání družstevních záložen",
+        "Aktualizace vydání CDFI",
+        "Bitcoin Quay GitHub",
+        "institucionální briefing"
       ],
       "sitemapPriority": 0.6,
       "changeFrequency": "monthly"
     }
   },
   "constellation": {
-    "ariaLabel": "Zaměřte se na vysoce vyhovující sektory v pořadí zavádění, počínaje družstevními záložnami a CDFI",
-    "tag": "Rozbalovací konstelace",
-    "meta": "9 regulovaných sektorů · Připraveni živí testeři č. 1",
-    "core": "BLVM + QUAY KERNEL",
-    "firstTierLabel": "První · živí testeři"
+    "ariaLabel": "Plánované zavedení podle sektorů, počínaje družstevními záložnami a CDFI",
+    "tag": "Rozbalovací objednávka",
+    "meta": "Nejprve družstevní záložny, následovat bude osm sektorů",
+    "core": "BLVM + QUAY",
+    "firstTierLabel": "První profil"
   },
   "lexicon": {
-    "sectionAriaLabel": "Quay — slovníkové heslo",
+    "sectionAriaLabel": "Slovníkové heslo pro nábřeží",
     "kicker": "Etymologie a význam",
     "headword": "quay",
     "pronunciationCue": "vyslovováno „kee“ (rýmuje se s klíčem)",
     "partOfSpeech": "podstatné jméno · námořní",
     "originNote": "Starofrancouzské kai · keltské cai",
     "senseMaritimeTag": "námořní",
-    "senseMaritime": "Pevné kamenné nebo betonové přístaviště postavené podél splavné vody, kde plavidla bezpečně kotví, aby je mohli naložit a vyložit.",
+    "senseMaritime": "Přistání podél vody, kde se přivazují lodě za účelem naložení a vyložení.",
     "senseInstitutionalTag": "Bitcoin Quay",
-    "senseInstitutional": "Solidní přistání v oblasti dodržování předpisů, kdy regulované instituce bezpečně zakotví k otevřené bitcoinové síti za svými vlastními zdmi.",
-    "caption": "Otevřená voda zůstává proti proudu na The Bitcoin Commons (BTCDecoded/blvm); nábřeží je prohlédnutelná přístavní zeď, kterou si může zkoušející ověřit.",
-    "institutionalDescription": "Solidní přistání v oblasti dodržování předpisů, kdy regulované instituce bezpečně zakotví k otevřené bitcoinové síti za svými vlastními zdmi."
+    "senseInstitutional": "Kde se instituce připojuje k bitcoinu na svém vlastním hardwaru.",
+    "caption": "Otevřenou vodou je bitcoin. Nábřeží je část, kterou může vaše komise a zkoušející kontrolovat.",
+    "institutionalDescription": "Kde se instituce připojuje k bitcoinu na svém vlastním hardwaru."
   },
   "home": {
     "hero": {
-      "kicker": "Soulad s otevřeným zdrojovým kódem pro suverénní bitcoiny",
-      "title": "Bitcoin za institucionálními zdmi.",
-      "subtitle": "Otevřené kontroly pro sektory s nejvyšším dodržováním předpisů na světě.",
-      "catchphrase": "Přemosťujeme bitcoiny do družstevních záložen, nemocnic, veřejných služeb a veřejných institucí tím, že jim poskytujeme bezplatné a kontrolovatelné nástroje, aby jej mohly samy provozovat – aniž bychom předali klíče nebo auditní stopu uzavřenému prodejci.",
-      "ctaUsersLabel": "Prozkoumejte odvětví a certifikace",
+      "kicker": "Open-source software",
+      "title": "Proč jsme postavili Quay",
+      "subtitle": "Vaše instituce provozuje uzel a uchovává záznamy.",
+      "catchphrase": "Postavili jsme Quay, aby si instituce mohly samy ověřovat bitcoinové transakce. Jeho ovládací prvky pokrývají rozhodování zaměstnanců o uzlu. Členové, kteří používají vlastní peněženky, si ponechávají své vlastní klíče. Družstevní záložna spravuje zůstatky na své vnitřní účetní knize. Quayova kontrolní vrstva nikdy nedrží soukromé klíče.",
+      "ctaUsersLabel": "Viz sektory a rámce",
       "ctaContributorsLabel": "Prozkoumejte projekt"
     },
     "helloWorld": {
-      "kicker": "Ahoj světe",
-      "heading": "Proč by měl být vysoce kompatibilní software open source?",
+      "kicker": "Proč open source",
+      "heading": "Kdo kontroluje schvalovací pravidla?",
       "paragraphs": [
-        "Právě teď, pokud se družstevní záložna, nemocnice nebo městský úřad chtějí bitcoinu dotknout, čelí ošklivému kompromisu. Buď zůstanou stranou, nebo podepíší smlouvu s uzavřeným dodavatelem a řeknou svému zkoušejícímu: \"Věřte nám, prodejce to řeší.\"",
-        "Zkoušející nenávidí černé skříňky. Když jsou pravidla skryta uvnitř proprietárního softwaru, nikdo – ani manažer rizik, ani auditor ani veřejnost – nemůže ověřit, jak schválení skutečně fungují, ani dokázat, že je jediná osoba nemohla obejít.",
-        "Bitcoin Quay převrací tento model. Každá kontrola souladu – dvojí schvalování, protokoly důkazů pouze připojované a přísné seznamy povolených připojení – žije v jednoduchém a čitelném kódu s otevřeným zdrojovým kódem. Neprodáváme předplatné SaaS; budujeme most pro veřejné dobro, aby regulované instituce mohly provozovat bitcoiny na svém vlastním hardwaru a dokazovat každý krok, jak fungují."
-      ],
-      "peekAhead": "Další na řadě: skupina v reálném světě, se kterou to dokazujeme jako první – a proč začít za zdmi družstevních záložen odemkne vše, co následuje."
+        "Předpokládejme, že zaměstnanec navrhne nové připojení pro uzel. Co této osobě brání ve schválení jejich vlastní žádosti?",
+        "Písemná politika říká zkoušejícímu, co by se mělo stát. S přístupem ke kódu může recenzent testovat, co se ve skutečnosti stane, když se stejná osoba pokusí schválit.",
+        "Quay zveřejňuje pravidlo a jeho testy. Váš tým může zkontrolovat, jak Quay identifikuje recenzenta a jak zaznamenává rozhodnutí do protokolu, který přijímá pouze nové záznamy."
+      ]
     },
     "sneakPeek": {
-      "kicker": "Sneak Peek · Sektor #1",
-      "heading": "Počínaje družstevními záložnami a CDFI.",
-      "body": "Družstevní záložny a finanční instituce pro rozvoj komunity (CDFI) existují, aby sloužily skutečným lidem – nikoli akcionářům Wall Street. Patří také mezi nejpečlivěji zkoumané instituce v Americe, přičemž členové, dobrovolnické rady, federální nebo státní zkoušející a platební partneři sledují každý krok. Poskytnutí úvěrových družstev a CDFI v souladu s požadavky na přístup k bitcoinu za jejich vlastními zdmi znamená, že jejich členové se mohou zapojit do otevřené peněžní sítě, aniž by opustili důvěryhodnou instituci, která slouží jejich sousedství. Protože živí testeři úvěrových svazů jsou dnes připraveni podrobit tyto kontroly skutečné kontrole, tady začíná bitcoinová nábřeží.",
-      "ctaLabel": "Družstevní záložna nebo jednatel CDFI? E-mail pro aktualizace vydání"
+      "kicker": "Kde začínáme",
+      "heading": "Proč družstevní záložny a CDFI",
+      "body": "Družstevní záložny a finanční instituce pro rozvoj komunit (CDFI) slouží místním komunitám a čelí pravidelným kontrolám. Družstevní záložny vyjádřily zájem o testování Quayových kontrol. Připravujeme první profil odvětví s ohledem na jejich provozní potřeby.",
+      "ctaLabel": "Získejte aktualizace vydání pro družstevní záložny"
     },
     "deeperDive": {
-      "kicker": "Velký obraz",
-      "heading": "Jedno sdílené jádro. Modulární pravidla pro devět regulovaných sektorů.",
-      "intro": "Compliance vypadá naprosto odlišně od místní družstevní záložny přes nemocnici až po americkou armádu – na povrchu. Téměř každá regulovaná organizace potřebuje úplně stejné bezpečnostní mechanismy: dva lidi na citlivých změnách, neupravitelný záznam toho, co se stalo, krátký seznam povolených schválených externích spojení a pohled pouze pro čtení pro zkoušející.",
-      "orderNote": "Mapujeme devět sektorů v pořadí podle regulační a provozní náročnosti – vždy na prvním místě vedeme družstevní záložny a CDFI, protože živí testeři jsou nyní připraveni, následují neziskové organizace, vzdělávání, platby/MSB, bankovnictví a pojišťovnictví, zdravotnictví, energetika a veřejné služby, civilní vláda a armáda USA.",
+      "kicker": "Jak Quay funguje",
+      "heading": "Sdílené kontroly, různá pravidla podle odvětví",
+      "intro": "Družstevní záložna i nemocnice mohou ke schválení změny vyžadovat dva lidi. Pracují s různými záznamy, takže potřebují různá pravidla pro to, co zůstane soukromé a které systémy se mohou připojit.",
+      "orderNote": "U družstevních záložen začínáme s pokyny ke zkoušce NCUA, příručkou FFIEC IT Handbook a sestavováním SOC 1 a SOC 2. Jiné sektory čelí odlišným požadavkům, od HIPAA a FERPA pro ochranu soukromí až po FedRAMP a CMMC pro bezpečnost. U plateb PCI DSS pokrývá údaje o kartě a ACH převody se řídí Provozním řádem NACHA.",
       "layers": [
         {
-          "name": "1. Uzel (sdílené jádro)",
-          "gloss": "Sleduje upstream bitcoinový Commons BLVM uzel a spáruje jej s řídicím modulem Quay: duální ovládání, pouze připojované důkazy, seznamy povolených připojení a tvrdá bezpečnostní odmítnutí."
+          "name": "1. Uzel a ovládací prvky",
+          "gloss": "BLVM kontroluje bitcoinové transakce. Quay běží odděleně pro správu schválení a zaznamenávání rozhodnutí. Plánované monitorovací nástroje by fungovaly soukromě v instituci."
         },
         {
-          "name": "2. Profily (Industry Packs)",
-          "gloss": "Konfigurační soubory ve formátu prostého textu, které se zaměňují v povolených konektorech jednotlivých sektorů, pravidlech pro maskování dat a kritériích přechodu auditora – aniž by došlo k rozvětvení jádra jádra."
+          "name": "2. Profily odvětví",
+          "gloss": "Každý profil je textový soubor se seznamem schválených připojení, dat k maskování a kritérií auditu pro daný sektor."
         },
         {
-          "name": "3. SDK (modulární aplikace)",
-          "gloss": "Samostatné nástroje postavené na vrcholu – jako operátorské konzole, selektory poskytovatelů Lightning a exportéry zkušebních paketů – které procházejí pouze seznamem povolených jader."
+          "name": "3. Aplikace a nástroje",
+          "gloss": "Vývojáři mohou pomocí sady pro vývoj softwaru (SDK) vytvářet nástroje, jako je operátorská konzole nebo export pro zkoušející. Platí stejná pravidla připojení."
         }
       ],
-      "ctaLabel": "Přečtěte si celý rozpis a grafy"
+      "ctaLabel": "Podívejte se na úplný rozpis"
     },
     "commonsStrip": {
-      "kicker": "Nadace proti proudu",
-      "heading": "Postaveno na Bitcoin Decoded & The Bitcoin Commons.",
-      "paragraph": "Bitcoin Quay je nezávislý Compliance fork úplného uzlu BTCDecoded/blvm. Bitcoin Commons spravuje upstream bitcoinový validační engine, binární uzly a nástroje pro vydání v otevřeném prostoru. Quay udržuje tento konsenzus a základ uzlů nedotčený a přidává samostatnou vrstvu shody pro regulované operátory. Jak upstream dodává nové verze BLVM, Quay tyto značky spojuje, aby instituce zůstaly v souladu s otevřenou bitcoinovou infrastrukturou. Quay je pouze downstream – nikdy neposouváme změny vidlic zpět do dálkových ovladačů s kódováním BTCDe.",
+      "kicker": "Bitcoin Commons",
+      "heading": "Postaveno na úplném uzlu BLVM",
+      "paragraph": "Bitcoin Commons spravuje BLVM. Quay sleduje své verze a běží jako samostatný proces. To umožňuje instituci nastavit pravidla pro své zaměstnance, aniž by se měnilo, jak uzel kontroluje bitcoinové transakce.",
       "ctaLabel": "Navštivte TheBitcoinCommons.org"
     },
     "contribute": {
-      "kicker": "Připojte se k Věci",
-      "heading": "Pouze pro pozvání ve verzi Pre-Alpha. Veřejný open source na Alpha.",
-      "body": "Bitcoin Quay je open-source mise, nikoli uzavřený startup. Během verze Pre-Alpha zachováváme aktivní přístup přispěvatelů – pouze pro pozvání, zatímco zablokujeme první kontrolní profil úvěrového svazu pomocí živých testerů. Po vydání Alpha se celý projekt otevře veřejně pod licencí MIT, aby si jej mohl kdokoli prohlédnout, rozdělit a stavět na něm.",
-      "ctaInviteLabel": "Požádejte o pozvánku do Pre-Alpha",
+      "kicker": "Přispějte",
+      "heading": "Pomozte vybudovat Bitcoin Quay",
+      "body": "Kód a testy jsou na GitHubu pod licencí MIT. Vyvíjíme první profil pro družstevní záložny a CDFI. Před otevřením požadavku na stažení si přečtěte CONTRIBUTING.md.",
+      "ctaInviteLabel": "View on GitHub",
       "ctaProjectLabel": "Podívejte se, jak je projekt organizován"
     }
   },
   "industriesPage": {
     "kicker": "Pro instituce a rizikové týmy",
-    "title": "Devět regulovaných sektorů. Jedno otevřené jádro pro dodržování předpisů.",
-    "lede": "Tato stránka je určena pro operátory, rady, úředníky pro dodržování předpisů a zkoušející, kteří chtějí vidět, jak může suverénní bitcoinová infrastruktura zapadnout za institucionální zdi. Neprodáváme software – každý ovládací profil je navržen otevřeně.",
-    "sectorsHeading": "Cílové sektory v pořadí zavádění",
-    "sectorsIntro": "Credit Unions a CDFIs jsou vždy na prvním místě, protože živí institucionální testeři jsou dnes připraveni. Zbývajících osm sektorů následuje v pořadí podle regulační a provozní náročnosti.",
-    "sampleControlsHeading": "Ukázky ovládacích motivů",
-    "crosswalkHeading": "Cílové rámy přechodů pro chodce (pouze návrh)",
+    "title": "Jak se liší ovládací prvky v devíti sektorech",
+    "lede": "Každý profil odvětví popisuje, které systémy se mohou připojit k Quay a jaké důkazy mohou kontroloři kontrolovat. Profily vyvíjíme ve veřejném úložišti.",
+    "sectorsHeading": "Plánované zavedení podle sektorů",
+    "sectorsIntro": "Začínáme s družstevními záložnami a CDFI. Zbývajících osm sektorů následuje v pořadí podle odhadované regulační a provozní náročnosti.",
+    "sampleControlsHeading": "Příklad ovládacích prvků",
+    "crosswalkHeading": "Příslušné rámce a pokyny",
     "difficultySuffix": "obtížnost",
-    "faqHeading": "Otázky o průmyslových odvětvích a přechodech pro chodce",
-    "faqIntro": "Odpovědi v jednoduchém jazyce týkající se příkazu k zavedení, nevazebního řízení a toho, co zahrnuje kontrolní přechod pro chodce.",
-    "calloutTitle": "Jste připraveni následovat zavedení Credit Union a CDFI?",
-    "calloutBody": "Družstevní záložny a CDFI právě nyní vykazují první profil. Obraťte se na aktualizace vydání nebo si přečtěte úplný technický rozpis a rámcové matrice.",
-    "calloutCuCta": "Družstevní záložna nebo jednatel CDFI? Aktualizace e-mailem",
+    "faqHeading": "Otázky týkající se profilů odvětví",
+    "faqIntro": "Jak vybíráme sektory a co se recenzent může z profilu naučit.",
+    "calloutTitle": "Sledujte zavádění družstevních záložen",
+    "calloutBody": "Získejte aktualizace prvního profilu nebo se podívejte, jak jeho navrhované ovládací prvky mapují rámce finančního dohledu.",
+    "calloutCuCta": "Získejte aktualizace vydání",
     "calloutBreakdownCta": "Přečtěte si celý rozpis",
-    "breadcrumbCurrent": "Průmyslová odvětví a certifikace"
+    "breadcrumbCurrent": "Industries & Frameworks"
   },
   "projectPage": {
-    "kicker": "Pro přispěvatele a stavitele",
+    "kicker": "Pro přispěvatele",
     "title": "Proč software pro dodržování předpisů patří do otevřeného prostoru.",
-    "lede": "Bitcoin funguje, protože kdokoli si může ověřit pravidla. Kontroly souladu s bitcoiny by měly fungovat stejným způsobem – prostý kód, který mohou inženýři, správní rady a zkoušející skutečně číst a testovat.",
-    "reasonsHeading": "Tři důvody, proč to vytváříme jako open source",
+    "lede": "Bitcoin funguje, protože kdokoli si může ověřit pravidla. Kontroly souladu s bitcoiny by měly fungovat stejným způsobem: prostý kód, který mohou inženýři, správní rady a zkoušející skutečně číst a testovat.",
+    "reasonsHeading": "Proč zveřejňujeme kód",
     "reasons": [
       {
         "title": "Žádné binární soubory důvěřuj mi",
         "body": "Pokud pravidlo shody říká, že výrobce nemůže schválit svou vlastní změnu, každý by měl být schopen přečíst přesný řádek Rust a spustit test, který to prokáže."
       },
       {
-        "title": "Přehrání zkoušky",
-        "body": "Auditoři se starají o opakovatelné důkazy. Otevřená schémata a protokoly JSON pouze pro připojení umožňují institucím ukázat svou práci bez uzamčení dodavatele."
+        "title": "Zkontrolujte změnu",
+        "body": "Auditor může použít formát veřejného protokolu k rekonstrukci změny od první žádosti po konečné rozhodnutí."
       },
       {
-        "title": "Společná bezpečnostní podlaha",
-        "body": "Družstevní záložna v Ohiu a venkovská nemocnice sdílejí 80 % stejných potřeb správy. Sestavení jednoho auditovaného jádra devětkrát překonává nové objevování uzavřených obalů."
+        "title": "Kontroly mohou ostatní instituce znovu použít",
+        "body": "Družstevní záložna i nemocnice mohou ke schválení změny požadovat druhou osobu. Mohou testovat stejný schvalovací kód a nastavit různá pravidla pro nakládání s citlivými údaji."
       }
     ],
     "layoutHeading": "Jak je úložiště uspořádáno",
-    "layoutIntroBeforeLink": "Nábřežní stopy proti proudu",
-    "layoutIntroAfterLink": "a udržuje vlastní kód Quay izolovaný v čistých adresářích, takže upgrady upstream uzlů zůstávají jednoduché.",
+    "layoutIntroBeforeLink": "Quay následuje vydání z",
+    "layoutIntroAfterLink": "a uchovává své ovládací prvky v samostatných adresářích pro zjednodušení upgradů uzlů.",
     "tablePath": "Cesta",
     "tableRole": "Role",
     "tableDetails": "Co tam žije",
-    "upstreamNote": "Pravidlo upstream: Quay sloučí upstream značky vydání BLVM a zruší přepisy místní cesty, takže bedny se staví čistě z crates.io. Nikdy nevkládáme kód vidlice zpět do dálkových ovladačů s kódováním BTCDe.",
-    "contributeKicker": "Přístup přispěvatele",
-    "contributeTitle": "Pouze pro pozvání ve verzi Pre-Alpha. Veřejný open source na Alpha.",
-    "contributeBody": "Právě teď pracujeme v Pre-Alpha pouze pro zvané, zatímco živí testeři družstevních záložen kontrolují první profil. Při vydání Alpha se celý projekt otevírá pro veřejné příspěvky MIT.",
-    "contributeAreasHeading": "Dobré první oblasti po otevření Alpha (nebo během Pre-Alpha)",
+    "upstreamNote": "Quay následuje upstream vydání BLVM a ponechává kodex konsensu beze změny.",
+    "contributeKicker": "Přispějte",
+    "contributeTitle": "Pomozte vytvořit první profil",
+    "contributeBody": "Bitcoin Quay je na GitHubu pod licencí MIT. Před otevřením požadavku na stažení si přečtěte CONTRIBUTING.md a spusťte testy v nábřeží/.",
+    "contributeAreasHeading": "Kde začít",
     "contributeAreas": [
-      "Rez kernel & testy (nábřeží/): posílení invariantů dvojí kontroly, kontroly exportu důkazů a testy odmítnutí.",
-      "Profily odvětví (nábřeží/profily/): navrhování čistých přechodů TOML pro neziskové organizace, vzdělávání, MSB, bankovnictví, zdravotnictví, energetiku, civilní vládu a armádu.",
-      "Nástroje SDK a workflow: exportéry examinátorů pouze pro čtení, adaptéry konektorů na seznamu povolených a UX operátora.",
-      "Dokumentace v prostém jazyce: převádění regulačních kritérií do jasných, testovatelných technických příruček."
+      "Vyzkoušejte, zda kód Rust v nábřeží / odmítá vlastní schválení a zaznamenává každé rozhodnutí správně.",
+      "Mapujte rámcový požadavek na testovatelnou kontrolu v přístavišti/profilech/.",
+      "Sestavte export pouze pro čtení pro zkoušející nebo adaptér pro schválené připojení.",
+      "Zdokumentujte, jak testovat ovládací prvek proti regulačnímu požadavku."
     ],
-    "contributeInviteCta": "Požádejte o pozvánku do Pre-Alpha",
+    "contributeInviteCta": "View on GitHub",
     "contributeBreakdownCta": "Přečtěte si úplný technický rozpis",
     "contributeEcosystemCta": "Browse ecosystem listings",
     "securityHeading": "Bezpečnostní hlášení",
-    "securityBodyBeforeContact": "Nahlaste zranitelnosti v kódu od Quay (nábřeží/ nebo webové stránky/) soukromě správcům Bitcoin Quay prostřednictvím hlášení soukromých zranitelností GitHub nebo našeho",
+    "securityBodyBeforeContact": "Nahlaste zranitelnosti v kódu autorském Quay (quay/, mint/ nebo webové stránky/) soukromě prostřednictvím hlášení soukromých zranitelností GitHub nebo našeho",
     "securityBodyAfterContact": "Consensus, P2P nebo chyby uzlů v upstream BLVM přímo patří",
     "securityCommonsLink": "Zabezpečení Bitcoin Commons",
     "faqHeading": "Otázky týkající se open-source projektu",
-    "faqIntro": "Jak Bitcoin Quay zůstává v souladu s upstreamem Bitcoin Commons a jak se mohou zapojit přispěvatelé Pre-Alpha.",
+    "faqIntro": "Jak Bitcoin Quay zůstává v souladu s upstream Bitcoin Commons a jak přispívat na GitHubu.",
     "breadcrumbCurrent": "Projekt"
   },
   "breakdownPage": {
-    "kicker": "Úplný rozpis projektu",
-    "title": "Jak Bitcoin Quay rozděluje uzel, pravidla a aplikace.",
-    "lede": "Úplná, srozumitelná mapa toho, co každá regulovaná instituce sdílí na úrovni uzlů, co zůstává modulární v jednotlivých odvětvích a ke kterým rámcovým přechodům navrhujeme.",
-    "archHeading": "1. Architektura: Uzel, profily a SDK",
-    "archIntro": "Namísto budování devíti samostatných fork pro devět odvětví, Quay odděluje univerzální mechaniku od specifických pravidel a lidských pracovních postupů.",
-    "archFigureAria": "Třívrstvá architektura Bitcoin Quay: jádro uzlu, průmyslové profily a aplikace SDK",
-    "archSdkBadge": "Vrstva 3 · Modulární aplikace",
-    "archSdkTitle": "SDK aplikace (lidské pracovní postupy a adaptéry)",
+    "kicker": "Technický přehled",
+    "title": "Jak uzel, pravidla a aplikace spolupracují",
+    "lede": "Podívejte se, které kontroly instituce sdílejí, jaké změny podle sektorů a do jakých rámců je mapujeme.",
+    "archHeading": "1. Uzel, profily a SDK",
+    "archIntro": "Instituce používají stejný schvalovací proces. Mohou změnit, která připojení povolí, výběrem jiného profilu.",
+    "archFigureAria": "Tři vrstvy bitcoinového nábřeží, od uzlu BLVM a ovládacích prvků Quay po průmyslové profily a aplikace",
+    "archSdkBadge": "Vrstva 3 · Aplikace",
+    "archSdkTitle": "Nástroje vytvořené pomocí SDK",
     "archSdkChips": [
       "Konzole operátora",
-      "LSP / Výběr kolejnice",
-      "Zkouška Binder Exporter",
-      "Povolené konektory"
+      "Výběr poskytovatele plateb",
+      "Export záznamu o zkoušce",
+      "Schválená připojení"
     ],
-    "archSdkNote": "Mluví pouze prostřednictvím seznamu povolených jader. Nikdy se nedotýká nezpracovaných kláves ani obchází cesty.",
-    "archConnectorProfiles": "↑ čte pravidla a odesílá záměry ↓",
-    "archProfilesBadge": "Vrstva 2 · Průmyslové balíčky",
-    "archProfilesTitle": "Konfigurace profilů a přechodů pro chodce (TOML)",
-    "archProfilesNote": "Záměny sektorových konektorů, maskovacích pravidel a auditorských kritérií. Odmítne atestaci = pravda při načítání.",
-    "archConnectorNode": "↑ konfiguruje chování jádra ↓",
-    "archNodeBadge": "Vrstva 1 · Sdílené jádro",
-    "archNodeTitle": "Upstream BLVM Node + Quay Compliance Process",
+    "archSdkNote": "Aplikace používají schválená připojení a ponechávají soukromé klíče v systému úschovy.",
+    "archConnectorProfiles": "↑ čte pravidla a odesílá požadavky ↓",
+    "archProfilesBadge": "Vrstva 2 · Průmyslové profily",
+    "archProfilesTitle": "Nastavení profilu (TOML)",
+    "archProfilesNote": "Nastavuje povolená připojení, pravidla maskování a kritéria auditu. Quay odmítá profily, které si nárokují certifikaci.",
+    "archConnectorNode": "↑ nastavuje pravidla pro Quay ↓",
+    "archNodeBadge": "Vrstva 1 · Sdílené ovládací prvky",
+    "archNodeTitle": "Uzel BLVM a proces Quay",
     "archNodeChips": [
-      "BLVM Consensus (upstream)",
-      "Motor s dvojitým ovládáním",
-      "Připojit pouze důkaz",
-      "Brána seznamu povolených",
+      "Pravidla konsenzu BLVM",
+      "Schválení pro dvě osoby",
+      "Protokol pouze připojit",
+      "Kontroly připojení",
       "Export zkoušejícího",
-      "Tvrdá odmítnutí"
+      "Blokované akce"
     ],
-    "archNodeNoteBefore": "Konsensus zůstává proti proudu na",
-    "archNodeNoteAfter": ". Quay běží jako oddělený proces – nikdy není zaplátován do konsensu.",
+    "archNodeNoteBefore": "Konsensuální kód BLVM pochází z",
+    "archNodeNoteAfter": ". Quay běží samostatně a ponechává tento kód beze změny.",
     "archNodeCommonsLink": "Bitcoin Commons",
-    "industriesHeading": "2. Cílová odvětví seřazená podle obtížnosti",
-    "industriesIntro": "Credit Unions & CDFIs vždy sedí na #1, protože živí institucionální testeři jsou připraveni právě teď. Odtud stoupá složitost s tím, jak se hromadí citlivost na data, multiagenturní dohled a pravidla kritické infrastruktury.",
+    "industriesHeading": "2. Odvětví podle odhadované obtížnosti",
+    "industriesIntro": "Družstevní záložny a CDFI jsou na prvním místě. Naše odhady pro pozdější sektory odrážejí citlivost dat, regulační dohled a požadavky na kritickou infrastrukturu.",
     "tableOrder": "Objednat",
     "tableSector": "Sektor",
     "tableMeter": "Měřič obtížnosti",
     "tableStatus": "Stav",
-    "tableWhy": "Proč za vlastními zdmi",
+    "tableWhy": "Proč provozovat uzel",
     "industriesTableCaption": "Devět regulovaných sektorů, na které se zaměřuje Bitcoin Quay, seřazených podle pořadí zavádění a obtížnosti",
     "meterAriaTemplate": "Obtížnost {skóre} z 9",
-    "matrixHeading": "3. Certifikace a rámcové cíle přechodů pro chodce",
-    "matrixIntro": "Každá buňka níže popisuje přechody pro návrh kontroly (mapování kontrol Quay na kritéria, která auditor již ví, jak je testovat). Načtení profilu nikdy necertifikuje instituci – formální certifikace vždy probíhá mezi organizací a jejím nezávislým auditorem.",
+    "matrixHeading": "3. Rámce a ovládací prvky",
+    "matrixIntro": "Přechod pro chodce spojuje Quayovy kontroly s kritérii, která může auditor otestovat. Tabulka ukazuje, která mapování probíhají a která jsou plánována. Nezávislý recenzent ještě musí posoudit, jak instituce funguje.",
     "matrixTableCaption": "Kontrolní cíle přechodu napříč finančními, soukromými, veřejnými a kritickými infrastrukturními rámcemi",
     "matrixColSector": "Sektor",
     "matrixColFinancial": "Finanční / Audit",
     "matrixColPrivacy": "Ochrana osobních údajů / Hranice dat",
     "matrixColPublic": "Veřejný sektor / Obrana",
     "matrixColCritical": "Kritická infrastruktura",
-    "controlsHeading": "4. Sdílené ovládací prvky na úrovni uzlů",
-    "controlsIntro": "Bez ohledu na odvětví, jádro Quay prosazuje těchto pět základních pravidel pokaždé stejným způsobem.",
-    "controlsTableCaption": "Pět sdílených řídicích prvků na úrovni uzlů vynucených jádrem Quay",
+    "controlsHeading": "4. Sdílené ovládání",
+    "controlsIntro": "Těchto pět ovládacích prvků platí napříč oborovými profily.",
+    "controlsTableCaption": "Pět ovládacích prvků řízení na úrovni uzlů sdílených každým průmyslovým profilem",
     "controlsColName": "Ovládání",
     "controlsColDoes": "Co kodex vynucuje",
-    "controlsColMatters": "Proč to zkoušející zajímá",
-    "outOfScopeHeading": "5. Co Quay záměrně odmítá (mimo rozsah)",
-    "outOfScopeIntro": "Dobrý compliance software je definován jak tím, čeho se odmítá dotknout, tak tím, co umožňuje.",
-    "glossaryKicker": "Definice v jednoduché angličtině",
-    "glossaryHeading": "6. Glosář shody a architektury",
-    "glossaryIntro": "Krátké definice bez žargonu pro základní pojmy používané v kódech a souborech profilu Bitcoin Quay.",
-    "faqHeading": "Technické a správní otázky",
-    "faqIntro": "Přímé odpovědi na to, jak rozdělení Node, Profiles a SDK funguje v praxi.",
-    "calloutTitle": "Chcete to pomoci vybudovat – nebo to otestovat ve vaší instituci?",
-    "calloutBody": "Připojte se k seznamu pozvaných přispěvatelů Pre-Alpha nebo se přihlaste k odběru aktualizací vydání Credit Union a CDFI.",
-    "calloutInviteCta": "Vyžádejte si pozvánku pro přispěvatele ve verzi Pre-Alpha",
-    "calloutCuCta": "Aktualizace výkonné verze CU / CDFI",
+    "controlsColMatters": "Co mohou zkoušející zkontrolovat",
+    "outOfScopeHeading": "5. Co Quay blokuje",
+    "outOfScopeIntro": "Instituce používají samostatné systémy pro úschovu a zpracování plateb. Quay zaznamenává rozhodnutí, která řídí tyto systémy.",
+    "glossaryKicker": "Klíčové pojmy",
+    "glossaryHeading": "6. Glosář",
+    "glossaryIntro": "Definice pojmů používaných v kódu a nastavení Quay.",
+    "faqHeading": "Technické otázky",
+    "faqIntro": "Jak funguje uzel, profily a SDK v praxi.",
+    "calloutTitle": "Pomozte postavit nebo otestovat Quay",
+    "calloutBody": "Přispějte na GitHubu nebo sledujte první vydání pro družstevní záložny a CDFI.",
+    "calloutInviteCta": "View on GitHub",
+    "calloutCuCta": "Získejte aktualizace vydání družstevních záložen",
     "calloutProjectCta": "Prozkoumejte projekt",
-    "breadcrumbCurrent": "Úplné rozdělení",
-    "techArticleHeadline": "Jak Bitcoin Quay rozděluje uzel, pravidla a aplikace",
-    "techArticleProficiency": "Začátečník až po institucionálního architekta",
-    "glossarySetName": "Výkladový glosář shody s běžnou angličtinou Bitcoin Quay"
+    "breadcrumbCurrent": "Úplný rozpis",
+    "techArticleHeadline": "Jak uzel, pravidla a aplikace spolupracují",
+    "techArticleProficiency": "Začátečník",
+    "glossarySetName": "Slovník Bitcoin Quay"
   },
   "ecosystemPage": {
     "kicker": "Ecosystem",
-    "title": "Projects that moor beside Quay.",
-    "lede": "This catalog is control design. Cards sit in control-design lanes instead of one undivided directory.",
+    "title": "Bitcoinové nástroje a projekty",
+    "lede": "Procházejte projekty podle toho, co dělají. Většina spojení na Quay je stále plánována. Stav každé karty ukazuje, kde je její připojení Quay, nikoli samotný projekt.",
     "catalogHeading": "Directory",
-    "catalogIntro": "Want your repo listed? Open a pull request on the Bitcoin Quay website with a row in lib/ecosystem-listings.ts — include GitHub URL, license, status, and a one-line Quay fit statement.",
-    "allowlistNote": "Separate from quay/profiles integration allowlists: a listing here does not authorize a connector in your node profile.",
+    "catalogIntro": "Chcete-li navrhnout projekt, otevřete žádost o stažení s jeho odkazem na GitHub, licencí, stavem a jednou větou o tom, jak by to fungovalo s Quay.",
+    "allowlistNote": "Zápis nepodporuje projekt ani neumožňuje připojení. Profil vaší instituce určuje, která připojení může schválit.",
     "linkGitHub": "GitHub",
     "linkWebsite": "Website",
     "linkDocs": "Docs",
@@ -409,20 +397,20 @@ export const csDictionary: SiteDictionary = {
       "production": "Production"
     },
     "breadcrumbCurrent": "Ecosystem",
-    "emptyState": "No public listings yet — check back after Alpha.",
-    "faqHeading": "Ecosystem & integration questions",
-    "faqIntro": "How the public directory relates to profile allowlists and the Galoy core-query information-sharing beachhead."
+    "faqHeading": "Otázky ohledně spojení",
+    "faqIntro": "Jak instituce schvalují spojení a porovnávají své záznamy s knihami mincovny.",
+    "listingsEnglishOnly": "Seznamy projektů se ve všech jazykových verzích zobrazují v angličtině."
   },
   "contactPage": {
     "kicker": "Kontakt",
     "title": "Spojte se s Bitcoin Quay.",
-    "lede": "Tento web neshromažďuje formuláře ani neukládá data členů. Vyberte možnost e-mailu, která odpovídá tomu, co potřebujete – vaše poštovní aplikace se otevře s připraveným předmětem.",
-    "cuCardTitle": "Vedení Credit Union a CDFI",
-    "cuCardBody": "Získejte aktualizace vydání, zatímco testujeme a posilujeme náš první institucionální profil.",
+    "lede": "Tento web neshromažďuje formuláře ani neukládá data členů. Vyberte možnost e-mailu, která odpovídá tomu, co potřebujete. Vaše poštovní aplikace se otevře s připraveným předmětem.",
+    "cuCardTitle": "Družstevní záložny a CDFI",
+    "cuCardBody": "Získejte aktualizace vydání, zatímco připravujeme první profil pro testování družstevních záložen.",
     "cuCardCta": "Vyžádejte si aktualizace vydání",
-    "contributorCardTitle": "Předalfa přispěvatelé",
-    "contributorCardBody": "Než se otevře veřejná alfa verze, požádejte o pozvánku do pre-alfa úložiště.",
-    "contributorCardCta": "Požádat o pozvání přispěvatele",
+    "contributorCardTitle": "Contributors",
+    "contributorCardBody": "Pokud chcete prodiskutovat změnu návrhu ovládacího prvku, než začnete, otevřete žádosti o stažení ve veřejném úložišti MIT nebo e-mailem.",
+    "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Brífinky a obecné otázky",
     "generalCardBody": "Otázky týkající se naší cestovní mapy s otevřeným zdrojovým kódem, přechodů pro chodce v odvětví nebo zásad pro vidlice.",
     "generalCardCta": "E-mail týmu",
@@ -441,12 +429,12 @@ export const csDictionary: SiteDictionary = {
       "shortName": "Družstevní záložny a CDFI",
       "difficulty": "First",
       "difficultyScore": 2,
-      "readiness": "Živí testeři jsou nyní připraveni",
-      "whyBehindTheWall": "Instituce vlastněné členy mohou nabízet bitcoinový železniční přístup, aniž by předali kontrolu své auditní stopy nebo členských záznamů dodavateli černé skříňky.",
+      "readiness": "Příprava na testování družstevních záložen",
+      "whyBehindTheWall": "Družstevní záložny mohou samy ověřovat bitcoinové transakce a uchovávat historii schválení pod vlastní kontrolou.",
       "controlThemes": [
-        "Schválení tvůrců / kontrolorů každé citlivé změny",
-        "Maskovaná data členů s nulovým nezpracovaným užitečným zatížením členů v protokolu",
-        "Pojmenovaná ID rozhodnutí dodavatele pro sankce a kontroly zpracovatelů"
+        "Druhá osoba kontroluje citlivé změny",
+        "Podrobnosti o členech maskované a nezpracované záznamy uchovávané mimo protokol",
+        "Každá kontrola sankcí nebo zpracovatele je spojena se záznamem rozhodnutí dodavatele"
       ],
       "targetFrameworks": [
         "Důkaz zkoušky NCUA",
@@ -454,7 +442,7 @@ export const csDictionary: SiteDictionary = {
         "Kontrolní přechod SOC 1 / SOC 2"
       ],
       "matrix": {
-        "financial": "Přechod pro chodce aktivní (NCUA / FFIEC / SOC)",
+        "financial": "Probíhá mapování kontroly (NCUA / FFIEC / SOC)",
         "privacy": "Maskovaný návrh dat členů",
         "publicSector": "—",
         "criticalInfra": "—"
@@ -467,11 +455,11 @@ export const csDictionary: SiteDictionary = {
       "shortName": "Neziskové a nevládní organizace",
       "difficulty": "Moderate",
       "difficultyScore": 3,
-      "readiness": "Plánováno po CU/CDFI",
-      "whyBehindTheWall": "Poskytovatelé grantů a charitativní organizace mohou přijímat nebo směrovat bitcoiny s duální kontrolou na úrovni správní rady a čistými záznamy prověřování dárců.",
+      "readiness": "Plánováno dále",
+      "whyBehindTheWall": "Charita by mohla dokumentovat, jak její správní rada schválila změnu platby, a vést záznamy o screeningu dárců.",
       "controlThemes": [
-        "Dvojí schválení radou nebo finančním výborem pro změny na železnici",
-        "Povolené OFAC / stínící konektory pro sankce",
+        "Dva souhlasy představenstva nebo finančního výboru se změnami plateb",
+        "Schválená spojení pro OFAC a další sankční kontroly",
         "Export auditora pouze pro čtení pro kontroly grantů a daní"
       ],
       "targetFrameworks": [
@@ -494,10 +482,10 @@ export const csDictionary: SiteDictionary = {
       "difficulty": "Moderate",
       "difficultyScore": 4,
       "readiness": "Plánováno",
-      "whyBehindTheWall": "Školy a univerzity mohou provádět experimenty s platbami v areálu nebo státní pokladnou, aniž by odhalily záznamy studentů nebo porušily dohled veřejné rady.",
+      "whyBehindTheWall": "Školy by mohly otestovat platby v bitcoinech a zároveň vést záznamy o studentech odděleně a poskytnout správcům způsob, jak zkontrolovat změny.",
       "controlThemes": [
-        "Přísné oddělení mezi studentskými datovými systémy a Bitcoin infra",
-        "Konektory pouze pro čtení ke kampusovým nástrojům ERP nebo SIS",
+        "Záznamy studentů vedené odděleně od bitcoinových systémů",
+        "Přístup pouze pro čtení k financování kampusu nebo studentským informačním systémům",
         "Pouze připojit historii změn pro státní audity a audity důvěryhodných uživatelů"
       ],
       "targetFrameworks": [
@@ -520,11 +508,11 @@ export const csDictionary: SiteDictionary = {
       "difficulty": "Moderate",
       "difficultyScore": 5,
       "readiness": "Plánováno",
-      "whyBehindTheWall": "Remitenční firmy a zpracovatelé potřebují opakovatelné důkazy BSA/AML a přísné seznamy povolených konektorů, aniž by směšovaly kontroly souladu s ochranou klíčů.",
+      "whyBehindTheWall": "Zpracovatelé plateb potřebují záznamy o kontrolách proti praní špinavých peněz. Mohou tyto záznamy uchovávat odděleně od systémů, které drží soukromé klíče.",
       "controlThemes": [
         "Požadovaná ID rozhodnutí dodavatele pro monitorování sankcí a transakcí",
-        "Tvrdé odmítnutí úložiště PAN a generování souborů ACH",
-        "Exporty rozhodnutí pouze pro přílohu připravené pro průzkumníka"
+        "Blokuje ukládání čísel karet a generování souborů ACH",
+        "Historie rozhodnutí, kterou mohou zkoušející exportovat a kontrolovat"
       ],
       "targetFrameworks": [
         "Důkazy o zkoušce FinCEN MSB",
@@ -533,7 +521,7 @@ export const csDictionary: SiteDictionary = {
       ],
       "matrix": {
         "financial": "Plánovaný přechod pro chodce (FinCEN / BSA)",
-        "privacy": "Bez PAN; maskovaná ID předmětů",
+        "privacy": "Čísla karet jsou vyloučena, ID subjektů maskována",
         "publicSector": "—",
         "criticalInfra": "—"
       }
@@ -546,10 +534,10 @@ export const csDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 6,
       "readiness": "Plánováno",
-      "whyBehindTheWall": "Autorizované banky a pojišťovny čelí multiagenturním zkouškám, kde každá změna infrastruktury vyžaduje ověřitelné druhé odhlášení a jasné hranice dodavatele.",
+      "whyBehindTheWall": "Banky a pojišťovny možná budou muset ukázat několik regulačních orgánů, kteří schválili změnu infrastruktury a kteří prodejci měli přístup.",
       "controlThemes": [
         "Oddělení povinností mezi operacemi, dodržováním předpisů a zkoušejícími",
-        "Seznamy povolených pro integraci na úrovni prostředí (UAT vs. produkce)",
+        "Samostatné seznamy schválených připojení pro testování a výrobu",
         "Protokoly změn evidentní z důvodu neoprávněné manipulace svázané s externími rizikovými tikety"
       ],
       "targetFrameworks": [
@@ -572,9 +560,9 @@ export const csDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 7,
       "readiness": "Plánováno",
-      "whyBehindTheWall": "Kliniky a nemocniční systémy potřebují kontroly fakturace a dodavatele, které se nikdy nedotýkají chráněných zdravotních informací a přitom zůstávají snadno kontrolovatelné.",
+      "whyBehindTheWall": "Nemocnice potřebují způsob, jak zkontrolovat fakturační připojení, aniž by do protokolu změn uváděly podrobnosti o pacientech.",
       "controlThemes": [
-        "Nulové PHI povoleny uvnitř knih nebo protokolů Quay",
+        "Chráněné zdravotní informace vyloučeny z Quay účetních knih a protokolů",
         "Pouze fakturační a zúčtovací konektory uvedené na seznamu povolených",
         "Export shody pouze pro čtení pro interní a externí recenzenty"
       ],
@@ -587,7 +575,7 @@ export const csDictionary: SiteDictionary = {
         "financial": "Plánovaný přechod pro chodce (kontroly fakturace)",
         "privacy": "Plánovaný přechod pro chodce (HIPAA / HITRUST)",
         "publicSector": "—",
-        "criticalInfra": "Poloha v provozuschopnosti nemocnice"
+        "criticalInfra": "Kontinuita nemocniční služby"
       }
     },
     {
@@ -598,10 +586,10 @@ export const csDictionary: SiteDictionary = {
       "difficulty": "High",
       "difficultyScore": 7,
       "readiness": "Plánováno",
-      "whyBehindTheWall": "Provozovatelé sítí a veřejné služby, které zkoumají vypořádání nebo měření bitcoinů, potřebují přísnou kontrolu změn, která izoluje finanční kanály od provozních technologií.",
+      "whyBehindTheWall": "Utility, které zkoumají vypořádání bitcoinů, musí udržovat platební systémy oddělené od zařízení, které provozuje síť.",
       "controlThemes": [
-        "Přísná hranice seznamu povolených zachovává OT a SCADA izolované",
-        "Záměry změny duálního řízení pro každou aktualizaci infrastruktury",
+        "Připojení omezená na izolaci průmyslových řídicích systémů",
+        "Souhlas dvou osob pro změny infrastruktury",
         "Auditovatelná historie pro revize veřejných služeb"
       ],
       "targetFrameworks": [
@@ -619,15 +607,15 @@ export const csDictionary: SiteDictionary = {
     {
       "rank": 8,
       "slug": "government-civil",
-      "name": "Vláda – civilní (místní, státní, federální, mezinárodní)",
+      "name": "Civilní vláda (místní, státní, federální a mezinárodní)",
       "shortName": "Civilní vláda",
       "difficulty": "Very High",
       "difficultyScore": 8,
-      "readiness": "Dlouhý horizont",
-      "whyBehindTheWall": "Veřejné agentury se zodpovídají daňovým poplatníkům a zákonodárcům – to znamená, že každé pravidlo, schválení a spojení musí být přístupné kontrole, nikoli skryté v kódu dodavatele.",
+      "readiness": "Později",
+      "whyBehindTheWall": "Veřejné agentury potřebují záznamy, které mohou sdílet s orgány dohledu, když jsou dotázáni, kdo povolil změnu.",
       "controlThemes": [
-        "Veřejně kontrolovatelný kód s logikou nulové shody s černou skříňkou",
-        "Jurisdikce překrývá od města a státu až po federální a mezinárodní",
+        "Veřejný zdrojový kód pro pravidla schvalování",
+        "Pravidla přizpůsobená každé jurisdikci",
         "Exportovatelné záznamy vhodné pro generální inspektor a kontrolu ve stylu FOIA"
       ],
       "targetFrameworks": [
@@ -639,7 +627,7 @@ export const csDictionary: SiteDictionary = {
         "financial": "Záznamy změn veřejné pokladny",
         "privacy": "Občan PII veden mimo protokol",
         "publicSector": "Plánovaný přechod pro chodce (NIST 800-53 / FedRAMP)",
-        "criticalInfra": "Kontinuita a oddělení prostředí"
+        "criticalInfra": "Kontinuita a oddělená prostředí"
       }
     },
     {
@@ -649,11 +637,11 @@ export const csDictionary: SiteDictionary = {
       "shortName": "Americká armáda",
       "difficulty": "Very High",
       "difficultyScore": 9,
-      "readiness": "Dlouhý horizont",
-      "whyBehindTheWall": "Obranná prostředí vyžadují ověřitelná, reprodukovatelná open-source sestavení s nulovým počtem neschválených externích připojení a přísnou integritou dvou osob.",
+      "readiness": "Později",
+      "whyBehindTheWall": "Týmy obrany potřebují ověřit sestavení softwaru a omezit vnější připojení každého systému.",
       "controlThemes": [
         "Reprodukovatelný open-source uzel a ovládací binární soubory",
-        "Zero CUI v protokolech Quay; přísné povolené hranice prostředí",
+        "Kontrolované neutajované informace (CUI) vyloučené z protokolů Quay",
         "Pravidlo pro dvě osoby vynucené v kódu pro každou změnu ovládacího prvku"
       ],
       "targetFrameworks": [
@@ -663,7 +651,7 @@ export const csDictionary: SiteDictionary = {
       ],
       "matrix": {
         "financial": "Integrita ovládání dvěma osobami",
-        "privacy": "Odmítnutí nulového užitečného zatížení CUI",
+        "privacy": "CUI vyloučeno ze záznamů",
         "publicSector": "Plánovaný přechod pro chodce (CMMC / 800-171)",
         "criticalInfra": "Plánovaný přechod pro chodce (vhodný pro vzduchovou mezeru)"
       }
@@ -673,66 +661,71 @@ export const csDictionary: SiteDictionary = {
     {
       "name": "Duální ovládání (Maker / Checker)",
       "whatItDoes": "Tvůrce nebo Compliance Officer navrhne citlivou změnu. Kontrolor to schválí nebo zamítne. Kód brání komukoli schválit vlastní žádost.",
-      "whyItMatters": "Oddělení povinností je jediným nejběžnějším požadavkem v rámci finančních, zdravotnických, veřejných a vládních auditů."
+      "whyItMatters": "Žádost a rozhodnutí ukazují, zda se účastnili dva různí lidé."
     },
     {
       "name": "Pouze připojit protokol důkazů",
-      "whatItDoes": "Ke každému vytvoření záměru a rozhodnutí je připojen neupravitelný záznam obsahující aktéra, akci, časové razítko a jakékoli externí ID rozhodnutí dodavatele.",
-      "whyItMatters": "Zkoušející nemusí nikoho brát za slovo – mohou si přehrát přesnou časovou osu každé změny."
+      "whatItDoes": "Každý požadavek a rozhodnutí přidá záznam s osobou, akcí, časem a jakýmkoli ID rozhodnutí dodavatele.",
+      "whyItMatters": "Recenzenti mohou rekonstruovat změnu v pořadí, v jakém k ní došlo."
     },
     {
       "name": "Seznam povolených integrací",
       "whatItDoes": "Externí připojení musí odpovídat konektoru explicitně pojmenovanému v aktivním průmyslovém profilu. Neznámé konektory jsou automaticky odmítnuty.",
-      "whyItMatters": "Zastavuje stínové integrace a vynucuje čisté hranice třetích stran (jako SOC 2 CC9.2)."
+      "whyItMatters": "Recenzenti mohou porovnat spojení s dodavatelem se seznamem, který instituce schválila."
     },
     {
-      "name": "Pozice zkoušejícího pouze pro čtení",
-      "whatItDoes": "Role Viewer a Examiner mohou kontrolovat a exportovat strukturované důkazy JSON, ale jsou pevně blokovány ve vytváření nebo rozhodování o změnách.",
-      "whyItMatters": "Umožňuje auditorovi přímo kontrolovat skutečné systémové důkazy bez vytváření provozního rizika."
+      "name": "Přístup zkoušejícího pouze pro čtení",
+      "whatItDoes": "Prohlížeče a zkoušející mohou prohlížet a exportovat záznamy JSON. Žádosti mohou předkládat nebo rozhodovat pouze oprávnění operátoři.",
+      "whyItMatters": "Auditoři mohou kontrolovat záznamy, aniž by získali povolení je měnit."
     },
     {
-      "name": "Tvrdé bezpečnostní odmítnutí",
-      "whatItDoes": "Přepravka Quay odmítá úschovu klíčů, odesílání peněženky ve volném formátu, čísla karet (PAN), generování souborů ACH a nezpracované údaje o členech nebo pacientech.",
-      "whyItMatters": "Udržuje vrstvu shody malou, auditovatelnou a přísně mimo rozsah pro vysoce rizikovou úschovu nebo závazky týkající se dat karet."
+      "name": "Zablokované operace",
+      "whatItDoes": "Kontrolní proces Quay odmítá úschovu klíčů, neomezené převody peněženek, čísla karet, generování souborů ACH a nezpracované záznamy o členech nebo pacientech.",
+      "whyItMatters": "Recenzenti mohou otestovat, co se stane, když se operátor pokusí o zakázanou akci."
     }
   ],
   "outOfScope": [
     {
       "item": "Úschova klíčů",
-      "reason": "Quay zaznamenává vládu a důkazy. Soukromé klíče zůstávají ve vyhrazené úschově nebo hardwarové architektuře mimo Quay."
+      "reason": "Kontrolní proces eviduje schválení. Vyhrazené systémy úschovy uchovávají soukromé klíče."
     },
     {
-      "item": "Odeslání volné peněženky",
-      "reason": "Operátoři nemohou zadat adresu a vypálit peníze. Citlivé akce zůstávají strukturované a kontrolovatelné záměry."
+      "item": "Převody na libovolné adresy",
+      "reason": "Operátoři musí podat strukturovanou žádost. Nemohou posílat prostředky zadáním libovolné adresy."
     },
     {
       "item": "úložiště PAN (číslo platební karty).",
-      "reason": "Uchovávání čísel karet zcela mimo Quay zabraňuje náhodnému datovému rozsahu držitelů PCI karet."
+      "reason": "Quay odmítá čísla platebních karet, aby se nedostala do evidence důkazů."
     },
     {
       "item": "generování souboru ACH",
-      "reason": "Starší soubory bank-rail zůstávají ve stávajícím jádru nebo procesoru instituce – Quay zaznamenává ID rozhodnutí dodavatele, nikoli dávky NACHA."
+      "reason": "Bankovní systém nebo procesor instituce vytváří soubory ACH. Quay zaznamenává ID rozhodnutí dodavatele."
     },
     {
       "item": "Certifikační nároky",
-      "reason": "Software nemůže certifikovat organizaci. Profily Quay odmítají „atestace = pravda“ při načítání, takže návrh řízení není nikdy zaměňován s odhlášením auditu."
+      "reason": "Quay odmítá načíst profil s nárokem na certifikaci. Kontroly instituce posuzuje nezávislý kontrolor."
     }
   ],
   "repoMap": [
     {
       "path": "quay/",
       "role": "Samostatná přepravka Rust",
-      "details": "Implementuje role, záměry dvojí kontroly, export důkazů pouze pro připojení, vynucení seznamu povolených a tvrdá odmítnutí. Běží jako samostatný proces – není propojen s výchozím binárním souborem BLVM."
+      "details": "Zvládá role, schvalování dvěma osobami a exporty důkazů. Kontroluje připojení podle schváleného seznamu a běží odděleně od binárního souboru BLVM."
     },
     {
       "path": "quay/profiles/",
-      "role": "Balíčky průmyslových profilů (TOML)",
+      "role": "Profily odvětví (TOML)",
       "details": "Začíná na `credit-union.toml` a `soc-crosswalk.toml`. Každý profil definuje povolené konektory, pravidla maskování a kritéria auditora."
     },
     {
+      "path": "mint/",
+      "role": "Lab mincovna (pouze regtest a pečeť)",
+      "details": "Jediný adresář, ve kterém je povoleno držet klávesy, a pouze testovací klávesy. Obsahuje mincovnu Cashu CDK, ovládací prvky trezoru a laboratorní scénáře. Mincovna odmítá mainnet."
+    },
+    {
       "path": "website/",
-      "role": "Veřejný web mise (Next.js)",
-      "details": "Tato stránka (`bitcoinquay.com`). Statické, nulová data členů, nulová pověření."
+      "role": "Veřejný web (Next.js)",
+      "details": "Kód pro bitcoinquay.com. Udržujte data členů a pověření mimo tento adresář."
     },
     {
       "path": "Root BLVM tree",
@@ -743,82 +736,82 @@ export const csDictionary: SiteDictionary = {
   "faqs": {
     "industries": [
       {
-        "question": "Proč Bitcoin Quay začíná nejprve s Credit Unions a CDFI?",
-        "answer": "Družstevní záložny a finanční instituce pro rozvoj komunity (CDFI) jsou vlastněny členy, jsou přísně kontrolovány a již mají živé institucionální testery připravené přezkoumat Quayovy kontroly. Prokázání dvojí kontroly, maskovaných členských záznamů a důkazů o zkouškách u družstevních záložen nejprve vytváří testovaný základ pro dalších osm sektorů."
+        "question": "Proč začít s družstevními záložnami a CDFI?",
+        "answer": "Jejich proces kontroly nám dává konkrétní test: může zkoušející vysledovat citlivou změnu zpět ke dvěma různým lidem, aniž by viděl soukromé záznamy člena?"
       },
       {
-        "question": "Může regulovaná instituce provozovat bitcoiny za svými vlastními zdmi bez depozitního prodejce?",
-        "answer": "Ano, to je cíl Bitcoin Quay. Quay poskytuje institucím open source kontroly řízení kolem upstreamového bitcoinového uzlu BLVM, takže mohou ověřovat schválení, uchovávat auditní záznam pouze pro připojení a omezovat externí připojení na jejich vlastním hardwaru – a přitom uchovávat soukromé klíče odděleně mimo Quay."
+        "question": "Může instituce provozovat svůj vlastní uzel a vybrat si, kdo drží klíče?",
+        "answer": "Ano. Instituce může provozovat Quay spolu s úplným uzlem BLVM na svém vlastním hardwaru. Instituce volí samostatný systém úschovy. Schvalovací proces společnosti Quay funguje bez soukromých klíčů členů."
       },
       {
-        "question": "Osvědčuje použití průmyslového profilu Bitcoin Quay instituci pro SOC, NCUA, HIPAA, FedRAMP nebo CMMC?",
-        "answer": "Ne. Bitcoin Quay zveřejňuje pouze kritéria návrhu kontroly a přechodu pro auditory. Software nemůže certifikovat organizaci; formální kontrola nebo certifikace vždy probíhá mezi institucí a jejím nezávislým regulátorem nebo auditorem."
+        "question": "Osvědčuje průmyslový profil shodu?",
+        "answer": "Ne. Profil mapuje kontroly na kritéria, která může posoudit nezávislý auditor nebo regulátor. Instituce stále prochází vlastní kontrolou, včetně veškerých příslušných kontrol podle PCI DSS nebo Provozních pravidel NACHA."
       },
       {
-        "question": "Jak Bitcoin Quay chrání data členů, pacientů, studentů nebo občanů?",
-        "answer": "Úplným vyřazením citlivých osobních údajů z knihy dodržování předpisů. Profily Quay prosazují příznaky maskování dat a odmítají nezpracované údaje členů, čísla platebních karet (PAN), chráněné zdravotní informace (PHI) a kontrolované neutajované informace (CUI) v protokolech Quay."
+        "question": "Jak profily chrání citlivé záznamy?",
+        "answer": "Profily určují, co se má maskovat a co z protokolu vyloučit. Příklady zahrnují nezpracované členské záznamy, čísla platebních karet, chráněné zdravotní informace a kontrolované neutajované informace."
       },
       {
-        "question": "Proč je devět sektorů objednáno od družstevních záložen k americké armádě?",
-        "answer": "Družstevní záložny a CDFI jsou na prvním místě, protože živí testeři jsou nyní připraveni. Zbývajících osm sektorů – Neziskové organizace, Vzdělávání, Platby/MSB, Bankovnictví a pojišťovnictví, Zdravotnictví, Energetika a veřejné služby, Civilní vláda a Armáda USA – následuje v pořadí zvyšující se citlivosti dat, dohledu mezi různými institucemi a požadavků na kritickou infrastrukturu."
+        "question": "Jak jste zvolili pořadí zavádění?",
+        "answer": "Po prvním profilu jsme seřadili sektory podle citlivosti jejich dat, počtu zapojených agentur a pravidel pro kritickou infrastrukturu. Civilní vláda a americká armáda jsou dlouhodobější plány."
       }
     ],
     "project": [
       {
-        "question": "Proč by měl být vysoce kompatibilní bitcoinový software open source?",
-        "answer": "Uzavřené nástroje pro dodržování předpisů nutí pracovníky odpovědné za rizika a zkoušející věřit tvrzením dodavatele, aniž by museli kontrolovat kód. Ovládací prvky s otevřeným zdrojovým kódem umožňují jakémukoli inženýrovi, členu představenstva nebo auditorovi přečíst si přesnou logiku Rust, spustit testy a ověřit, že duální ovládání a seznamy povolených nelze tiše obejít."
+        "question": "Proč zveřejňovat kodex pro institucionální kontroly?",
+        "answer": "Recenzent může zkontrolovat, jak Quay kontroluje požadavek, a spustit test, který se pokusí obejít pravidlo. Osoba, která změnu navrhuje, by například neměla mít možnost ji schválit."
       },
       {
         "question": "Jak souvisí Bitcoin Quay s Bitcoin Decoded a The Bitcoin Commons?",
-        "answer": "Bitcoin Quay je nezávislá komplimentní vidlice úplného uzlu BTCDecoded/blvm spravovaného The Bitcoin Commons. Quay udržuje konsensus a kód uzlů nedotčený, slučuje tagy upstream release, přidává samostatnou bednu pro dodržování předpisů pod quay/ a nikdy neposouvá změny vidlic zpět do dálkových ovladačů BTCDecoded."
+        "answer": "Úložiště bitcoinů Quay je fork BTCDecoded/blvm, spravovaný upstreamem The Bitcoin Commons. Quay sleduje vydání BLVM, udržuje konsensuální kód nedotčený a přidává samostatnou bednu pro dodržování předpisů pod nábřeží/."
       },
       {
         "question": "Jak mohou vývojáři nebo kontroloři dodržování předpisů přispět právě teď?",
-        "answer": "Během Pre-Alpha je aktivní spolupráce na repozitářích pouze na pozvání, zatímco živí testeři družstevních záložen upevňují první profil. Přispěvatelé mohou e-mailem požádat o pozvánku do Pre-Alpha a celý projekt se po vydání Alpha otevře veřejně pod licencí MIT."
+        "answer": "Naklonujte https://github.com/Bitcoin-Quay/Bitcoin_Quay a přečtěte si CONTRIBUTING.md. Začněte s dokumentací nebo spusťte `cargo test --manifest-path quay/Cargo.toml`. Otevřené žádosti o stažení proti hlavnímu."
       },
       {
         "question": "Kde by měly být hlášeny bezpečnostní chyby?",
-        "answer": "Nahlašte chyby v kódu od Quay (nábřeží/ nebo webové stránky/) soukromě správcům Bitcoin Quay prostřednictvím soukromého hlášení zranitelnosti GitHubu nebo našeho veřejného kontaktního e-mailu. Konsensus, P2P nebo zranitelnost uzlů v upstream BLVM by měla být hlášena přímo Bitcoin Commons Security."
+        "answer": "Nahlaste zranitelnosti v nábřeží/, mincovně/ nebo na webu/ soukromě prostřednictvím funkce hlášení zranitelnosti GitHubu nebo e-mailem týmu Quay. Odesílejte upstream BLVM uzly, konsensus nebo peer-to-peer problémy přímo do Bitcoin Commons Security."
       }
     ],
     "breakdown": [
       {
-        "question": "Jaký je rozdíl mezi vrstvami Node, Profiles a SDK?",
-        "answer": "Vrstva Node spáruje upstream úplný uzel BLVM se sdíleným jádrem Quay compliance (duální kontrola, pouze připojované důkazy, seznamy povolených a tvrdá odmítnutí). Profily jsou prosté soubory TOML, které se zaměňují ve schválených konektorech a kritériích přechodu pro auditory jednotlivých odvětví. SDK aplikace jsou volitelné lidské pracovní postupy – jako jsou konzole nebo exportéry paketů zkoušek – které procházejí pouze seznamem povolených jader."
+        "question": "Co dělá každá vrstva?",
+        "answer": "BLVM kontroluje transakce. Quay běží vedle něj a prosazuje schvalovací pravidla. Profily stanovují požadavky specifické pro dané odvětví. Vývojáři používají SDK k vytváření aplikací, které fungují v rámci těchto pravidel."
       },
       {
         "question": "Jak funguje duální kontrola maker/checker v Bitcoin Quay?",
-        "answer": "Role tvůrce nebo dodržování předpisů vytváří strukturovaný záměr pro citlivou změnu a samostatný kontrolor jej schvaluje nebo zamítá. Jádro Quay v kódu prosazuje, že tvůrce záměru nemůže nikdy rozhodnout o svém vlastním požadavku, zatímco role Viewer a Examiner zůstávají striktně pouze pro čtení."
+        "answer": "Tvůrce nebo pracovník pro dodržování předpisů podá žádost. Samostatná kontrola to schválí nebo zamítne. Diváci a zkoušející mohou záznamy pouze číst."
       },
       {
         "question": "Co se stane, když se aplikace pokusí připojit k neschválenému dodavateli?",
-        "answer": "Jádro to automaticky odmítne. Každá externí integrace musí před spuštěním pojmenovat konektor výslovně uvedený na seznamu povolených aktivního průmyslového profilu, který blokuje stínová nebo ad-hoc připojení."
+        "answer": "Quay zkontroluje aktivní profil a zablokuje připojení, pokud ve schváleném seznamu chybí konektor dodavatele."
       },
       {
-        "question": "Proč Bitcoin Quay odmítá úschovu klíčů, odesílání ve volném formátu, ukládání PAN a soubory ACH?",
-        "answer": "Odmítnutí těchto povrchů záměrně udržuje vrstvu shody malou, testovatelnou a bez vysoce rizikového rozsahu dat pro úschovu nebo držitele karet. Soukromé klíče, základní bankovnictví, zpracování karet a původ ACH zůstávají ve vyhrazených institucionálních systémech, zatímco Quay sleduje záměry řízení a ID rozhodnutí dodavatelů."
+        "question": "Proč držet úschovu a zpracování plateb odděleně?",
+        "answer": "Instituce používají samostatné systémy pro úschovu a zpracování plateb. Posuzují zpracování karet oproti zpracování PCI DSS a ACH podle provozních pravidel NACHA, kde je to vhodné. Quay potřebuje záznam o schválení a ID rozhodnutí dodavatele, aby zdokumentoval změnu."
       },
       {
         "question": "Jak zkoušející nebo auditoři kontrolují důkazy Bitcoin Quay?",
-        "answer": "Examinátoři obdrží export pouze pro čtení protokolu důkazů JSON obsahujícího každého aktéra, akci, časové razítko a ID rozhodnutí externího dodavatele. Protože profily odmítají atestaci = true při načítání, kritéria přechodu slouží výhradně jako testovatelné mapy návrhu pro nezávislou kontrolu."
+        "answer": "Zkoušející mohou exportovat protokol JSON určený pouze pro čtení, který ukazuje, kdo jednal, co udělal, kdy to udělal, a jakékoli propojené ID rozhodnutí dodavatele. Přechody ukazují, jaká kritéria může auditor s těmito záznamy otestovat."
       }
     ],
     "ecosystem": [
       {
-        "question": "Is an ecosystem listing on bitcoinquay.com the same as approving a connector in my profile?",
-        "answer": "No. The website directory is discovery only. Authorizing `core-query`, `sanctions-vendor`, or any other connector still requires a dual-controlled integration intent on your active TOML profile allowlist. A Galoy card on the site does not enroll Galoy by itself."
+        "question": "Jak schválíme připojení?",
+        "answer": "Aktivní profil musí obsahovat seznam připojení. Jedna osoba o to požádá a druhá osoba žádost přezkoumá."
       },
       {
-        "question": "Does Bitcoin Quay ship Galoy's closed banking core in this repository?",
-        "answer": "No. This MIT repository ships Quay governance (`quay/`), the lab enclosed mint (`mint/`), and public contracts such as core-query totals JSON under mint/fixtures/core-query/. Galoy's proprietary core is not vendored here. Galoy is named as a preferred producer of the totals report for the information-sharing beachhead."
+        "question": "Obsahuje úložiště Quay bankovní software Galoy?",
+        "answer": "Ne. Úložiště obsahuje formát zprávy a vzorové soubory. Galoy dodává svůj vlastní bankovní software."
       },
       {
-        "question": "What does the Galoy / core-query beachhead actually share today?",
-        "answer": "Read-only aggregates only: a `CoreTotals` JSON file with four fields (unit, member_liabilities_minor, net_settled_minor, closed_minor) — no member identifiers — plus vendor decision ids recorded when Maker and Checker approve a `core-query` integration intent. It is not a payment rail, not Lightning quotes, and not ACH."
+        "question": "Jaké informace sdílí Galoy?",
+        "answer": "Zpráva uvádí zúčtovací jednotku a tři součty zahrnující závazky členů, čisté vypořádání a uzavřené částky. Nezahrnuje identifikátory členů. Quay zaznamenává ID rozhodnutí dodavatele samostatně, když personál schvaluje připojení."
       },
       {
-        "question": "Can a credit union that does not run Galoy still use the same core-query schema?",
-        "answer": "Yes. The file format is vendor-agnostic. A credit union on another core exports the same four fields, or uses a Galoy lab tenant clearly labeled not the system of record. `mint-auditor --core-totals` compares net_settled_minor and closed_minor to mint books when the enclosed mint profile is in use."
+        "question": "Může jiný bankovní systém poskytnout stejnou zprávu?",
+        "answer": "Ano. Každý základní bankovní systém může exportovat stejná čtyři pole. Auditor mincovny porovná zúčtovací a závěrečné součty s účetními knihami mincovny."
       }
     ]
   },
@@ -826,64 +819,60 @@ export const csDictionary: SiteDictionary = {
     {
       "slug": "quay",
       "term": "Quay",
-      "definition": "Pevné přistání podél splavné vody – a v bitcoinovém nábřeží, kontrolovatelné zdi dodržování předpisů, kde kotví regulované instituce, aby suverénní bitcoiny za svými vlastními zdmi."
+      "definition": "Přistání podél splavné vody. V Bitcoin Quay je to místo, kde se instituce připojuje k Bitcoinu a spravuje, jak provozuje svůj uzel."
     },
     {
       "slug": "dual-control",
       "term": "Duální ovládání (Maker / Checker)",
-      "definition": "Pravidlo pro dvě osoby vynucené v kódu: jedna oprávněná osoba navrhne citlivou změnu (Maker) a jiná osoba ji schválí nebo zamítne (Checker). Nikdo nemůže schválit vlastní žádost."
+      "definition": "Jedna osoba navrhuje změnu (Maker) a druhá ji schvaluje nebo zamítá (Checker). Software blokuje samoschvalování."
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Připojit pouze protokol důkazů",
-      "definition": "Neupravitelná časová osa, kde každý návrh a rozhodnutí přidává nový záznam ukazující, kdo jednal, co se stalo, kdy k tomu došlo, a jakékoli propojené ID rozhodnutí externího dodavatele."
+      "term": "Pouze připojit protokol důkazů",
+      "definition": "Historie, která roste přidáváním záznamů. Nové rozhodnutí ponechá původní žádost beze změny."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Seznam povolených pro integraci",
-      "definition": "Krátký, explicitní seznam schválených externích systémů deklarovaných v průmyslovém profilu. Jakýkoli konektor, který není na tomto seznamu, je automaticky odmítnut."
+      "term": "Seznam povolených integrací",
+      "definition": "Seznam vnějších připojení, která profil umožňuje. Quay blokuje spojení chybějící v seznamu."
     },
     {
       "slug": "industry-profile-pack",
-      "term": "Balíček průmyslových profilů",
-      "definition": "Konfigurační soubor TOML v prostém textu, který přizpůsobuje sdílené jádro Quay konkrétnímu regulovanému sektoru pojmenováním povolených konektorů, nastavení maskování a kritérií přechodu."
+      "term": "Profil odvětví",
+      "definition": "Textový soubor ve formátu TOML, který nastavuje povolená připojení, pravidla maskování a kritéria auditu pro sektor."
     },
     {
       "slug": "regulatory-control-crosswalk",
       "term": "Regulační kontrolní přechod pro chodce",
-      "definition": "Písemná mapa ukazující, jak technické kontroly odpovídají kritériím, které již auditoři testují (jako NCUA, SOC 2, HIPAA nebo CMMC). Popisuje návrh ovládání a nikdy není certifikací."
+      "definition": "Mapa spojující každou kontrolu s požadavkem, který může auditor otestovat. Protokol schválení může například ukázat, zda změnu zkontrolovali dva lidé."
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Odmítnutí tvrdé bezpečnosti",
-      "definition": "Vestavěná hranice, kde software explicitně odmítá operace mimo rozsah – včetně úschovy klíčů, odesílání peněženek ve volném formátu, čísel platebních karet (PAN), generování souborů ACH a nezpracovaných osobních dat."
+      "term": "Tvrdé bezpečnostní odmítnutí",
+      "definition": "Operace, kterou software podle návrhu blokuje, jako je uložení čísla platební karty."
     }
   ],
   "mailto": {
     "cuUpdates": {
-      "subject": "Bitcoin Quay — Aktualizace vydání Credit Union / CDFI",
-      "body": "Dobrý den, tým Bitcoin Quay,\n\nJsem vedoucí úvěrového svazu nebo CDFI a zajímám se o aktualizace vydání, protože projekt směřuje k Alfě.\n\nOrganizace:\nRole:"
-    },
-    "contributeInvite": {
-      "subject": "Bitcoin Quay — Požadavek na pozvání pro přispěvatele před alfa verzí",
-      "body": "Dobrý den, tým Bitcoin Quay,\n\nChtěl bych požádat o pozvání do pre-alfa úložiště.\n\nRukojeť GitHubu:\nPozadí / oblast zájmu (kernel Rust, profily souladu, SDK, dokumenty):"
+      "subject": "Bitcoin Quay novinky o vydáních pro družstevní záložny a CDFI",
+      "body": "Dobrý den, tým Bitcoin Quay,\n\nPracuji v družstevní záložně nebo CDFI a rád bych dostával novinky o vydáních.\n\nOrganizace:\nRole:"
     },
     "general": {
-      "subject": "Bitcoin Quay — Otázka nebo Briefing",
+      "subject": "Otázka Bitcoin Quay nebo žádost o briefing",
       "body": "Dobrý den, tým Bitcoin Quay,"
     }
   },
   "ogCard": {
-    "badge": "MIT · VIDLICE BLVM",
-    "headline": "Bitcoin za institucionálními zdmi.",
-    "subheadline": "Open source duální kontrola, pouze připojované důkazy a seznamy povolených pro 9 regulovaných sektorů – počínaje družstevními záložnami a CDFI.",
+    "badge": "MIT · POSTAVENO NA BLVM",
+    "headline": "Ověřte si bitcoinové transakce sami.",
+    "subheadline": "Open-source nástroje pro provoz bitcoinového uzlu a dokumentování změn, počínaje družstevními záložnami a CDFI.",
     "nonCertShort": "Pouze návrh kontroly (ne certifikace)",
     "footerLeft": "Bitcoin Quay · Pouze kontrolní design (ne certifikace)",
     "domain": "bitcoinquay.com"
   },
   "llms": {
-    "missionHeading": "Mise v jednoduchém jazyce",
-    "missionBody": "Bitcoin Quay je mise s otevřeným zdrojovým kódem – nikoli komerční nabídka SaaS. Poskytuje regulovaným institucím kontrolovatelné bezplatné nástroje pro suverénní provozování bitcoinů za jejich vlastními zdmi pomocí duální kontroly, protokolů důkazů pouze připojovaných a přísných seznamů povolených integrace.",
+    "missionHeading": "O Bitcoin Quay",
+    "missionBody": "Bitcoin Quay pomáhá družstevním záložnám a CDFI provozovat vlastní bitcoinový uzel a zaznamenávat, kdo schválil každou změnu. Je to open source a je postaven na uzlu Bitcoin Commons BLVM.",
     "architectureHeading": "Modulární architektura (Node, Profiles, SDK)",
     "sectorsHeading": "Cílová odvětví v pořadí zavádění",
     "pagesHeading": "Kanonické stránky",
@@ -894,14 +883,14 @@ export const csDictionary: SiteDictionary = {
       "Certifikace SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP nebo CMMC",
       "Peněženka pro úschovu, úložiště klíčů nebo produkt pro odesílání zdarma",
       "Produkt, který ukládá čísla PAN nebo generuje soubory ACH",
-      "An ecosystem directory listing as an authorized profile connector or a shared ISO/SOC attestation with a named vendor"
+      "Ekosystémový adresář uvedený jako autorizovaný profilový konektor nebo sdílené osvědčení ISO/SOC s pojmenovaným dodavatelem"
     ],
-    "quayLexiconLine": "Quay (/kiː/, vyslovováno „kee“) — námořní přistání a institucionální dokovací bod pro dodržování bitcoinů."
+    "quayLexiconLine": "Quay (/kiː/, vyslovováno jako „key“) je přistání podél vody. Bitcoin Quay pomáhá institucím provozovat vlastní bitcoinový uzel."
   },
   "jsonLd": {
     "organizationKnowsAbout": [
-      "Svrchované bitcoinové operace plného uzlu",
-      "Fork Bitcoin Commons BLVM",
+      "Spuštění bitcoinového plného uzlu",
+      "Postaveno na uzlu Bitcoin Commons BLVM",
       "Credit Union a CDFI Bitcoin kontroly dodržování",
       "Duální ovládání maker/checker governance",
       "Pouze připojit protokoly důkazů o shodě",
@@ -910,7 +899,7 @@ export const csDictionary: SiteDictionary = {
       "SOC 1 a SOC 2 řídí přechody pro chodce",
       "Kontrolní mapování HIPAA, FERPA, NERC CIP, FedRAMP a CMMC"
     ],
-    "softwareDescription": "Open-source větev pro shodu s MIT BTCDecoded/blvm poskytující samostatné jádro pro shodu s Rustem pro duální kontrolu, pouze připojované protokoly důkazů, seznamy povolených integrací, exporty pouze pro čtení z examinátoru a odmítnutí tvrdě bezpečnostní (žádná úschova klíčů, odesílání peněženky ve volném formátu, úložiště PAN nebo generování souborů ACH).",
+    "softwareDescription": "Open-source software postavený na BTCDecoded/blvm pod licencí MIT. Samostatný proces Rust vynucuje schválení dvěma osobami, omezuje externí připojení a udržuje protokol pouze pro připojení pro kontrolu zkoušejícím. Kontrolní proces odmítá úschovu klíčů, neomezené převody peněženek, čísla karet a generování souborů ACH.",
     "softwareKeywords": "Bitcoin, BLVM, Bitcoin Commons, kontroly souladu, duální kontrola, kontrola výrobce, pouze připojující důkazy, družstevní záložna, CDFI, Rust",
     "contactInstitutional": "institucionální aktualizace",
     "contactSecurity": "zabezpečení",

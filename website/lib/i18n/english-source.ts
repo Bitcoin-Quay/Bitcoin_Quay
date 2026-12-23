@@ -20,7 +20,7 @@ export type IndustrySector = {
 };
 
 export const NON_CERTIFICATION_NOTICE =
-  "Control design only. Bitcoin Quay is under active development, is not for production member or customer data, and is not a SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP, or CMMC certification.";
+  "Bitcoin Quay is under active development. Do not use production member or customer data. Quay provides control designs and does not confer regulatory approval or certification.";
 
 export const INDUSTRIES: IndustrySector[] = [
   {
@@ -30,13 +30,13 @@ export const INDUSTRIES: IndustrySector[] = [
     shortName: "Credit Unions & CDFIs",
     difficulty: "First",
     difficultyScore: 2,
-    readiness: "Live testers ready now",
+    readiness: "Preparing for credit union testing",
     whyBehindTheWall:
-      "Member-owned institutions can offer Bitcoin rail access without handing control of their audit trail or member records to a black-box vendor.",
+      "Credit unions can verify Bitcoin transactions themselves and keep the approval history under their own control.",
     controlThemes: [
-      "Maker / checker approval on every sensitive change",
-      "Masked member data with zero raw member payloads in the log",
-      "Named vendor decision IDs for sanctions and processor checks",
+      "A second person reviews sensitive changes",
+      "Member details masked and raw records kept out of the log",
+      "Each sanctions or processor check linked to the vendor’s decision record",
     ],
     targetFrameworks: [
       "NCUA exam evidence",
@@ -44,7 +44,7 @@ export const INDUSTRIES: IndustrySector[] = [
       "SOC 1 / SOC 2 control crosswalk",
     ],
     matrix: {
-      financial: "Crosswalk active (NCUA / FFIEC / SOC)",
+      financial: "Control mapping in progress (NCUA / FFIEC / SOC)",
       privacy: "Masked member data design",
       publicSector: "—",
       criticalInfra: "—",
@@ -57,12 +57,12 @@ export const INDUSTRIES: IndustrySector[] = [
     shortName: "Nonprofits & NGOs",
     difficulty: "Moderate",
     difficultyScore: 3,
-    readiness: "Planned after CU/CDFI",
+    readiness: "Planned next",
     whyBehindTheWall:
-      "Grantmakers and charities can accept or route Bitcoin with board-level dual control and clean donor-screening records.",
+      "A charity could document how its board approved a payment change and keep a record of donor screening.",
     controlThemes: [
-      "Board or finance-committee dual approval on rail changes",
-      "Allowlisted OFAC / sanctions screening connectors",
+      "Two approvals from the board or finance committee for payment changes",
+      "Approved connections for OFAC and other sanctions checks",
       "Read-only auditor export for grant and tax reviews",
     ],
     targetFrameworks: [
@@ -86,10 +86,10 @@ export const INDUSTRIES: IndustrySector[] = [
     difficultyScore: 4,
     readiness: "Planned",
     whyBehindTheWall:
-      "Schools and universities can run campus payment or treasury experiments without exposing student records or violating public-board oversight.",
+      "Schools could test Bitcoin payments while keeping student records separate and giving trustees a way to review changes.",
     controlThemes: [
-      "Strict separation between student data systems and Bitcoin infra",
-      "Read-only connectors to campus ERP or SIS tools",
+      "Student records kept separate from Bitcoin systems",
+      "Read-only access to campus finance or student information systems",
       "Append-only change history for state and trustee audits",
     ],
     targetFrameworks: [
@@ -113,11 +113,11 @@ export const INDUSTRIES: IndustrySector[] = [
     difficultyScore: 5,
     readiness: "Planned",
     whyBehindTheWall:
-      "Remittance firms and processors need repeatable BSA/AML evidence and strict connector allowlists without mixing compliance controls with key custody.",
+      "Payment processors need records of anti-money-laundering checks. They can keep those records separate from the systems that hold private keys.",
     controlThemes: [
       "Required vendor decision IDs for sanctions and transaction monitoring",
-      "Hard refusal of PAN storage and ACH file generation",
-      "Examiner-ready append-only decision exports",
+      "Blocks card number storage and ACH file generation",
+      "Decision history that examiners can export and review",
     ],
     targetFrameworks: [
       "FinCEN MSB exam evidence",
@@ -126,7 +126,7 @@ export const INDUSTRIES: IndustrySector[] = [
     ],
     matrix: {
       financial: "Crosswalk planned (FinCEN / BSA)",
-      privacy: "No PAN; masked subject IDs",
+      privacy: "Card numbers excluded, subject IDs masked",
       publicSector: "—",
       criticalInfra: "—",
     },
@@ -140,10 +140,10 @@ export const INDUSTRIES: IndustrySector[] = [
     difficultyScore: 6,
     readiness: "Planned",
     whyBehindTheWall:
-      "Chartered banks and insurers face multi-agency exams where every infrastructure change needs a verifiable second sign-off and clear vendor boundaries.",
+      "Banks and insurers may need to show several regulators who approved an infrastructure change and which vendors had access.",
     controlThemes: [
       "Segregation of duties across operations, compliance, and examiners",
-      "Environment-scoped integration allowlists (UAT vs production)",
+      "Separate lists of approved connections for testing and production",
       "Tamper-evident change logs tied to external risk tickets",
     ],
     targetFrameworks: [
@@ -167,9 +167,9 @@ export const INDUSTRIES: IndustrySector[] = [
     difficultyScore: 7,
     readiness: "Planned",
     whyBehindTheWall:
-      "Clinics and hospital systems need billing and vendor controls that never touch protected health information while staying easy to audit.",
+      "Hospitals need a way to review billing connections without putting patient details in the change log.",
     controlThemes: [
-      "Zero PHI allowed inside Quay ledgers or logs",
+      "Protected health information excluded from Quay ledgers and logs",
       "Allowlisted billing and clearinghouse connectors only",
       "Read-only compliance export for internal and external reviewers",
     ],
@@ -182,7 +182,7 @@ export const INDUSTRIES: IndustrySector[] = [
       financial: "Crosswalk planned (billing controls)",
       privacy: "Crosswalk planned (HIPAA / HITRUST)",
       publicSector: "—",
-      criticalInfra: "Hospital uptime posture",
+      criticalInfra: "Hospital service continuity",
     },
   },
   {
@@ -194,10 +194,10 @@ export const INDUSTRIES: IndustrySector[] = [
     difficultyScore: 7,
     readiness: "Planned",
     whyBehindTheWall:
-      "Grid operators and utilities exploring Bitcoin settlement or metering need strict change control that isolates financial rails from operational tech.",
+      "Utilities exploring Bitcoin settlement need to keep payment systems separate from the equipment that runs the grid.",
     controlThemes: [
-      "Strict allowlist boundary keeping OT and SCADA isolated",
-      "Dual-control change intents for every infrastructure update",
+      "Connections restricted to isolate industrial control systems",
+      "Two-person approval for infrastructure changes",
       "Auditable history for public utility commission reviews",
     ],
     targetFrameworks: [
@@ -215,16 +215,16 @@ export const INDUSTRIES: IndustrySector[] = [
   {
     rank: 8,
     slug: "government-civil",
-    name: "Government — Civil (Local, State, US Federal, International)",
+    name: "Civil government (local, state, federal and international)",
     shortName: "Civil Government",
     difficulty: "Very High",
     difficultyScore: 8,
-    readiness: "Long-horizon",
+    readiness: "Later",
     whyBehindTheWall:
-      "Public agencies answer to taxpayers and lawmakers—meaning every rule, approval, and connection must be open to inspection, not hidden in vendor code.",
+      "Public agencies need records they can share with oversight bodies when asked who authorized a change.",
     controlThemes: [
-      "Publicly inspectable code with zero black-box compliance logic",
-      "Jurisdiction overlays from city and state up to federal and international",
+      "Public source code for approval rules",
+      "Rules tailored to each jurisdiction",
       "Exportable records suited for inspector-general and FOIA-style review",
     ],
     targetFrameworks: [
@@ -236,7 +236,7 @@ export const INDUSTRIES: IndustrySector[] = [
       financial: "Public treasury change logs",
       privacy: "Citizen PII kept out of log",
       publicSector: "Crosswalk planned (NIST 800-53 / FedRAMP)",
-      criticalInfra: "Continuity & env separation",
+      criticalInfra: "Continuity and separate environments",
     },
   },
   {
@@ -246,12 +246,12 @@ export const INDUSTRIES: IndustrySector[] = [
     shortName: "US Military",
     difficulty: "Very High",
     difficultyScore: 9,
-    readiness: "Long-horizon",
+    readiness: "Later",
     whyBehindTheWall:
-      "Defense environments demand verifiable, reproducible open-source builds with zero unapproved external connections and strict two-person integrity.",
+      "Defense teams need to verify software builds and restrict each system’s outside connections.",
     controlThemes: [
       "Reproducible open-source node and control binaries",
-      "Zero CUI in Quay logs; strict allowlisted environment boundaries",
+      "Controlled unclassified information (CUI) excluded from Quay logs",
       "Two-person rule enforced in code for every control change",
     ],
     targetFrameworks: [
@@ -261,7 +261,7 @@ export const INDUSTRIES: IndustrySector[] = [
     ],
     matrix: {
       financial: "Two-person control integrity",
-      privacy: "Zero CUI payload refusal",
+      privacy: "CUI excluded from records",
       publicSector: "Crosswalk planned (CMMC / 800-171)",
       criticalInfra: "Crosswalk planned (air-gap friendly)",
     },
@@ -270,13 +270,13 @@ export const INDUSTRIES: IndustrySector[] = [
 
 export const HOME_CONTENT = {
   hero: {
-    kicker: "Open-source compliance for sovereign Bitcoin",
-    title: "Bitcoin behind institutional walls.",
-    subtitle: "Open controls for the world's highest-compliance sectors.",
+    kicker: "Open-source software",
+    title: "Why we built Quay",
+    subtitle: "Your institution runs the node and keeps the record.",
     catchphrase:
-      "We are bridging Bitcoin into credit unions, hospitals, utilities, and public institutions by giving them free, inspectable tools to run it themselves—without handing the keys or the audit trail to a closed vendor.",
+      "We built Quay so institutions can verify Bitcoin transactions themselves. Its controls cover staff decisions about the node. Members who use self-custodial wallets keep their own keys. The credit union manages balances on its internal ledger. Quay’s control layer never holds private keys.",
     ctaUsers: {
-      label: "Explore industries & certifications",
+      label: "See sectors and frameworks",
       href: "/industries",
     },
     ctaContributors: {
@@ -285,62 +285,60 @@ export const HOME_CONTENT = {
     },
   },
   helloWorld: {
-    kicker: "Hello World",
-    heading: "Why should high-compliance software be open source?",
+    kicker: "Why open source",
+    heading: "Who checks the approval rules?",
     paragraphs: [
-      "Right now, if a credit union, hospital, or city office wants to touch Bitcoin, they face an ugly trade-off. They either stay on the sidelines, or they sign a contract with a closed-source vendor and tell their examiner, 'Trust us, the vendor handles it.'",
-      "Examiners hate black boxes. When rules are hidden inside proprietary software, nobody—not the risk officer, not the auditor, and not the public—can verify how approvals actually work or prove that a single person could not bypass them.",
-      "Bitcoin Quay flips that model. Every compliance control—dual approval, append-only evidence logs, and strict connection allowlists—lives in plain, readable open-source code. We are not selling a SaaS subscription; we are building a public-good bridge so regulated institutions can run Bitcoin on their own hardware and prove every step of how they operate.",
+      "Suppose a staff member proposes a new connection for the node. What stops that person from approving their own request?",
+      "The written policy tells an examiner what should happen. With access to the code, a reviewer can test what actually happens when the same person tries to approve.",
+      "Quay publishes the rule and its tests. Your team can check how Quay identifies the reviewer and how it records the decision in a log that only accepts new entries.",
     ],
-    peekAhead:
-      "Next up: the real-world group we are proving this with first—and why starting behind credit union walls unlocks everything that follows.",
   },
   sneakPeek: {
-    kicker: "Sneak Peek · Sector #1",
-    heading: "Starting with Credit Unions and CDFIs.",
-    body: "Credit unions and Community Development Financial Institutions (CDFIs) exist to serve real people—not Wall Street shareholders. They are also among the most carefully examined institutions in America, with members, volunteer boards, federal or state examiners, and payment partners all watching every move. Giving credit unions and CDFIs compliant access to Bitcoin behind their own walls means their members can participate in an open monetary network without leaving the trusted institution that serves their neighborhood. Because live credit-union testers are ready to put these controls through real scrutiny today, this is where Bitcoin Quay starts.",
-    ctaLabel: "Credit union or CDFI executive? Email for release updates",
+    kicker: "Where we start",
+    heading: "Why credit unions and CDFIs",
+    body: "Credit unions and community development financial institutions (CDFIs) serve local communities and face regular reviews. Credit unions have expressed interest in testing Quay’s controls. We’re preparing the first industry profile with their operational needs in mind.",
+    ctaLabel: "Get release updates for credit unions",
   },
   deeperDive: {
-    kicker: "The Big Picture",
-    heading: "One shared kernel. Modular rules for nine regulated sectors.",
+    kicker: "How Quay works",
+    heading: "Shared controls, different rules by sector",
     intro:
-      "Compliance looks wildly different from a local credit union to a hospital to the US military—on the surface. Underneath, almost every regulated organization needs the exact same safety mechanics: two people on sensitive changes, an uneditable record of what happened, a short allowlist of approved outside connections, and a read-only view for examiners.",
+      "A credit union and a hospital may both require two people to approve a change. They work with different records, so they need different rules for what stays private and which systems can connect.",
     orderNote:
-      "We are mapping nine sectors in order of regulatory and operational difficulty—always keeping Credit Unions & CDFIs first because live testers are ready now, followed by Nonprofits, Education, Payments/MSB, Banking & Insurance, Healthcare, Energy & Utilities, Civil Government, and US Military.",
+      "For credit unions, we’re starting with NCUA exam guidance, the FFIEC IT Handbook, and SOC 1 and SOC 2 reporting. Other sectors face different requirements, from HIPAA and FERPA for privacy to FedRAMP and CMMC for security. For payments, PCI DSS covers card data and the NACHA Operating Rules govern ACH transfers.",
     layers: [
       {
-        name: "1. Node (Shared Kernel)",
+        name: "1. Node and controls",
         gloss:
-          "Tracks the upstream Bitcoin Commons BLVM node and pairs it with the Quay control engine: dual control, append-only evidence, connection allowlists, and hard safety refusals.",
+          "BLVM checks Bitcoin transactions. Quay runs separately to manage approvals and record decisions. Planned monitoring tools would run privately at the institution.",
       },
       {
-        name: "2. Profiles (Industry Packs)",
+        name: "2. Industry profiles",
         gloss:
-          "Plain text configuration files that swap in each sector's allowed connectors, data-masking rules, and auditor crosswalk criteria—without ever forking the core engine.",
+          "Each profile is a text file that lists approved connections, data to mask and audit criteria for that sector.",
       },
       {
-        name: "3. SDK (Modular Apps)",
+        name: "3. Apps and tools",
         gloss:
-          "Separate tools built on top—like operator consoles, Lightning provider selectors, and exam-packet exporters—that only ever talk through the kernel's allowlist.",
+          "Developers can use the software development kit (SDK) to build tools such as an operator console or an export for examiners. The same connection rules apply.",
       },
     ],
-    ctaLabel: "Read the full breakdown & charts",
+    ctaLabel: "See the full breakdown",
     ctaHref: "/breakdown",
   },
   commonsStrip: {
-    kicker: "Upstream Foundation",
-    heading: "Built on Bitcoin Decoded & The Bitcoin Commons.",
+    kicker: "The Bitcoin Commons",
+    heading: "Built on the BLVM full node",
     // Exactly 5 tight sentences per spec
     paragraph:
-      "Bitcoin Quay is an independent compliance fork of the BTCDecoded/blvm full node. The Bitcoin Commons maintains the upstream Bitcoin validation engine, node binary, and release tooling in the open. Quay keeps that consensus and node foundation untouched and adds a separate compliance layer for regulated operators. As upstream ships new BLVM releases, Quay merges those tags so institutions stay aligned with open Bitcoin infrastructure. Quay is downstream only—we never push fork changes back to BTCDecoded remotes.",
+      "The Bitcoin Commons maintains BLVM. Quay follows its releases and runs as a separate process. That lets an institution set rules for its staff without changing how the node checks Bitcoin transactions.",
     ctaLabel: "Visit TheBitcoinCommons.org",
   },
   contribute: {
-    kicker: "Join the Cause",
-    heading: "Invite-only in Pre-Alpha. Public open source at Alpha.",
-    body: "Bitcoin Quay is an open-source mission, not a closed startup. During Pre-Alpha we are keeping active contributor access invite-only while we lock down the first credit-union control profile with live testers. Upon our Alpha release, the full project opens publicly under the MIT license for anyone to inspect, fork, and build on.",
-    ctaInviteLabel: "Request a Pre-Alpha invite",
+    kicker: "Contribute",
+    heading: "Help build Bitcoin Quay",
+    body: "The code and tests are on GitHub under the MIT license. We’re developing the first profile for credit unions and CDFIs. Read CONTRIBUTING.md before opening a pull request.",
+    ctaInviteLabel: "View on GitHub",
     ctaProjectLabel: "See how the project is organized",
   },
 };
@@ -351,35 +349,35 @@ export const SHARED_CONTROLS = [
     whatItDoes:
       "A Maker or Compliance officer proposes a sensitive change. A Checker approves or rejects it. The code blocks anyone from approving their own request.",
     whyItMatters:
-      "Segregation of duties is the single most common requirement across financial, healthcare, utility, and government audits.",
+      "The request and decision show whether two different people took part.",
   },
   {
     name: "Append-only evidence log",
     whatItDoes:
-      "Every intent creation and decision appends an uneditable record containing the actor, action, timestamp, and any external vendor decision ID.",
+      "Each request and decision adds a record with the person, action, time and any vendor decision ID.",
     whyItMatters:
-      "Examiners do not have to take anyone's word for it—they can replay the exact timeline of every change.",
+      "Reviewers can reconstruct a change in the order it happened.",
   },
   {
     name: "Integration allowlist",
     whatItDoes:
       "External connections must match a connector explicitly named in the active industry profile. Unknown connectors are refused automatically.",
     whyItMatters:
-      "Stops shadow integrations and enforces a clean third-party boundary (like SOC 2 CC9.2).",
+      "Reviewers can compare a vendor connection with the list the institution approved.",
   },
   {
-    name: "Examiner read-only posture",
+    name: "Read-only examiner access",
     whatItDoes:
-      "Viewer and Examiner roles can inspect and export structured JSON evidence, but are hard-blocked from creating or deciding changes.",
+      "Viewers and examiners can inspect and export JSON records. Only authorized operators can submit or decide requests.",
     whyItMatters:
-      "Lets an auditor inspect real system evidence directly without creating operational risk.",
+      "Auditors can review the records without gaining permission to change them.",
   },
   {
-    name: "Hard safety refusals",
+    name: "Blocked operations",
     whatItDoes:
-      "The Quay crate refuses key custody, freeform wallet sends, card numbers (PAN), ACH file generation, and raw member or patient data payloads.",
+      "The Quay control process rejects key custody, unrestricted wallet transfers, card numbers, ACH file generation and raw member or patient records.",
     whyItMatters:
-      "Keeps the compliance layer tiny, auditable, and strictly out of scope for high-risk custody or card-data liabilities.",
+      "Reviewers can test what happens when an operator attempts a prohibited action.",
   },
 ];
 
@@ -387,27 +385,27 @@ export const OUT_OF_SCOPE = [
   {
     item: "Key custody",
     reason:
-      "Quay records governance and evidence. Private keys stay in dedicated custody or hardware architectures outside Quay.",
+      "The control process records approvals. Dedicated custody systems hold private keys.",
   },
   {
-    item: "Freeform wallet send",
+    item: "Transfers to arbitrary addresses",
     reason:
-      "Operators cannot type an address and fire off funds. Sensitive actions stay structured, reviewable intents.",
+      "Operators must submit a structured request. They cannot send funds by typing in an arbitrary address.",
   },
   {
     item: "PAN (payment card number) storage",
     reason:
-      "Keeping card numbers completely out of Quay prevents accidental PCI cardholder-data scope.",
+      "Quay rejects payment card numbers to keep them out of the evidence log.",
   },
   {
     item: "ACH file generation",
     reason:
-      "Legacy bank-rail files stay in the institution's existing core or processor—Quay records vendor decision IDs, not NACHA batches.",
+      "The institution’s banking system or processor creates ACH files. Quay records the vendor’s decision ID.",
   },
   {
     item: "Certification claims",
     reason:
-      "Software cannot certify an organization. Quay profiles reject `attestation = true` at load time so control design is never confused with an audit sign-off.",
+      "Quay refuses to load a profile that claims certification. An independent reviewer assesses the institution’s controls.",
   },
 ];
 
@@ -416,19 +414,25 @@ export const REPO_MAP = [
     path: "quay/",
     role: "Standalone Rust compliance crate",
     details:
-      "Implements roles, dual-control intents, append-only evidence export, allowlist enforcement, and hard refusals. Runs as a separate process—not linked into the default BLVM binary.",
+      "Handles roles, two-person approval and evidence exports. It checks connections against the approved list and runs separately from the BLVM binary.",
   },
   {
     path: "quay/profiles/",
-    role: "Industry profile packs (TOML)",
+    role: "Industry profiles (TOML)",
     details:
       "Starts with `credit-union.toml` and `soc-crosswalk.toml`. Each profile defines allowed connectors, masking rules, and auditor criteria.",
   },
   {
-    path: "website/",
-    role: "Public mission site (Next.js)",
+    path: "mint/",
+    role: "Lab mint (regtest and signet only)",
     details:
-      "This site (`bitcoinquay.com`). Static-friendly, zero member data, zero credentials.",
+      "The only directory allowed to hold keys, and only test keys. It contains the Cashu CDK mint, vault controls and lab scenarios. The mint rejects mainnet.",
+  },
+  {
+    path: "website/",
+    role: "Public website (Next.js)",
+    details:
+      "The code for bitcoinquay.com. Keep member data and credentials out of this directory.",
   },
   {
     path: "Root BLVM tree",
@@ -451,151 +455,151 @@ export type GlossaryTerm = {
 
 export const INDUSTRIES_FAQS: readonly FaqItem[] = [
   {
-    question: "Why does Bitcoin Quay start with Credit Unions and CDFIs first?",
+    question: "Why start with credit unions and CDFIs?",
     answer:
-      "Credit unions and Community Development Financial Institutions (CDFIs) are member-owned, strictly examined, and already have live institutional testers ready to review Quay's controls. Proving dual control, masked member records, and exam evidence with credit unions first establishes a tested foundation for the other eight sectors.",
+      "Their review process gives us a concrete test: can an examiner trace a sensitive change back to two different people without seeing a member’s private records?",
   },
   {
     question:
-      "Can a regulated institution run Bitcoin behind its own walls without a custodial vendor?",
+      "Can an institution run its own node and choose who holds the keys?",
     answer:
-      "Yes, that is Bitcoin Quay's goal. Quay gives institutions open-source governance controls around an upstream BLVM Bitcoin full node so they can verify approvals, keep an append-only audit trail, and restrict outside connections on their own hardware—while keeping private key custody separate outside Quay.",
+      "Yes. The institution can run Quay alongside a BLVM full node on its own hardware. The institution chooses a separate system for custody. Quay’s approval process operates without member private keys.",
   },
   {
     question:
-      "Does using a Bitcoin Quay industry profile certify an institution for SOC, NCUA, HIPAA, FedRAMP, or CMMC?",
+      "Does an industry profile certify compliance?",
     answer:
-      "No. Bitcoin Quay publishes control design and auditor crosswalk criteria only. Software cannot certify an organization; formal examination or certification always happens between an institution and its independent regulator or auditor.",
+      "No. A profile maps controls to criteria an independent auditor or regulator can assess. The institution still goes through its own review, including any applicable checks under PCI DSS or the NACHA Operating Rules.",
   },
   {
     question:
-      "How does Bitcoin Quay protect member, patient, student, or citizen data?",
+      "How do profiles protect sensitive records?",
     answer:
-      "By keeping sensitive personal data out of the compliance ledger completely. Quay profiles enforce data-masking flags and refuse raw member payloads, payment card numbers (PAN), protected health information (PHI), and controlled unclassified information (CUI) inside Quay logs.",
+      "Profiles specify what to mask and what to exclude from the log. Examples include raw member records, payment card numbers, protected health information and controlled unclassified information.",
   },
   {
     question:
-      "Why are the nine sectors ordered from Credit Unions to US Military?",
+      "How did you choose the rollout order?",
     answer:
-      "Credit Unions and CDFIs sit at number one because live testers are ready now. The remaining eight sectors—Nonprofits, Education, Payments/MSB, Banking & Insurance, Healthcare, Energy & Utilities, Civil Government, and US Military—follow in order of increasing data sensitivity, multi-agency oversight, and critical-infrastructure requirements.",
+      "After the first profile, we ranked sectors by the sensitivity of their data, the number of agencies involved and the rules for critical infrastructure. Civil government and the US military are longer-term plans.",
   },
 ] as const;
 
 export const PROJECT_FAQS: readonly FaqItem[] = [
   {
-    question: "Why should high-compliance Bitcoin software be open source?",
+    question: "Why publish the code for institutional controls?",
     answer:
-      "Closed-source compliance tools force risk officers and examiners to trust a vendor's claims without checking the code. Open-source controls let any engineer, board member, or auditor read the exact Rust logic, run the tests, and verify that dual control and allowlists cannot be silently bypassed.",
+      "A reviewer can inspect how Quay checks a request and run a test that tries to bypass the rule. For example, the person proposing a change should be unable to approve it.",
   },
   {
     question:
       "How does Bitcoin Quay relate to Bitcoin Decoded and The Bitcoin Commons?",
     answer:
-      "Bitcoin Quay is an independent compliance fork of the BTCDecoded/blvm full node maintained by The Bitcoin Commons. Quay keeps upstream consensus and node code untouched, merges upstream release tags, adds a separate compliance crate under quay/, and never pushes fork changes back to BTCDecoded remotes.",
+      "The Bitcoin Quay repository is a fork of BTCDecoded/blvm, maintained upstream by The Bitcoin Commons. Quay tracks BLVM releases, keeps the consensus code intact and adds a separate compliance crate under quay/.",
   },
   {
     question: "How can developers or compliance reviewers contribute right now?",
     answer:
-      "During Pre-Alpha, active repository collaboration is invite-only while live credit union testers harden the first profile. Contributors can email to request a Pre-Alpha invite, and the full project opens publicly under the MIT license upon Alpha release.",
+      "Clone https://github.com/Bitcoin-Quay/Bitcoin_Quay and read CONTRIBUTING.md. Start with the documentation or run `cargo test --manifest-path quay/Cargo.toml`. Open pull requests against main.",
   },
   {
     question: "Where should security vulnerabilities be reported?",
     answer:
-      "Report bugs in Quay-authored code (quay/ or website/) privately to Bitcoin Quay maintainers via GitHub private vulnerability reporting or our public contact email. Consensus, P2P, or node vulnerabilities in upstream BLVM should be reported directly to Bitcoin Commons Security.",
+      "Report vulnerabilities in quay/, mint/ or website/ privately through GitHub’s vulnerability reporting feature or by email to the Quay team. Send upstream BLVM node, consensus or peer-to-peer issues directly to Bitcoin Commons Security.",
   },
 ] as const;
 
 export const BREAKDOWN_FAQS: readonly FaqItem[] = [
   {
-    question: "What is the difference between the Node, Profiles, and SDK layers?",
+    question: "What does each layer do?",
     answer:
-      "The Node layer pairs the upstream BLVM full node with the shared Quay compliance kernel (dual control, append-only evidence, allowlists, and hard refusals). Profiles are plain TOML files that swap in each industry's approved connectors and auditor crosswalk criteria. SDK apps are optional human workflows—such as consoles or exam-packet exporters—that only talk through the kernel's allowlist.",
+      "BLVM checks transactions. Quay runs alongside it and enforces approval rules. Profiles set industry-specific requirements. Developers use the SDK to build apps that work within those rules.",
   },
   {
     question: "How does maker/checker dual control work in Bitcoin Quay?",
     answer:
-      "A Maker or Compliance role creates a structured intent for a sensitive change, and a separate Checker approves or rejects it. The Quay kernel enforces in code that the maker of an intent can never decide their own request, while Viewer and Examiner roles stay strictly read-only.",
+      "A Maker or Compliance officer submits a request. A separate Checker approves or rejects it. Viewers and examiners can only read the records.",
   },
   {
     question: "What happens if an app tries to connect to an unapproved vendor?",
     answer:
-      "The kernel refuses it automatically. Every external integration must name a connector explicitly listed on the active industry profile's allowlist, blocking shadow or ad-hoc connections before they run.",
+      "Quay checks the active profile and blocks the connection if the vendor’s connector is missing from the approved list.",
   },
   {
     question:
-      "Why does Bitcoin Quay refuse key custody, freeform sends, PAN storage, and ACH files?",
+      "Why keep custody and payment processing separate?",
     answer:
-      "Refusing those surfaces by design keeps the compliance layer small, testable, and free of high-risk custodial or cardholder-data scope. Private keys, core banking, card processing, and ACH origination stay in dedicated institutional systems while Quay tracks governance intents and vendor decision IDs.",
+      "Institutions use separate systems for custody and payment processing. They assess card processing against PCI DSS and ACH processing against the NACHA Operating Rules where applicable. Quay needs the approval record and the vendor’s decision ID to document a change.",
   },
   {
     question: "How do examiners or auditors review Bitcoin Quay evidence?",
     answer:
-      "Examiners receive a read-only export of the append-only JSON evidence log containing each actor, action, timestamp, and external vendor decision ID. Because profiles reject attestation = true at load time, crosswalk criteria serve strictly as testable design maps for independent review.",
+      "Examiners can export a read-only JSON log showing who acted, what they did, when they did it and any linked vendor decision ID. The crosswalks show which criteria an auditor can test against those records.",
   },
 ] as const;
 
 export const ECOSYSTEM_FAQS: readonly FaqItem[] = [
   {
     question:
-      "Is an ecosystem listing on bitcoinquay.com the same as approving a connector in my profile?",
+      "How do we approve a connection?",
     answer:
-      "No. The website directory is discovery only. Authorizing `core-query`, `sanctions-vendor`, or any other connector still requires a dual-controlled integration intent on your active TOML profile allowlist. A Galoy card on the site does not enroll Galoy by itself.",
+      "The active profile must list the connection. One person requests it and a second person reviews the request.",
   },
   {
-    question: "Does Bitcoin Quay ship Galoy's closed banking core in this repository?",
+    question: "Does the Quay repository include Galoy’s banking software?",
     answer:
-      "No. This MIT repository ships Quay governance (`quay/`), the lab enclosed mint (`mint/`), and public contracts such as core-query totals JSON under mint/fixtures/core-query/. Galoy's proprietary core is not vendored here. Galoy is named as a preferred producer of the totals report for the information-sharing beachhead.",
-  },
-  {
-    question:
-      "What does the Galoy / core-query beachhead actually share today?",
-    answer:
-      "Read-only aggregates only: a `CoreTotals` JSON file with four fields (unit, member_liabilities_minor, net_settled_minor, closed_minor) — no member identifiers — plus vendor decision ids recorded when Maker and Checker approve a `core-query` integration intent. It is not a payment rail, not Lightning quotes, and not ACH.",
+      "No. The repository includes the report format and sample files. Galoy supplies its own banking software.",
   },
   {
     question:
-      "Can a credit union that does not run Galoy still use the same core-query schema?",
+      "What information does Galoy share?",
     answer:
-      "Yes. The file format is vendor-agnostic. A credit union on another core exports the same four fields, or uses a Galoy lab tenant clearly labeled not the system of record. `mint-auditor --core-totals` compares net_settled_minor and closed_minor to mint books when the enclosed mint profile is in use.",
+      "The report gives the unit of account and three totals covering member liabilities, net settlement and closed amounts. It excludes member identifiers. Quay records the vendor’s decision ID separately when staff approve the connection.",
+  },
+  {
+    question:
+      "Can another banking system provide the same report?",
+    answer:
+      "Yes. Any core banking system can export the same four fields. The mint auditor compares the settlement and closing totals with the mint’s books.",
   },
 ] as const;
 
 export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   {
     slug: "dual-control",
-    term: "Dual Control (Maker / Checker)",
+    term: "Dual control (Maker / Checker)",
     definition:
-      "A two-person rule enforced in code: one authorized person proposes a sensitive change (Maker) and a different person approves or rejects it (Checker). Nobody can approve their own request.",
+      "One person proposes a change (Maker) and another approves or rejects it (Checker). The software blocks self-approval.",
   },
   {
     slug: "append-only-evidence-log",
-    term: "Append-Only Evidence Log",
+    term: "Append-only evidence log",
     definition:
-      "An uneditable timeline where every proposal and decision adds a new record showing who acted, what happened, when it occurred, and any linked external vendor decision ID.",
+      "A history that grows by adding records. A new decision leaves the original request intact.",
   },
   {
     slug: "integration-allowlist",
-    term: "Integration Allowlist",
+    term: "Integration allowlist",
     definition:
-      "A short, explicit list of approved external systems declared in an industry profile. Any connector not on that list is refused automatically.",
+      "The list of outside connections a profile permits. Quay blocks connections missing from the list.",
   },
   {
     slug: "industry-profile-pack",
-    term: "Industry Profile Pack",
+    term: "Industry profile",
     definition:
-      "A plain-text TOML configuration file that adapts the shared Quay kernel to a specific regulated sector by naming its allowed connectors, masking settings, and crosswalk criteria.",
+      "A text file in TOML format that sets the allowed connections, masking rules and audit criteria for a sector.",
   },
   {
     slug: "regulatory-control-crosswalk",
-    term: "Regulatory Control Crosswalk",
+    term: "Regulatory control crosswalk",
     definition:
-      "A written map showing how technical controls correspond to criteria auditors already test (such as NCUA, SOC 2, HIPAA, or CMMC). It describes control design and is never a certification.",
+      "A map linking each control to a requirement an auditor can test. For example, an approval log can show whether two people reviewed a change.",
   },
   {
     slug: "hard-safety-refusal",
-    term: "Hard Safety Refusal",
+    term: "Hard safety refusal",
     definition:
-      "A built-in boundary where the software explicitly rejects out-of-scope operations—including key custody, freeform wallet sends, payment card numbers (PAN), ACH file generation, and raw personal data payloads.",
+      "An operation the software blocks by design, such as storing a payment card number.",
   },
 ] as const;
 

@@ -212,9 +212,40 @@ pub struct AlphaConfig {
     /// it until a later activation.
     #[serde(default)]
     pub pqsb_tool: Option<PathBuf>,
+    /// Runtime lock for the Rootstock rBTC beachhead. The door stays
+    /// inactive in this release even when every lock is set.
+    #[serde(default)]
+    pub rootstock: bool,
+    /// Runtime lock for the Ethereum WBTC beachhead. The door stays
+    /// inactive in this release even when every lock is set.
+    #[serde(default)]
+    pub wbtc_eth: bool,
+}
+
+struct ReservedUnitRuntime {
+    runtime: bool,
+    door: &'static str,
 }
 
 impl MintdConfig {
+    fn reserved_unit_runtime_label(&self, unit: &Unit) -> Option<ReservedUnitRuntime> {
+        match unit.as_str() {
+            quay::UNIT_USD => Some(ReservedUnitRuntime {
+                runtime: self.alpha.stable_channels,
+                door: "the Stable Channels alpha door",
+            }),
+            quay::UNIT_RBTC => Some(ReservedUnitRuntime {
+                runtime: self.alpha.rootstock,
+                door: "the Rootstock alpha door",
+            }),
+            quay::UNIT_WBTC => Some(ReservedUnitRuntime {
+                runtime: self.alpha.wbtc_eth,
+                door: "the Ethereum WBTC alpha door",
+            }),
+            _ => None,
+        }
+    }
+
     pub fn from_toml_str(text: &str) -> Result<Self, ConfigError> {
         let config: Self =
             toml::from_str(text).map_err(|err| ConfigError::Parse(err.to_string()))?;
@@ -286,6 +317,22 @@ impl MintdConfig {
         if !self.desks.iter().any(|desk| desk.treasury) {
             return Err(invalid("one desk must be marked treasury = true"));
         }
+        for (label, hash) in [
+            (
+                "admin_token_sha256",
+                self.enclosure.admin_token_sha256.as_str(),
+            ),
+            (
+                "auditor_token_sha256",
+                self.enclosure.auditor_token_sha256.as_str(),
+            ),
+        ] {
+            if !token_hashes.insert(hash) {
+                return Err(ConfigError::Invalid(format!(
+                    "enclosure.{label} must differ from every desk token and from the other enclosure token hash"
+                )));
+            }
+        }
 
         if self.mint.units.is_empty() {
             return Err(invalid("mint.units is empty"));
@@ -295,9 +342,12 @@ impl MintdConfig {
             if !units.insert(unit.as_str()) {
                 return Err(ConfigError::Invalid(format!("unit `{unit}` appears twice")));
             }
-            if unit.is_alpha_reserved() && !self.alpha.stable_channels {
+            if let Some(label) = self.reserved_unit_runtime_label(unit)
+                && !label.runtime
+            {
                 return Err(ConfigError::Invalid(format!(
-                    "unit `{unit}` is reserved for the Stable Channels alpha door"
+                    "unit `{unit}` is reserved for {door}",
+                    door = label.door
                 )));
             }
         }
@@ -645,6 +695,16 @@ backend = "fake"
             .replace("units = [\"sat\"]", "units = [\"sat\", \"usd\"]");
         let err = MintdConfig::from_toml_str(&usd).expect_err("usd");
         assert!(err.to_string().contains("Stable Channels"), "{err}");
+
+        let rbtc = base("regtest", REGTEST_BACKENDS)
+            .replace("units = [\"sat\"]", "units = [\"sat\", \"rbtc\"]");
+        let err = MintdConfig::from_toml_str(&rbtc).expect_err("rbtc");
+        assert!(err.to_string().contains("Rootstock"), "{err}");
+
+        let wbtc = base("regtest", REGTEST_BACKENDS)
+            .replace("units = [\"sat\"]", "units = [\"sat\", \"wbtc\"]");
+        let err = MintdConfig::from_toml_str(&wbtc).expect_err("wbtc");
+        assert!(err.to_string().contains("Ethereum WBTC"), "{err}");
     }
 
     #[test]

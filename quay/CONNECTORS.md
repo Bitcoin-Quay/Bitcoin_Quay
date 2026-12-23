@@ -55,7 +55,7 @@ Core conversion is out of scope for this beachhead. Ecosystem listings for Galoy
 
 Members who already have a self-custodial Lightning wallet can settle with a credit union **without depositing that wallet into the mint**. The mint still holds notes only at institutional desks. Member balances stay in core banking. Every Lightning movement still carries a core operation id.
 
-This lane is a **catalog**. ZEUS is the first reserved name. Many more Lightning wallets enroll the same way: another kebab-case connector, dual-controlled as an integration, kept off the Cashu API. Settlement is BOLT11 at the mint Lightning door, so the credit union member app does not change per wallet. Altcoin wallets are a later lane and are not named here.
+This lane is a **catalog**. ZEUS is the first reserved name. Many more Lightning wallets enroll the same way: another kebab-case connector, dual-controlled as an integration, kept off the Cashu API. Settlement is BOLT11 at the mint Lightning door, so the credit union member app does not change per wallet.
 
 ### Member surface
 
@@ -118,6 +118,8 @@ Source wallet ids (`zeus-ln`, …) stay separate from settlement ids. The member
 |-----------|-------|------|------|
 | `liquid-beachhead` | `liquid` | `lbtc` | Read-only door — must not credit `sat` |
 | `ark-beachhead` | `ark` | `vtxo` | Read-only door — must not credit `sat` |
+| `rootstock-beachhead` | `rootstock` | `rbtc` | Read-only door — Rootstock PowPeg hybrid federation; must not credit `sat` |
+| `wbtc-eth-beachhead` | `wbtc-eth` | `wbtc` | Read-only door — Ethereum WBTC (BitGo + BiT Global custodial); must not credit `sat` |
 
 ### Future vaults (`FUTURE_VAULTS`)
 
@@ -149,7 +151,7 @@ Credit unions can later enroll **one** reserved name from this catalog through a
 | `waystone-watch` | [Waystone](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789) |
 | `hashstone-watch` | [Hashstone](https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835) |
 
-**Hashed-address hygiene** is not a connector. Unused P2WPKH and P2TR till and vault outputs hide the public key until spend. That is available on today's Bitcoin and belongs in examiner criteria; it does not replace a post-quantum signature.
+**Hashed-address hygiene** is not a connector. Unused P2WPKH and P2WSH till and vault outputs hide the public key until spend. Taproot (P2TR) outputs do not: the output key is on chain from the start. Hashed outputs are available on today's Bitcoin and belong in examiner criteria; they do not replace a post-quantum signature.
 
 `zeus-ln` is **not** a replacement for `ldk-lightning`. ZEUS is one member wallet. `ldk-lightning` is the mint's own Lightning node.
 
@@ -161,7 +163,7 @@ Credit unions can later enroll **one** reserved name from this catalog through a
 - Freeform send, NWC/LNDHub attached to mint LDK, or mainnet mint
 - Key custody in `quay/` or `website/`
 - PAN storage or ACH file generation
-- Altcoin / non-Bitcoin wallets (later lane, not specified here)
+- Altcoin / non-Bitcoin wallets
 
 ### Activation
 
@@ -176,7 +178,7 @@ Until a production sidecar ships on a deployed profile, operators should treat `
 
 ## Future vaults
 
-Reserve can sit in a one-time hash-based lock as well as in BitVault B-SSL or a miniscript descriptor. That lane is a **catalog**. Espresso PQSB is the first reserved vault name in [`PQ_VAULTS`](#post-quantum-selector-pq_vaults-and-pq_watches). `pqb-vault` and `qsb-vault` are reserved catalog names with no mint gate in this tree yet. It is not a member wallet, not a Lightning door, and not a mining-harbor submission path.
+Reserve can sit in a one-time hash-based lock as well as in BitVault B-SSL or a miniscript descriptor. That lane is a **catalog**. Espresso PQSB is the first reserved vault name in [`PQ_VAULTS`](#post-quantum-selector-pq_vaults-and-pq_watches). `pqb-vault` and `qsb-vault` are reserved catalog names with no mint gate in this tree yet. The vault lane is not a member wallet, not a Lightning door, and not a mining-harbor submission path.
 
 ### Attachment
 
@@ -231,7 +233,7 @@ Desk treasury moves already land in the **node mempool**. Confirmed watchers sti
 | Connector | Product | Attach at |
 |-----------|---------|-----------|
 | `mempool-space` | Self-hosted Mempool (intelligence) | Watch-only REST on loopback or a private network. No till, vault, or mining scripts. |
-| `anti-fraud-circle` | [Anti-Fraud Circle](https://github.com/gilrobertsiii/anti-fraud-circle) | Consumes the intelligence mempool. Further tasks append to `INTELLIGENCE_TASKS`. |
+| `anti-fraud-circle` | [Anti-Fraud Circle](https://github.com/Bitcoin-Quay/anti-fraud-circle) | Consumes the intelligence mempool. Further tasks append to `INTELLIGENCE_TASKS`. |
 
 Public `https://mempool.space` is **not** this connector. Querying it with watch-only addresses would send them off-premises.
 

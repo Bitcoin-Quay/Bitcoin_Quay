@@ -140,7 +140,6 @@ export type SiteDictionary = {
       kicker: string;
       heading: string;
       paragraphs: readonly string[];
-      peekAhead: string;
     };
     sneakPeek: {
       kicker: string;
@@ -230,9 +229,9 @@ export type SiteDictionary = {
     labelQuayFit: string;
     statusLabels: Record<EcosystemListingStatus, string>;
     breadcrumbCurrent: string;
-    emptyState: string;
     faqHeading: string;
     faqIntro: string;
+    listingsEnglishOnly?: string;
   };
   breakdownPage: {
     kicker: string;
@@ -333,7 +332,6 @@ export type SiteDictionary = {
   glossaryTerms: readonly GlossaryTerm[];
   mailto: {
     cuUpdates: { subject: string; body: string };
-    contributeInvite: { subject: string; body: string };
     general: { subject: string; body: string };
   };
   ogCard: {

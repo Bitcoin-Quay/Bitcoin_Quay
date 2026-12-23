@@ -15,12 +15,35 @@ pub const ALPHA_PQSB: &str = "pqsb";
 pub const ALPHA_LIQUID: &str = "liquid";
 /// Ark read-only beachhead. VTXOs are not `sat`.
 pub const ALPHA_ARK: &str = "ark";
-pub const KNOWN_ALPHA_FEATURES: &[&str] =
-    &[ALPHA_STABLE_CHANNELS, ALPHA_PQSB, ALPHA_LIQUID, ALPHA_ARK];
+/// Rootstock rBTC read-only beachhead. rBTC is not `sat`.
+pub const ALPHA_ROOTSTOCK: &str = "rootstock";
+/// Ethereum WBTC read-only beachhead. WBTC is not `sat`.
+pub const ALPHA_WBTC_ETH: &str = "wbtc-eth";
+pub const KNOWN_ALPHA_FEATURES: &[&str] = &[
+    ALPHA_STABLE_CHANNELS,
+    ALPHA_PQSB,
+    ALPHA_LIQUID,
+    ALPHA_ARK,
+    ALPHA_ROOTSTOCK,
+    ALPHA_WBTC_ETH,
+];
 /// Reserved for the Stable Channels door until a dollar rail is activated.
 pub const UNIT_USD: &str = "usd";
 pub const UNIT_LBTC: &str = "lbtc";
 pub const UNIT_VTXO: &str = "vtxo";
+pub const UNIT_RBTC: &str = "rbtc";
+pub const UNIT_WBTC: &str = "wbtc";
+
+fn reserved_unit_alpha(unit: &str) -> Option<&'static str> {
+    match unit {
+        UNIT_USD => Some(ALPHA_STABLE_CHANNELS),
+        UNIT_LBTC => Some(ALPHA_LIQUID),
+        UNIT_VTXO => Some(ALPHA_ARK),
+        UNIT_RBTC => Some(ALPHA_ROOTSTOCK),
+        UNIT_WBTC => Some(ALPHA_WBTC_ETH),
+        _ => None,
+    }
+}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CrosswalkEntry {
@@ -132,34 +155,11 @@ impl Profile {
                     "unit `{unit}` must be 2 to 8 lowercase letters"
                 )));
             }
-            if unit == UNIT_USD
-                && !file
-                    .alpha_features
-                    .iter()
-                    .any(|feature| feature == ALPHA_STABLE_CHANNELS)
+            if let Some(feature) = reserved_unit_alpha(unit)
+                && !file.alpha_features.iter().any(|listed| listed == feature)
             {
                 return Err(QuayError::Profile(format!(
-                    "unit `{UNIT_USD}` is reserved for the `{ALPHA_STABLE_CHANNELS}` alpha feature"
-                )));
-            }
-            if unit == UNIT_LBTC
-                && !file
-                    .alpha_features
-                    .iter()
-                    .any(|feature| feature == ALPHA_LIQUID)
-            {
-                return Err(QuayError::Profile(format!(
-                    "unit `{UNIT_LBTC}` is reserved for the `{ALPHA_LIQUID}` alpha feature"
-                )));
-            }
-            if unit == UNIT_VTXO
-                && !file
-                    .alpha_features
-                    .iter()
-                    .any(|feature| feature == ALPHA_ARK)
-            {
-                return Err(QuayError::Profile(format!(
-                    "unit `{UNIT_VTXO}` is reserved for the `{ALPHA_ARK}` alpha feature"
+                    "unit `{unit}` is reserved for the `{feature}` alpha feature"
                 )));
             }
         }

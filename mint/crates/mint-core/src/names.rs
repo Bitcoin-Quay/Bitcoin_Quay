@@ -72,9 +72,12 @@ impl Unit {
         Self("sat".to_string())
     }
 
-    /// `usd` is reserved for the Stable Channels alpha door.
+    /// Units that have no payment backend and must not count as `sat` backing.
     pub fn is_alpha_reserved(&self) -> bool {
-        self.0 == quay::UNIT_USD
+        matches!(
+            self.0.as_str(),
+            quay::UNIT_USD | quay::UNIT_RBTC | quay::UNIT_WBTC
+        )
     }
 }
 
@@ -119,6 +122,9 @@ mod tests {
         );
         assert!("sat".parse::<Unit>().is_ok());
         assert!("usd".parse::<Unit>().expect("usd").is_alpha_reserved());
+        assert!("rbtc".parse::<Unit>().expect("rbtc").is_alpha_reserved());
+        assert!("wbtc".parse::<Unit>().expect("wbtc").is_alpha_reserved());
+        assert!(!"sat".parse::<Unit>().expect("sat").is_alpha_reserved());
         assert!("SAT".parse::<Unit>().is_err());
     }
 }

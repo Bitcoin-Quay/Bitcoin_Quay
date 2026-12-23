@@ -211,9 +211,9 @@ impl Gatekeeper {
     }
 
     fn check_unit(&self, unit: &str) -> Result<(), Refusal> {
-        if unit == quay::UNIT_USD {
+        if let Some(feature) = inactive_alpha_unit(unit) {
             return Err(Refusal::AlphaInactive {
-                feature: quay::ALPHA_STABLE_CHANNELS.to_string(),
+                feature: feature.to_string(),
                 unit: unit.to_string(),
             });
         }
@@ -465,6 +465,7 @@ impl Gatekeeper {
         amount: Option<u64>,
     ) -> Result<QuoteAdmission, Refusal> {
         self.check_unit(unit)?;
+        self.check_not_halted(unit)?;
         self.check_unused(operation_id)?;
         let ledger = self.ledger()?;
         match method {
@@ -517,6 +518,7 @@ impl Gatekeeper {
     /// A desk asks the mint to pay out a melt quote.
     pub fn admit_melt(&self, desk: &DeskConfig, quote_id: &str) -> Result<Binding, Refusal> {
         let mut binding = self.owned_open_binding(desk, quote_id, BindingDirection::Out)?;
+        self.check_not_halted(&binding.unit)?;
         let ledger = self.ledger()?;
         if let Some(intent_id) = binding.movement_intent.as_deref() {
             mint_core::controls::approved_movement(&ledger, intent_id, ActionKind::TillSweep)
@@ -599,6 +601,15 @@ impl Gatekeeper {
             }
         }
         spent
+    }
+}
+
+fn inactive_alpha_unit(unit: &str) -> Option<&'static str> {
+    match unit {
+        quay::UNIT_USD => Some(quay::ALPHA_STABLE_CHANNELS),
+        quay::UNIT_RBTC => Some(quay::ALPHA_ROOTSTOCK),
+        quay::UNIT_WBTC => Some(quay::ALPHA_WBTC_ETH),
+        _ => None,
     }
 }
 
