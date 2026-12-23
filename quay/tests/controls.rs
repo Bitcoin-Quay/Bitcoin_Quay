@@ -311,12 +311,18 @@ fn soc_crosswalk_loads_without_an_attestation() {
     let profile = Profile::load(profile_path("soc-crosswalk")).expect("soc profile");
     assert_eq!(profile.name, "soc-crosswalk");
     assert!(profile.mask_member_data);
-    assert_eq!(profile.crosswalk.len(), 5);
+    assert_eq!(profile.crosswalk.len(), 6);
     assert!(
         profile
             .crosswalk
             .iter()
             .any(|entry| entry.control == "dual-control")
+    );
+    assert!(
+        profile
+            .crosswalk
+            .iter()
+            .any(|entry| entry.control == "hashed-address-hygiene")
     );
 
     let claimed = r#"
