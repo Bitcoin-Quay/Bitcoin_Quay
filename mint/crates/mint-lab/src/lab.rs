@@ -452,12 +452,12 @@ backend = "fake"
                     .split_whitespace()
                     .find_map(|token| token.strip_prefix("quote=").map(str::to_string))
             });
-            if let Some(recorded) = recorded_quote {
-                if recorded != quote {
-                    return Err(format!(
-                        "quote `{quote}` does not match inbound evidence for operation `{operation_ref}` (recorded `{recorded}`)"
-                    ));
-                }
+            if let Some(recorded) = recorded_quote
+                && recorded != quote
+            {
+                return Err(format!(
+                    "quote `{quote}` does not match inbound evidence for operation `{operation_ref}` (recorded `{recorded}`)"
+                ));
             }
         }
         Ok(())
