@@ -62,14 +62,10 @@ export const fiDictionary: SiteDictionary = {
       "description": "Bitcoin Quay auttaa luottoliittoja ja CDFI:itä ylläpitämään omaa Bitcoin-solmuaan ja kirjaamaan, kuka hyväksyi jokaisen muutoksen. Se on avoimen lähdekoodin ja rakennettu Bitcoin Commons BLVM -solmuun.",
       "keywords": [
         "Bitcoin Quay",
-        "suvereeni Bitcoin-yhteensopivuus",
-        "avoimen lähdekoodin Bitcoin-hallinta",
-        "Bitcoin institutionaalisten seinien takana",
-        "BLVM-yhteensopivuushaarukka",
-        "Bitcoin Commons -haarukka",
         "luottoyhtiön Bitcoin-solmu",
-        "CDFI Bitcoin -infrastruktuuri",
-        "kaksoisohjauksen Bitcoin-hyväksynnät"
+        "Bitcoin-solmu CDFI-laitoksille",
+        "kahden hengen hyväksyntä",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -209,7 +205,7 @@ export const fiDictionary: SiteDictionary = {
       "kicker": "Kuinka Quay toimii",
       "heading": "Jaettu valvonta, eri säännöt sektoreittain",
       "intro": "Luottoliitto ja sairaala voivat molemmat vaatia kaksi henkilöä hyväksymään muutoksen. He työskentelevät eri tietueiden kanssa, joten he tarvitsevat eri säännöt sille, mikä pysyy yksityisenä ja mitkä järjestelmät voivat muodostaa yhteyden.",
-      "orderNote": "Luottoyhtiöiden osalta aloitamme NCUA-koeohjeista, FFIEC IT Handbookista ja SOC 1- ja SOC 2 -raportoinneista. Muilla aloilla on erilaisia ​​vaatimuksia, alkaen HIPAA:sta ja FERPA:sta yksityisyyden osalta FedRAMP:iin ja CMMC:hen tietoturvaan. Maksujen osalta PCI DSS kattaa korttitiedot ja NACHA-toimintasäännöt säätelevät ACH-siirtoja.",
+      "orderNote": "Osuuspankkien kohdalla aloitamme NCUA:n tarkastusohjeista, FFIEC:n IT-käsikirjasta sekä SOC 1- ja SOC 2 -raportoinnista. Muilla toimialoilla on omat sääntönsä, jotka on lueteltu Toimialat-sivulla.",
       "layers": [
         {
           "name": "1. Solmu ja säätimet",
@@ -412,7 +408,7 @@ export const fiDictionary: SiteDictionary = {
     "contributorCardBody": "Avaa vetopyynnöt julkisessa MIT-tietovarastossa tai sähköpostissa, jos haluat keskustella ohjaus-suunnittelun muutoksesta ennen aloittamista.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Tiedotukset ja yleiset kysymykset",
-    "generalCardBody": "Kysymyksiä avoimen lähdekoodin etenemissuunnitelmastamme, alan ylityksiä tai haarukkakäytännöistämme.",
+    "generalCardBody": "Kysymyksiä tiekartasta, toimialojen viitekehyksistä tai siitä, miten Quay seuraa upstream-BLVM:ää.",
     "generalCardCta": "Lähetä joukkueelle sähköpostia",
     "breadcrumbCurrent": "Ota yhteyttä"
   },
@@ -563,7 +559,7 @@ export const fiDictionary: SiteDictionary = {
       "whyBehindTheWall": "Sairaalat tarvitsevat tavan tarkastella laskutusyhteyksiä laittamatta potilastietoja muutoslokiin.",
       "controlThemes": [
         "Suojatut terveystiedot eivät sisälly Quayn kirjanpitoon ja lokeihin",
-        "Vain sallitut laskutus- ja selvityskeskuksen liittimet",
+        "Vain hyväksytyt laskutus- ja selvitysliitännät",
         "Vain luku -muotoinen vaatimustenmukaisuusvienti sisäisille ja ulkoisille tarkastajille"
       ],
       "targetFrameworks": [
@@ -664,12 +660,12 @@ export const fiDictionary: SiteDictionary = {
       "whyItMatters": "Pyynnöstä ja päätöksestä käy ilmi, osallistuiko kaksi eri henkilöä."
     },
     {
-      "name": "Liitä vain todisteloki",
+      "name": "Liitä vain loki",
       "whatItDoes": "Jokainen pyyntö ja päätös lisää tietueen, jossa on henkilö, toiminta, aika ja mahdollinen toimittajan päätöstunnus.",
       "whyItMatters": "Arvostelijat voivat rekonstruoida muutoksen tapahtumisjärjestyksessä."
     },
     {
-      "name": "Integroinnin sallittu luettelo",
+      "name": "Hyväksytyt liitännät",
       "whatItDoes": "Ulkoisten yhteyksien on vastattava aktiivisessa toimialaprofiilissa nimenomaisesti nimettyä liitintä. Tuntemattomat liittimet hylätään automaattisesti.",
       "whyItMatters": "Arvioijat voivat verrata toimittajayhteyttä laitoksen hyväksymään luetteloon."
     },
@@ -695,7 +691,7 @@ export const fiDictionary: SiteDictionary = {
     },
     {
       "item": "PAN (maksukortin numero) tallennus",
-      "reason": "Quay hylkää maksukorttien numerot pitääkseen ne poissa todisteiden lokista."
+      "reason": "Quay hylkää maksukorttien numerot, jotta ne eivät päädy lokiin."
     },
     {
       "item": "ACH-tiedoston luominen",
@@ -828,12 +824,12 @@ export const fiDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Liitä vain todisteloki",
+      "term": "Liitä vain loki",
       "definition": "Historia, joka kasvaa lisäämällä tietueita. Uusi päätös jättää alkuperäisen pyynnön ennalleen."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Integroinnin sallittu luettelo",
+      "term": "Hyväksytyt liitännät",
       "definition": "Lista ulkopuolisista yhteyksistä profiilin sallii. Quay estää luettelosta puuttuvat yhteydet."
     },
     {
@@ -848,7 +844,7 @@ export const fiDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Kova turvallisuuskielto",
+      "term": "Estetty toiminto",
       "definition": "Ohjelmiston suunnittelema estää toiminto, kuten maksukortin numeron tallentaminen."
     }
   ],
@@ -866,8 +862,8 @@ export const fiDictionary: SiteDictionary = {
     "badge": "MIT · RAKENNETTU BLVM:lle",
     "headline": "Tarkista Bitcoin-tapahtumat itse.",
     "subheadline": "Avoimen lähdekoodin työkalut Bitcoin-solmun käyttämiseen ja muutosten dokumentointiin, alkaen luotto-osista ja CDFI:stä.",
-    "nonCertShort": "Vain ohjaussuunnittelu (ei sertifikaatti)",
-    "footerLeft": "Bitcoin Quay · Vain ohjaussuunnittelu (ei sertifikaatti)",
+    "nonCertShort": "Ei sertifiointi",
+    "footerLeft": "Bitcoin Quay · Ei sertifiointi",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -881,9 +877,9 @@ export const fiDictionary: SiteDictionary = {
     "doNotCiteHeading": "Älä lainaa nimellä",
     "doNotCiteItems": [
       "SOC-, PCI-, NACHA-, HIPAA-, FERPA-, FedRAMP- tai CMMC-sertifiointi",
-      "Säilytyslompakko, avainten säilytys tai vapaamuotoinen lähetystuote",
-      "Tuote, joka tallentaa PAN-tiedostoja tai luo ACH-tiedostoja",
-      "Ekosysteemihakemistoluettelo valtuutettuna profiililiittimenä tai jaettu ISO/SOC-todistus nimetyn toimittajan kanssa"
+      "Säilyttävä lompakko, avainsäilö tai lompakko, joka lähettää mihin tahansa osoitteeseen",
+      "Tuote, joka tallentaa korttinumeroita tai luo ACH-tiedostoja",
+      "Ekosysteemin luettelomerkintä hyväksyttynä liitäntänä tai listatun toimittajan kanssa jaettuna sertifiointina"
     ],
     "quayLexiconLine": "Laituri (/kiː/, lausutaan \"avain\") on maihinnousu veden varrella. Bitcoin Quay auttaa instituutioita pyörittämään omia Bitcoin-solmujaan."
   },
@@ -892,10 +888,10 @@ export const fiDictionary: SiteDictionary = {
       "Bitcoin-täyden solmun käyttäminen",
       "Rakennettu Bitcoin Commons BLVM -solmuun",
       "Luottoliitto ja CDFI Bitcoin-yhteensopivuuden valvonta",
-      "Kaksoisohjauksen valmistaja/tarkistajahallinta",
-      "Liitä vain vaatimustenmukaisuustodistuslokit",
-      "Integroinnin sallittujen luettelot",
-      "NCUA ja FFIEC kokeen todisteiden suunnittelu",
+      "Kahden hengen hyväksyntä",
+      "Vain lisäävät lokit",
+      "Hyväksytyt liitännät",
+      "NCUA- ja FFIEC-tarkastusaineisto",
       "SOC 1 ja SOC 2 ohjaavat ylitysteitä",
       "HIPAA-, FERPA-, NERC CIP-, FedRAMP- ja CMMC-ohjauskartoitus"
     ],

@@ -62,14 +62,10 @@ export const itDictionary: SiteDictionary = {
       "description": "Bitcoin Quay aiuta le cooperative di credito e i CDFI a gestire il proprio nodo Bitcoin e a registrare chi ha approvato ogni modifica. È open source e basato sul nodo BLVM di Bitcoin Commons.",
       "keywords": [
         "Bitcoin Quay",
-        "Conformità sovrana al Bitcoin",
-        "governance Bitcoin open source",
-        "Bitcoin dietro i muri istituzionali",
-        "Forcella di conformità BLVM",
-        "Forcella Bitcoin Commons",
         "Nodo Bitcoin della cooperativa di credito",
-        "Infrastruttura CDFI Bitcoin",
-        "approvazioni Bitcoin a doppio controllo"
+        "Nodo Bitcoin per CDFI",
+        "approvazione di due persone",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -209,7 +205,7 @@ export const itDictionary: SiteDictionary = {
       "kicker": "Come funziona Quay",
       "heading": "Controlli condivisi, regole diverse per settore",
       "intro": "Una cooperativa di credito e un ospedale possono entrambi richiedere a due persone di approvare una modifica. Lavorano con record diversi, quindi hanno bisogno di regole diverse per ciò che rimane privato e quali sistemi possono connettersi.",
-      "orderNote": "Per le cooperative di credito, stiamo iniziando con la guida agli esami NCUA, il manuale IT FFIEC e i report SOC 1 e SOC 2. Altri settori devono affrontare requisiti diversi, da HIPAA e FERPA per la privacy a FedRAMP e CMMC per la sicurezza. Per i pagamenti, PCI DSS copre i dati delle carte e le norme operative NACHA regolano i trasferimenti ACH.",
+      "orderNote": "Per le cooperative di credito partiamo dalle linee guida d’esame della NCUA, dal Manuale IT del FFIEC e dai report SOC 1 e SOC 2. Gli altri settori seguono regole proprie, elencate nella pagina Industrie.",
       "layers": [
         {
           "name": "1. Nodo e controlli",
@@ -412,7 +408,7 @@ export const itDictionary: SiteDictionary = {
     "contributorCardBody": "Apri le richieste pull nel repository pubblico del MIT o invia un'e-mail se desideri discutere una modifica alla progettazione del controllo prima di iniziare.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Briefing e domande generali",
-    "generalCardBody": "Domande sulla nostra roadmap open source, sui passaggi incrociati del settore o sulla politica della fork.",
+    "generalCardBody": "Domande sulla roadmap, sui quadri di riferimento di settore o su come Quay segue BLVM upstream.",
     "generalCardCta": "Invia un'e-mail alla squadra",
     "breadcrumbCurrent": "Contatto"
   },
@@ -563,7 +559,7 @@ export const itDictionary: SiteDictionary = {
       "whyBehindTheWall": "Gli ospedali necessitano di un modo per rivedere le connessioni di fatturazione senza inserire i dettagli del paziente nel registro delle modifiche.",
       "controlThemes": [
         "Informazioni sanitarie protette escluse dai registri e dai registri di Quay",
-        "Solo connettori di fatturazione e di compensazione consentiti",
+        "Solo collegamenti approvati con servizi di fatturazione e stanze di compensazione",
         "Esportazione della conformità in sola lettura per revisori interni ed esterni"
       ],
       "targetFrameworks": [
@@ -664,12 +660,12 @@ export const itDictionary: SiteDictionary = {
       "whyItMatters": "Dalla richiesta e dalla decisione risulta che hanno preso parte due persone diverse."
     },
     {
-      "name": "Log delle prove di sola aggiunta",
+      "name": "Log di sola aggiunta",
       "whatItDoes": "Ogni richiesta e decisione aggiunge un record con la persona, l'azione, l'ora e qualsiasi ID decisione del fornitore.",
       "whyItMatters": "I revisori possono ricostruire una modifica nell'ordine in cui è avvenuta."
     },
     {
-      "name": "Lista consentita per l'integrazione",
+      "name": "Collegamenti approvati",
       "whatItDoes": "Le connessioni esterne devono corrispondere a un connettore indicato esplicitamente nel profilo di settore attivo. I connettori sconosciuti vengono rifiutati automaticamente.",
       "whyItMatters": "I revisori possono confrontare una connessione con un fornitore con l'elenco approvato dall'istituto."
     },
@@ -695,7 +691,7 @@ export const itDictionary: SiteDictionary = {
     },
     {
       "item": "Memorizzazione PAN (numero carta di pagamento).",
-      "reason": "Quay rifiuta i numeri delle carte di pagamento per tenerli fuori dal registro delle prove."
+      "reason": "Quay rifiuta i numeri delle carte di pagamento per tenerli fuori dal log."
     },
     {
       "item": "Generazione di file ACH",
@@ -828,12 +824,12 @@ export const itDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Log delle prove di sola aggiunta",
+      "term": "Log di sola aggiunta",
       "definition": "Una storia che cresce aggiungendo record. Una nuova decisione lascia intatta la richiesta originaria."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Lista consentita per l'integrazione",
+      "term": "Collegamenti approvati",
       "definition": "L'elenco delle connessioni esterne consentite da un profilo. Quay blocca le connessioni mancanti nell'elenco."
     },
     {
@@ -848,7 +844,7 @@ export const itDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Duro rifiuto di sicurezza",
+      "term": "Operazione bloccata",
       "definition": "Un'operazione bloccata dal software in base alla progettazione, come la memorizzazione del numero di una carta di pagamento."
     }
   ],
@@ -866,8 +862,8 @@ export const itDictionary: SiteDictionary = {
     "badge": "MIT · COSTRUITO SU BLVM",
     "headline": "Verifica tu stesso le transazioni Bitcoin.",
     "subheadline": "Strumenti open source per gestire un nodo Bitcoin e documentare le modifiche, a partire dalle cooperative di credito e dai CDFI.",
-    "nonCertShort": "Solo progettazione del controllo (non una certificazione)",
-    "footerLeft": "Bitcoin Quay · Solo progettazione del controllo (non una certificazione)",
+    "nonCertShort": "Non è una certificazione",
+    "footerLeft": "Bitcoin Quay · Non è una certificazione",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -881,9 +877,9 @@ export const itDictionary: SiteDictionary = {
     "doNotCiteHeading": "Non citare come",
     "doNotCiteItems": [
       "Una certificazione SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP o CMMC",
-      "Un portafoglio di custodia, un archivio di chiavi o un prodotto di invio in formato libero",
-      "Un prodotto che memorizza PAN o genera file ACH",
-      "Un elenco di directory dell'ecosistema come connettore di profilo autorizzato o un'attestazione ISO/SOC condivisa con un fornitore indicato"
+      "Un wallet custodial, un archivio di chiavi o un wallet che invia a qualsiasi indirizzo",
+      "Un prodotto che memorizza numeri di carta o genera file ACH",
+      "Una scheda dell’ecosistema come collegamento approvato, o come certificazione condivisa con un fornitore elencato"
     ],
     "quayLexiconLine": "Quay (/kiː/, pronunciato “chiave”) è un approdo lungo l'acqua. Bitcoin Quay aiuta le istituzioni a gestire il proprio nodo Bitcoin."
   },
@@ -892,10 +888,10 @@ export const itDictionary: SiteDictionary = {
       "Esecuzione di un nodo completo Bitcoin",
       "Costruito sul nodo BLVM di Bitcoin Commons",
       "Controlli di conformità di Credit Union e CDFI Bitcoin",
-      "Governance maker/checker a doppio controllo",
-      "Log delle prove di conformità di sola aggiunta",
-      "Liste consentite di integrazione",
-      "Progettazione delle prove degli esami NCUA e FFIEC",
+      "Approvazione di due persone",
+      "Log di sola aggiunta",
+      "Collegamenti approvati",
+      "Documentazione d’esame NCUA e FFIEC",
       "SOC 1 e SOC 2 controllano le strisce pedonali",
       "Mappatura dei controlli HIPAA, FERPA, NERC CIP, FedRAMP e CMMC"
     ],

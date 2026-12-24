@@ -170,7 +170,7 @@ export const INDUSTRIES: IndustrySector[] = [
       "Hospitals need a way to review billing connections without putting patient details in the change log.",
     controlThemes: [
       "Protected health information excluded from Quay ledgers and logs",
-      "Allowlisted billing and clearinghouse connectors only",
+      "Approved billing and clearinghouse connections only",
       "Read-only compliance export for internal and external reviewers",
     ],
     targetFrameworks: [
@@ -215,7 +215,7 @@ export const INDUSTRIES: IndustrySector[] = [
   {
     rank: 8,
     slug: "government-civil",
-    name: "Civil government (local, state, federal and international)",
+    name: "Civil Government (Local, State, Federal & International)",
     shortName: "Civil Government",
     difficulty: "Very High",
     difficultyScore: 8,
@@ -305,7 +305,7 @@ export const HOME_CONTENT = {
     intro:
       "A credit union and a hospital may both require two people to approve a change. They work with different records, so they need different rules for what stays private and which systems can connect.",
     orderNote:
-      "For credit unions, we’re starting with NCUA exam guidance, the FFIEC IT Handbook, and SOC 1 and SOC 2 reporting. Other sectors face different requirements, from HIPAA and FERPA for privacy to FedRAMP and CMMC for security. For payments, PCI DSS covers card data and the NACHA Operating Rules govern ACH transfers.",
+      "For credit unions, we’re starting with NCUA exam guidance, the FFIEC IT Handbook, and SOC 1 and SOC 2 reporting. Other sectors follow their own rules, listed on the Industries page.",
     layers: [
       {
         name: "1. Node and controls",
@@ -352,14 +352,14 @@ export const SHARED_CONTROLS = [
       "The request and decision show whether two different people took part.",
   },
   {
-    name: "Append-only evidence log",
+    name: "Append-only log",
     whatItDoes:
       "Each request and decision adds a record with the person, action, time and any vendor decision ID.",
     whyItMatters:
       "Reviewers can reconstruct a change in the order it happened.",
   },
   {
-    name: "Integration allowlist",
+    name: "Approved connections",
     whatItDoes:
       "External connections must match a connector explicitly named in the active industry profile. Unknown connectors are refused automatically.",
     whyItMatters:
@@ -395,7 +395,7 @@ export const OUT_OF_SCOPE = [
   {
     item: "PAN (payment card number) storage",
     reason:
-      "Quay rejects payment card numbers to keep them out of the evidence log.",
+      "Quay rejects payment card numbers to keep them out of the log.",
   },
   {
     item: "ACH file generation",
@@ -573,13 +573,13 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     slug: "append-only-evidence-log",
-    term: "Append-only evidence log",
+    term: "Append-only log",
     definition:
       "A history that grows by adding records. A new decision leaves the original request intact.",
   },
   {
     slug: "integration-allowlist",
-    term: "Integration allowlist",
+    term: "Approved connections",
     definition:
       "The list of outside connections a profile permits. Quay blocks connections missing from the list.",
   },
@@ -597,7 +597,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     slug: "hard-safety-refusal",
-    term: "Hard safety refusal",
+    term: "Blocked operation",
     definition:
       "An operation the software blocks by design, such as storing a payment card number.",
   },

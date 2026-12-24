@@ -62,14 +62,10 @@ export const svDictionary: SiteDictionary = {
       "description": "Bitcoin Quay hjälper kreditföreningar och CDFI:er att köra sin egen Bitcoin-nod och registrera vem som godkände varje ändring. Det är öppen källkod och bygger på Bitcoin Commons BLVM-noden.",
       "keywords": [
         "Bitcoin Quay",
-        "suverän Bitcoin-efterlevnad",
-        "öppen källkod för Bitcoin-styrning",
-        "Bitcoin bakom institutionella väggar",
-        "BLVM överensstämmelse gaffel",
-        "Bitcoin Commons gaffel",
         "kreditunion Bitcoin nod",
-        "CDFI Bitcoin-infrastruktur",
-        "Dual-control Bitcoin-godkännanden"
+        "Bitcoin-nod för CDFI",
+        "två personers godkännande",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -209,7 +205,7 @@ export const svDictionary: SiteDictionary = {
       "kicker": "Hur Quay fungerar",
       "heading": "Delade kontroller, olika regler per sektor",
       "intro": "En kreditförening och ett sjukhus kan båda kräva att två personer godkänner en förändring. De arbetar med olika register, så de behöver olika regler för vad som förblir privat och vilka system som kan ansluta.",
-      "orderNote": "För kreditföreningar börjar vi med vägledning för NCUA-prov, FFIEC IT-handboken och SOC 1 och SOC 2-rapportering. Andra sektorer möter andra krav, från HIPAA och FERPA för integritet till FedRAMP och CMMC för säkerhet. För betalningar täcker PCI DSS kortdata och NACHA Operating Rules styr ACH-överföringar.",
+      "orderNote": "För kreditunioner börjar vi med NCUA:s granskningsvägledning, FFIEC:s IT-handbok samt SOC 1- och SOC 2-rapportering. Andra sektorer följer sina egna regler, som listas på sidan Industrier.",
       "layers": [
         {
           "name": "1. Nod och kontroller",
@@ -412,7 +408,7 @@ export const svDictionary: SiteDictionary = {
     "contributorCardBody": "Öppna pull-förfrågningar på det offentliga MIT-förrådet eller e-post om du vill diskutera en kontrolldesignändring innan du börjar.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Information och allmänna frågor",
-    "generalCardBody": "Frågor om vår färdplan med öppen källkod, branschövergångar eller gaffelpolicy.",
+    "generalCardBody": "Frågor om färdplanen, branschramverk eller hur Quay följer BLVM uppströms.",
     "generalCardCta": "Maila teamet",
     "breadcrumbCurrent": "Kontakta"
   },
@@ -563,7 +559,7 @@ export const svDictionary: SiteDictionary = {
       "whyBehindTheWall": "Sjukhus behöver ett sätt att granska faktureringsanslutningar utan att lägga patientuppgifter i ändringsloggen.",
       "controlThemes": [
         "Skyddad hälsoinformation utesluten från Quay-reskontra och loggar",
-        "Endast tillåtna fakturerings- och clearinghusanslutningar",
+        "Endast godkända anslutningar för fakturering och clearing",
         "Skrivskyddad efterlevnadsexport för interna och externa granskare"
       ],
       "targetFrameworks": [
@@ -607,7 +603,7 @@ export const svDictionary: SiteDictionary = {
     {
       "rank": 8,
       "slug": "government-civil",
-      "name": "Civil regering (lokal, statlig, federal och internationell)",
+      "name": "Civil förvaltning (lokal, delstatlig, federal och internationell)",
       "shortName": "Civil regering",
       "difficulty": "Very High",
       "difficultyScore": 8,
@@ -664,12 +660,12 @@ export const svDictionary: SiteDictionary = {
       "whyItMatters": "Begäran och beslutet visar om två olika personer deltagit."
     },
     {
-      "name": "Bifoga endast bevislogg",
+      "name": "Logga endast med bilagor",
       "whatItDoes": "Varje begäran och beslut lägger till en post med person, åtgärd, tid och eventuellt leverantörsbesluts-ID.",
       "whyItMatters": "Granskare kan rekonstruera en förändring i den ordning den inträffade."
     },
     {
-      "name": "Tillståndslista för integration",
+      "name": "Godkända anslutningar",
       "whatItDoes": "Externa anslutningar måste matcha en anslutning som uttryckligen nämns i den aktiva branschprofilen. Okända kontakter nekas automatiskt.",
       "whyItMatters": "Granskare kan jämföra en leverantörskoppling med listan som institutionen godkänt."
     },
@@ -695,7 +691,7 @@ export const svDictionary: SiteDictionary = {
     },
     {
       "item": "PAN (betalkortsnummer) lagring",
-      "reason": "Quay avvisar betalkortsnummer för att hålla dem borta från bevisloggen."
+      "reason": "Quay avvisar betalkortsnummer för att hålla dem utanför loggen."
     },
     {
       "item": "ACH-filgenerering",
@@ -828,12 +824,12 @@ export const svDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Bifoga endast bevislogg",
+      "term": "Logga endast med bilagor",
       "definition": "En historia som växer genom att lägga till rekord. Ett nytt beslut lämnar den ursprungliga begäran intakt."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Tillståndslista för integration",
+      "term": "Godkända anslutningar",
       "definition": "Listan över externa anslutningar som en profil tillåter. Quay blockerar anslutningar som saknas i listan."
     },
     {
@@ -848,7 +844,7 @@ export const svDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Hård säkerhetsvägran",
+      "term": "Blockerad åtgärd",
       "definition": "En operation som programvaran blockerar designmässigt, som att lagra ett betalkortsnummer."
     }
   ],
@@ -866,8 +862,8 @@ export const svDictionary: SiteDictionary = {
     "badge": "MIT · BYGGT PÅ BLVM",
     "headline": "Verifiera Bitcoin-transaktioner själv.",
     "subheadline": "Verktyg med öppen källkod för att köra en Bitcoin-nod och dokumentera förändringar, med början i kreditföreningar och CDFI:er.",
-    "nonCertShort": "Endast kontrolldesign (inte en certifiering)",
-    "footerLeft": "Bitcoin Quay · Endast kontrolldesign (inte en certifiering)",
+    "nonCertShort": "Inte en certifiering",
+    "footerLeft": "Bitcoin Quay · Inte en certifiering",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -881,9 +877,9 @@ export const svDictionary: SiteDictionary = {
     "doNotCiteHeading": "Citera inte som",
     "doNotCiteItems": [
       "En SOC-, PCI-, NACHA-, HIPAA-, FERPA-, FedRAMP- eller CMMC-certifiering",
-      "En förvaringsplånbok, nyckelförvaring eller fritt sändningsprodukt",
-      "En produkt som lagrar PAN eller genererar ACH-filer",
-      "En ekosystemkataloglista som en auktoriserad profilanslutare eller ett delat ISO/SOC-intyg med en namngiven leverantör"
+      "En förvaltad plånbok, nyckellagring eller en plånbok som skickar till vilken adress som helst",
+      "En produkt som lagrar kortnummer eller skapar ACH-filer",
+      "En post i ekosystemet som godkänd anslutning, eller som en certifiering som delas med en listad leverantör"
     ],
     "quayLexiconLine": "Kaj (/kiː/, uttalas \"nyckel\") är en landning längs vattnet. Bitcoin Quay hjälper institutioner att driva sin egen Bitcoin-nod."
   },
@@ -892,10 +888,10 @@ export const svDictionary: SiteDictionary = {
       "Köra en Bitcoin full nod",
       "Byggd på Bitcoin Commons BLVM-noden",
       "Kreditförening och CDFI Bitcoin efterlevnadskontroller",
-      "Dubbel-kontroll maker/checker styrning",
-      "Bifoga endast överensstämmelsebevisloggar",
-      "Tillståndslistor för integration",
-      "NCUA och FFIEC examensbevisdesign",
+      "Två personers godkännande",
+      "Loggar som endast tillåter tillägg",
+      "Godkända anslutningar",
+      "Granskningsunderlag för NCUA och FFIEC",
       "SOC 1 och SOC 2 kontrollerar övergångsställen",
       "HIPAA, FERPA, NERC CIP, FedRAMP och CMMC kontrollmappning"
     ],

@@ -62,14 +62,10 @@ export const csDictionary: SiteDictionary = {
       "description": "Bitcoin Quay pomáhá družstevním záložnám a CDFI provozovat vlastní bitcoinový uzel a zaznamenávat, kdo schválil každou změnu. Je to open source a je postaven na uzlu Bitcoin Commons BLVM.",
       "keywords": [
         "Bitcoin Quay",
-        "suverénní dodržování bitcoinů",
-        "open-source správa bitcoinů",
-        "Bitcoin za institucionálními zdmi",
-        "Vidlice vyhovující BLVM",
-        "Bitcoin Commons fork",
         "družstevní záložna bitcoinový uzel",
-        "CDFI bitcoinová infrastruktura",
-        "schvalování bitcoinů s dvojí kontrolou"
+        "Bitcoinový uzel pro CDFI",
+        "schválení pro dvě osoby",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -209,7 +205,7 @@ export const csDictionary: SiteDictionary = {
       "kicker": "Jak Quay funguje",
       "heading": "Sdílené kontroly, různá pravidla podle odvětví",
       "intro": "Družstevní záložna i nemocnice mohou ke schválení změny vyžadovat dva lidi. Pracují s různými záznamy, takže potřebují různá pravidla pro to, co zůstane soukromé a které systémy se mohou připojit.",
-      "orderNote": "U družstevních záložen začínáme s pokyny ke zkoušce NCUA, příručkou FFIEC IT Handbook a sestavováním SOC 1 a SOC 2. Jiné sektory čelí odlišným požadavkům, od HIPAA a FERPA pro ochranu soukromí až po FedRAMP a CMMC pro bezpečnost. U plateb PCI DSS pokrývá údaje o kartě a ACH převody se řídí Provozním řádem NACHA.",
+      "orderNote": "U družstevních záložen začínáme pokyny NCUA pro kontroly, IT příručkou FFIEC a reporty SOC 1 a SOC 2. Ostatní odvětví se řídí vlastními pravidly, která najdete na stránce Průmyslová odvětví.",
       "layers": [
         {
           "name": "1. Uzel a ovládací prvky",
@@ -412,7 +408,7 @@ export const csDictionary: SiteDictionary = {
     "contributorCardBody": "Pokud chcete prodiskutovat změnu návrhu ovládacího prvku, než začnete, otevřete žádosti o stažení ve veřejném úložišti MIT nebo e-mailem.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Brífinky a obecné otázky",
-    "generalCardBody": "Otázky týkající se naší cestovní mapy s otevřeným zdrojovým kódem, přechodů pro chodce v odvětví nebo zásad pro vidlice.",
+    "generalCardBody": "Otázky k plánu vývoje, oborovým rámcům nebo k tomu, jak Quay sleduje upstream BLVM.",
     "generalCardCta": "E-mail týmu",
     "breadcrumbCurrent": "Kontakt"
   },
@@ -563,7 +559,7 @@ export const csDictionary: SiteDictionary = {
       "whyBehindTheWall": "Nemocnice potřebují způsob, jak zkontrolovat fakturační připojení, aniž by do protokolu změn uváděly podrobnosti o pacientech.",
       "controlThemes": [
         "Chráněné zdravotní informace vyloučeny z Quay účetních knih a protokolů",
-        "Pouze fakturační a zúčtovací konektory uvedené na seznamu povolených",
+        "Pouze schválená připojení k fakturaci a clearingovým centrům",
         "Export shody pouze pro čtení pro interní a externí recenzenty"
       ],
       "targetFrameworks": [
@@ -607,7 +603,7 @@ export const csDictionary: SiteDictionary = {
     {
       "rank": 8,
       "slug": "government-civil",
-      "name": "Civilní vláda (místní, státní, federální a mezinárodní)",
+      "name": "Civilní státní správa (místní, státní, federální a mezinárodní)",
       "shortName": "Civilní vláda",
       "difficulty": "Very High",
       "difficultyScore": 8,
@@ -664,12 +660,12 @@ export const csDictionary: SiteDictionary = {
       "whyItMatters": "Žádost a rozhodnutí ukazují, zda se účastnili dva různí lidé."
     },
     {
-      "name": "Pouze připojit protokol důkazů",
+      "name": "Protokol pouze připojit",
       "whatItDoes": "Každý požadavek a rozhodnutí přidá záznam s osobou, akcí, časem a jakýmkoli ID rozhodnutí dodavatele.",
       "whyItMatters": "Recenzenti mohou rekonstruovat změnu v pořadí, v jakém k ní došlo."
     },
     {
-      "name": "Seznam povolených integrací",
+      "name": "Schválená připojení",
       "whatItDoes": "Externí připojení musí odpovídat konektoru explicitně pojmenovanému v aktivním průmyslovém profilu. Neznámé konektory jsou automaticky odmítnuty.",
       "whyItMatters": "Recenzenti mohou porovnat spojení s dodavatelem se seznamem, který instituce schválila."
     },
@@ -695,7 +691,7 @@ export const csDictionary: SiteDictionary = {
     },
     {
       "item": "úložiště PAN (číslo platební karty).",
-      "reason": "Quay odmítá čísla platebních karet, aby se nedostala do evidence důkazů."
+      "reason": "Quay odmítá čísla platebních karet, aby se nedostala do protokolu."
     },
     {
       "item": "generování souboru ACH",
@@ -828,12 +824,12 @@ export const csDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Pouze připojit protokol důkazů",
+      "term": "Protokol pouze připojit",
       "definition": "Historie, která roste přidáváním záznamů. Nové rozhodnutí ponechá původní žádost beze změny."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Seznam povolených integrací",
+      "term": "Schválená připojení",
       "definition": "Seznam vnějších připojení, která profil umožňuje. Quay blokuje spojení chybějící v seznamu."
     },
     {
@@ -848,7 +844,7 @@ export const csDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Tvrdé bezpečnostní odmítnutí",
+      "term": "Blokovaná operace",
       "definition": "Operace, kterou software podle návrhu blokuje, jako je uložení čísla platební karty."
     }
   ],
@@ -866,8 +862,8 @@ export const csDictionary: SiteDictionary = {
     "badge": "MIT · POSTAVENO NA BLVM",
     "headline": "Ověřte si bitcoinové transakce sami.",
     "subheadline": "Open-source nástroje pro provoz bitcoinového uzlu a dokumentování změn, počínaje družstevními záložnami a CDFI.",
-    "nonCertShort": "Pouze návrh kontroly (ne certifikace)",
-    "footerLeft": "Bitcoin Quay · Pouze kontrolní design (ne certifikace)",
+    "nonCertShort": "Nejde o certifikaci",
+    "footerLeft": "Bitcoin Quay · Nejde o certifikaci",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -881,9 +877,9 @@ export const csDictionary: SiteDictionary = {
     "doNotCiteHeading": "Necitujte jako",
     "doNotCiteItems": [
       "Certifikace SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP nebo CMMC",
-      "Peněženka pro úschovu, úložiště klíčů nebo produkt pro odesílání zdarma",
-      "Produkt, který ukládá čísla PAN nebo generuje soubory ACH",
-      "Ekosystémový adresář uvedený jako autorizovaný profilový konektor nebo sdílené osvědčení ISO/SOC s pojmenovaným dodavatelem"
+      "Úschovní peněženka, úložiště klíčů nebo peněženka, která posílá na libovolnou adresu",
+      "Produkt, který ukládá čísla karet nebo vytváří soubory ACH",
+      "Položka v ekosystému jako schválené připojení nebo jako certifikace sdílená s uvedeným dodavatelem"
     ],
     "quayLexiconLine": "Quay (/kiː/, vyslovováno jako „key“) je přistání podél vody. Bitcoin Quay pomáhá institucím provozovat vlastní bitcoinový uzel."
   },
@@ -892,10 +888,10 @@ export const csDictionary: SiteDictionary = {
       "Spuštění bitcoinového plného uzlu",
       "Postaveno na uzlu Bitcoin Commons BLVM",
       "Credit Union a CDFI Bitcoin kontroly dodržování",
-      "Duální ovládání maker/checker governance",
-      "Pouze připojit protokoly důkazů o shodě",
-      "Integrační seznamy povolených",
-      "Návrh důkazů zkoušek NCUA a FFIEC",
+      "Schválení pro dvě osoby",
+      "Protokoly pouze pro přidávání",
+      "Schválená připojení",
+      "Kontrolní záznamy NCUA a FFIEC",
       "SOC 1 a SOC 2 řídí přechody pro chodce",
       "Kontrolní mapování HIPAA, FERPA, NERC CIP, FedRAMP a CMMC"
     ],

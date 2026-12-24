@@ -62,14 +62,10 @@ export const plDictionary: SiteDictionary = {
       "description": "Bitcoin Quay pomaga spółdzielczym kasom oszczędnościowo-kredytowym i CDFI prowadzić własne węzły Bitcoin i rejestrować, kto zatwierdził każdą zmianę. Jest to oprogramowanie typu open source zbudowane na węźle BLVM Bitcoin Commons.",
       "keywords": [
         "Bitcoin Quay",
-        "suwerenna zgodność z Bitcoinem",
-        "Zarządzanie Bitcoinem o otwartym kodzie źródłowym",
-        "Bitcoin za murami instytucji",
-        "Widelec zgodny z BLVM",
-        "Widelec Bitcoin Commons",
         "Węzeł Bitcoin kasy kredytowej",
-        "Infrastruktura Bitcoin CDFI",
-        "Zatwierdzenia Bitcoin o podwójnej kontroli"
+        "Węzeł Bitcoin dla CDFI",
+        "zgoda dwóch osób",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -209,7 +205,7 @@ export const plDictionary: SiteDictionary = {
       "kicker": "Jak działa Quay",
       "heading": "Wspólna kontrola, różne zasady w zależności od sektora",
       "intro": "Zarówno kasa pożyczkowa, jak i szpital mogą wymagać od dwóch osób zatwierdzenia zmiany. Pracują z różnymi rekordami, więc potrzebują różnych reguł określających, co pozostaje prywatne i które systemy mogą się łączyć.",
-      "orderNote": "W przypadku spółdzielczych kas oszczędnościowo-kredytowych zaczynamy od wytycznych dotyczących egzaminów NCUA, podręcznika IT FFIEC oraz raportowania SOC 1 i SOC 2. Inne sektory stoją przed różnymi wymaganiami, od HIPAA i FERPA w zakresie prywatności po FedRAMP i CMMC w zakresie bezpieczeństwa. W przypadku płatności PCI DSS obejmuje dane karty, a zasady operacyjne NACHA regulują przelewy ACH.",
+      "orderNote": "W przypadku kas kredytowych zaczynamy od wytycznych NCUA dotyczących kontroli, podręcznika IT FFIEC oraz raportów SOC 1 i SOC 2. Inne sektory mają własne zasady, opisane na stronie Przemysły.",
       "layers": [
         {
           "name": "1. Węzeł i sterowanie",
@@ -412,7 +408,7 @@ export const plDictionary: SiteDictionary = {
     "contributorCardBody": "Otwórz żądania ściągnięcia w publicznym repozytorium MIT lub e-mailem, jeśli chcesz omówić zmianę w projekcie sterowania przed rozpoczęciem.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Odprawy i pytania ogólne",
-    "generalCardBody": "Pytania dotyczące naszego planu działania dotyczącego oprogramowania typu open source, przejść branżowych lub zasad dotyczących rozwidlenia.",
+    "generalCardBody": "Pytania o plan rozwoju, ramy branżowe lub o to, jak Quay śledzi BLVM upstream.",
     "generalCardCta": "Wyślij e-mail do zespołu",
     "breadcrumbCurrent": "Kontakt"
   },
@@ -563,7 +559,7 @@ export const plDictionary: SiteDictionary = {
       "whyBehindTheWall": "Szpitale potrzebują sposobu na przeglądanie połączeń rozliczeniowych bez umieszczania danych pacjenta w dzienniku zmian.",
       "controlThemes": [
         "Chronione informacje zdrowotne wyłączone z ksiąg i dzienników Quay",
-        "Tylko łączniki rozliczeniowe i izby rozliczeniowe z listy dozwolonych",
+        "Wyłącznie zatwierdzone połączenia z systemami rozliczeń i izbami rozliczeniowymi",
         "Eksport zgodności w trybie tylko do odczytu dla recenzentów wewnętrznych i zewnętrznych"
       ],
       "targetFrameworks": [
@@ -664,12 +660,12 @@ export const plDictionary: SiteDictionary = {
       "whyItMatters": "Z wniosku i decyzji wynika, czy w postępowaniu wzięły udział dwie różne osoby."
     },
     {
-      "name": "Dziennik dowodów z możliwością dołączenia",
+      "name": "Dziennik z możliwością dołączenia",
       "whatItDoes": "Każde żądanie i decyzja dodaje rekord z osobą, działaniem, czasem i dowolnym identyfikatorem decyzji dostawcy.",
       "whyItMatters": "Recenzenci mogą zrekonstruować zmianę w kolejności, w jakiej nastąpiła."
     },
     {
-      "name": "Lista dozwolonych integracji",
+      "name": "Zatwierdzone połączenia",
       "whatItDoes": "Połączenia zewnętrzne muszą odpowiadać złączu wyraźnie nazwanemu w aktywnym profilu branżowym. Nieznane złącza są automatycznie odrzucane.",
       "whyItMatters": "Recenzenci mogą porównać połączenie dostawcy z listą zatwierdzoną przez instytucję."
     },
@@ -695,7 +691,7 @@ export const plDictionary: SiteDictionary = {
     },
     {
       "item": "Przechowywanie numeru karty płatniczej PAN",
-      "reason": "Quay odrzuca numery kart płatniczych, aby nie figurowały w rejestrze dowodowym."
+      "reason": "Quay odrzuca numery kart płatniczych, aby nie trafiły do dziennika."
     },
     {
       "item": "Generowanie pliku ACH",
@@ -828,12 +824,12 @@ export const plDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Dziennik dowodów z możliwością dołączenia",
+      "term": "Dziennik z możliwością dołączenia",
       "definition": "Historia, która rośnie poprzez dodawanie rekordów. Nowa decyzja pozostawia pierwotny wniosek nienaruszony."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Lista dozwolonych integracji",
+      "term": "Zatwierdzone połączenia",
       "definition": "Lista połączeń zewnętrznych, na które pozwala profil. Quay blokuje połączenia, których nie ma na liście."
     },
     {
@@ -848,7 +844,7 @@ export const plDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Twarda odmowa ze względów bezpieczeństwa",
+      "term": "Zablokowana operacja",
       "definition": "Operacja, którą oprogramowanie blokuje z założenia, np. przechowywanie numeru karty płatniczej."
     }
   ],
@@ -866,8 +862,8 @@ export const plDictionary: SiteDictionary = {
     "badge": "MIT · ZBUDOWANY NA BLVM",
     "headline": "Zweryfikuj transakcje Bitcoin dla siebie.",
     "subheadline": "Narzędzia typu open source do uruchamiania węzła Bitcoin i dokumentowania zmian, począwszy od spółdzielczych kas oszczędnościowo-kredytowych i CDFI.",
-    "nonCertShort": "Tylko projekt sterowania (nie certyfikacja)",
-    "footerLeft": "Bitcoin Quay · Tylko projekt kontroli (nie certyfikat)",
+    "nonCertShort": "To nie jest certyfikat",
+    "footerLeft": "Bitcoin Quay · To nie jest certyfikat",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -881,9 +877,9 @@ export const plDictionary: SiteDictionary = {
     "doNotCiteHeading": "Nie cytuj jako",
     "doNotCiteItems": [
       "Certyfikat SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP lub CMMC",
-      "Portfel depozytowy, miejsce na klucze lub produkt do dowolnej wysyłki",
-      "Produkt przechowujący pliki PAN lub generujący pliki ACH",
-      "Lista katalogów ekosystemów jako autoryzowanego łącznika profili lub współdzielony certyfikat ISO/SOC z określonym dostawcą"
+      "Portfel powierniczy, magazyn kluczy lub portfel wysyłający na dowolny adres",
+      "Produkt, który przechowuje numery kart lub generuje pliki ACH",
+      "Wpis w ekosystemie jako zatwierdzone połączenie lub jako certyfikat współdzielony z wymienionym dostawcą"
     ],
     "quayLexiconLine": "Nabrzeże (/kiː/, wymawiane „klucz”) to przystań wzdłuż wody. Bitcoin Quay pomaga instytucjom prowadzić własny węzeł Bitcoin."
   },
@@ -892,10 +888,10 @@ export const plDictionary: SiteDictionary = {
       "Uruchamianie pełnego węzła Bitcoin",
       "Zbudowany na węźle Bitcoin Commons BLVM",
       "Kontrole zgodności z unii kredytowych i CDFI Bitcoin",
-      "Zarządzanie twórcą/kontrolerem z podwójną kontrolą",
-      "Dzienniki dowodów zgodności przeznaczone wyłącznie do dołączania",
-      "Listy dozwolonych integracji",
-      "Projekt dowodów egzaminacyjnych NCUA i FFIEC",
+      "Zatwierdzenie przez dwie osoby",
+      "Dzienniki tylko do dopisywania",
+      "Zatwierdzone połączenia",
+      "Dokumentacja kontroli NCUA i FFIEC",
       "SOC 1 i SOC 2 kontrolują przejścia dla pieszych",
       "Mapowanie sterowania HIPAA, FERPA, NERC CIP, FedRAMP i CMMC"
     ],

@@ -62,14 +62,10 @@ export const frDictionary: SiteDictionary = {
       "description": "Bitcoin Quay aide les coopératives de crédit et les CDFI à gérer leur propre nœud Bitcoin et à enregistrer qui a approuvé chaque modification. Il est open source et construit sur le nœud Bitcoin Commons BLVM.",
       "keywords": [
         "Bitcoin Quay",
-        "Conformité souveraine au Bitcoin",
-        "Gouvernance Bitcoin open source",
-        "Bitcoin derrière les murs institutionnels",
-        "Fourche de conformité BLVM",
-        "Fourche Bitcoin Commons",
         "Nœud Bitcoin de la coopérative de crédit",
-        "Infrastructure CDFI Bitcoin",
-        "Approbations Bitcoin à double contrôle"
+        "Nœud Bitcoin pour CDFI",
+        "approbation par deux personnes",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -209,7 +205,7 @@ export const frDictionary: SiteDictionary = {
       "kicker": "Comment fonctionne Quay",
       "heading": "Des contrôles partagés, des règles différentes selon les secteurs",
       "intro": "Une coopérative de crédit et un hôpital peuvent tous deux exiger que deux personnes approuvent un changement. Ils travaillent avec différents enregistrements, ils ont donc besoin de règles différentes pour ce qui reste privé et quels systèmes peuvent se connecter.",
-      "orderNote": "Pour les coopératives de crédit, nous commençons par les conseils d'examen NCUA, le manuel informatique FFIEC et les rapports SOC 1 et SOC 2. D'autres secteurs sont confrontés à des exigences différentes, de HIPAA et FERPA pour la confidentialité à FedRAMP et CMMC pour la sécurité. Pour les paiements, PCI DSS couvre les données de carte et les règles de fonctionnement NACHA régissent les transferts ACH.",
+      "orderNote": "Pour les coopératives de crédit, nous commençons par les directives d’examen de la NCUA, le manuel informatique du FFIEC et les rapports SOC 1 et SOC 2. Les autres secteurs suivent leurs propres règles, présentées sur la page Secteurs.",
       "layers": [
         {
           "name": "1. Nœud et contrôles",
@@ -412,7 +408,7 @@ export const frDictionary: SiteDictionary = {
     "contributorCardBody": "Ouvrez les demandes d'extraction sur le référentiel public du MIT ou par courrier électronique si vous souhaitez discuter d'une modification de conception de contrôle avant de commencer.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Briefings et questions générales",
-    "generalCardBody": "Questions sur notre feuille de route open source, les carrefours de l'industrie ou la politique de fork.",
+    "generalCardBody": "Questions sur la feuille de route, les cadres sectoriels ou la façon dont Quay suit BLVM en amont.",
     "generalCardCta": "Envoyer un email à l'équipe",
     "breadcrumbCurrent": "Contacter"
   },
@@ -563,7 +559,7 @@ export const frDictionary: SiteDictionary = {
       "whyBehindTheWall": "Les hôpitaux ont besoin d'un moyen d'examiner les connexions de facturation sans inscrire les détails du patient dans le journal des modifications.",
       "controlThemes": [
         "Informations de santé protégées exclues des registres et journaux Quay",
-        "Connecteurs de facturation et de centre d'échange autorisés uniquement",
+        "Uniquement des connexions approuvées de facturation et de chambres de compensation",
         "Exportation de conformité en lecture seule pour les réviseurs internes et externes"
       ],
       "targetFrameworks": [
@@ -664,12 +660,12 @@ export const frDictionary: SiteDictionary = {
       "whyItMatters": "La demande et la décision indiquent si deux personnes différentes ont participé."
     },
     {
-      "name": "Journal des preuves en annexe uniquement",
+      "name": "Journal en ajout uniquement",
       "whatItDoes": "Chaque demande et décision ajoute un enregistrement avec la personne, l'action, l'heure et tout ID de décision du fournisseur.",
       "whyItMatters": "Les examinateurs peuvent reconstituer un changement dans l’ordre dans lequel il s’est produit."
     },
     {
-      "name": "Liste autorisée d'intégration",
+      "name": "Connexions approuvées",
       "whatItDoes": "Les connexions externes doivent correspondre à un connecteur explicitement nommé dans le profil industriel actif. Les connecteurs inconnus sont automatiquement refusés.",
       "whyItMatters": "Les évaluateurs peuvent comparer une connexion avec un fournisseur avec la liste approuvée par l’institution."
     },
@@ -695,7 +691,7 @@ export const frDictionary: SiteDictionary = {
     },
     {
       "item": "Stockage PAN (numéro de carte de paiement)",
-      "reason": "Quay rejette les numéros de carte de paiement pour les garder hors du journal des preuves."
+      "reason": "Quay refuse les numéros de carte de paiement pour les garder hors du journal."
     },
     {
       "item": "Génération de fichiers ACH",
@@ -828,12 +824,12 @@ export const frDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Journal des preuves en annexe uniquement",
+      "term": "Journal en ajout uniquement",
       "definition": "Une histoire qui s’agrandit en ajoutant des records. Une nouvelle décision laisse la demande initiale intacte."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Liste autorisée d'intégration",
+      "term": "Connexions approuvées",
       "definition": "La liste des connexions externes autorisées par un profil. Quay bloque les connexions manquantes dans la liste."
     },
     {
@@ -848,7 +844,7 @@ export const frDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Refus dur de sécurité",
+      "term": "Opération bloquée",
       "definition": "Une opération que le logiciel bloque par conception, comme le stockage d'un numéro de carte de paiement."
     }
   ],
@@ -866,8 +862,8 @@ export const frDictionary: SiteDictionary = {
     "badge": "MIT · CONSTRUIT SUR BLVM",
     "headline": "Vérifiez les transactions Bitcoin par vous-même.",
     "subheadline": "Outils open source pour exécuter un nœud Bitcoin et documenter les modifications, en commençant par les coopératives de crédit et les CDFI.",
-    "nonCertShort": "Conception de contrôle uniquement (pas de certification)",
-    "footerLeft": "Bitcoin Quay · Conception de contrôle uniquement (pas une certification)",
+    "nonCertShort": "Pas une certification",
+    "footerLeft": "Bitcoin Quay · Pas une certification",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -881,9 +877,9 @@ export const frDictionary: SiteDictionary = {
     "doNotCiteHeading": "Ne citez pas comme",
     "doNotCiteItems": [
       "Une certification SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP ou CMMC",
-      "Un portefeuille de garde, un stockage de clés ou un produit d'envoi de forme libre",
-      "Un produit qui stocke les PAN ou génère des fichiers ACH",
-      "Un répertoire d'écosystème répertorié en tant que connecteur de profil autorisé ou une attestation ISO/SOC partagée avec un fournisseur nommé"
+      "Un portefeuille dépositaire, un stockage de clés ou un portefeuille qui envoie vers n’importe quelle adresse",
+      "Un produit qui stocke des numéros de carte ou génère des fichiers ACH",
+      "Une fiche de l’écosystème comme connexion approuvée, ou comme une certification partagée avec un fournisseur listé"
     ],
     "quayLexiconLine": "Quay (/kiː/, prononcé « clé ») est un atterrissage au bord de l’eau. Bitcoin Quay aide les institutions à gérer leur propre nœud Bitcoin."
   },
@@ -892,10 +888,10 @@ export const frDictionary: SiteDictionary = {
       "Exécuter un nœud complet Bitcoin",
       "Construit sur le nœud Bitcoin Commons BLVM",
       "Contrôles de conformité Bitcoin des coopératives de crédit et CDFI",
-      "Gouvernance maker/checker à double contrôle",
-      "Journaux de preuves de conformité en annexe uniquement",
-      "Listes autorisées d'intégration",
-      "Conception des preuves des examens NCUA et FFIEC",
+      "Approbation par deux personnes",
+      "Journaux en ajout uniquement",
+      "Connexions approuvées",
+      "Dossiers d’examen NCUA et FFIEC",
       "SOC 1 et SOC 2 contrôlent les passages pour piétons",
       "Cartographie des contrôles HIPAA, FERPA, NERC CIP, FedRAMP et CMMC"
     ],
