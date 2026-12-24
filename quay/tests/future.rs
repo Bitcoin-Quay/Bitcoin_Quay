@@ -99,16 +99,18 @@ connectors = ["loop-swap", "boltz-swap"]
 }
 
 #[test]
-fn mint_profile_refuses_zeus_ln_until_allowlisted() {
+fn mint_profile_refuses_inbound_lab_connectors_until_allowlisted() {
     let mut ledger = Ledger::from_profile(load("credit-union-mint"));
-    let err = ledger
-        .create_intent(
-            &actor("maker-1", Role::Maker),
-            IntentRequest::integration(ZEUS_LN, "vd-zeus-1"),
-            "2026-12-02T12:00:00Z",
-        )
-        .expect_err("future connector");
-    assert!(matches!(err, QuayError::UnknownConnector(name) if name == ZEUS_LN));
+    for connector in [ZEUS_LN, LNURL_GATEWAY] {
+        let err = ledger
+            .create_intent(
+                &actor("maker-1", Role::Maker),
+                IntentRequest::integration(connector, "vd-inbound-lab"),
+                "2026-12-02T12:00:00Z",
+            )
+            .expect_err("future connector");
+        assert!(matches!(err, QuayError::UnknownConnector(name) if name == connector));
+    }
     assert!(ledger.intents().is_empty());
 }
 

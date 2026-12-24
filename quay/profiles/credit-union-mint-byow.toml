@@ -22,6 +22,7 @@ connectors = [
     "bitvault-vault",
     "descriptor-vault",
     "zeus-ln",
+    "lnurl-gateway",
 ]
 destinations = ["till-onchain", "vault-reserve"]
 units = ["sat"]

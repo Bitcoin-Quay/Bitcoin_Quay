@@ -1,8 +1,8 @@
 use mint_lab::lab::LIGHTNING;
 use mint_lab::{Lab, LabOptions};
 use quay::{
-    ALBY, BLIXT_LN, BREEZ_SDK, Decision, ECLAIR_MOBILE, IntentRequest, NWC_LIGHTNING, PHOENIX,
-    Role, ZEUS_LN, actor, is_byo_wallet_connector,
+    ALBY, BLIXT_LN, BREEZ_SDK, Decision, ECLAIR_MOBILE, IntentRequest, LNURL_GATEWAY,
+    NWC_LIGHTNING, PHOENIX, QuayError, Role, ZEUS_LN, actor, is_byo_wallet_connector,
 };
 use quay_mintd::store::BindingState;
 
@@ -47,6 +47,7 @@ async fn zeus_ln_member_pays_mint_bolt11() {
         .find(|event| event.kind == "mint.byow_inbound")
         .expect("byow evidence");
     assert!(byow.detail.contains("source=zeus-ln"));
+    assert!(byow.detail.contains("settlement=settlement-mint"));
     assert!(byow.detail.contains("quote="));
     assert!(byow.detail.contains("payment_hash="));
     assert_eq!(byow.vendor_decision_id.as_deref(), Some(receive.as_str()));
@@ -75,14 +76,37 @@ async fn settlement_plugin_cannot_pose_as_byo_source() {
 }
 
 #[test]
-fn mint_byow_profile_lists_zeus_ln_only_on_lab_sidecar() {
+fn mint_byow_profile_lists_inbound_lab_connectors_not_on_shipped_mint() {
     let path = mint_lab::lab::repo_profile("credit-union-mint-byow");
     let profile = quay::Profile::load(&path).expect("byow profile");
-    assert!(profile.connectors.iter().any(|name| name == ZEUS_LN));
+    for connector in [ZEUS_LN, LNURL_GATEWAY] {
+        assert!(
+            profile.connectors.iter().any(|name| name == connector),
+            "lab byow profile must list `{connector}`"
+        );
+    }
 
     let shipped = quay::Profile::load(mint_lab::lab::repo_profile("credit-union-mint"))
         .expect("shipped mint");
-    assert!(!shipped.connectors.iter().any(|name| name == ZEUS_LN));
+    for connector in [ZEUS_LN, LNURL_GATEWAY] {
+        let err = quay::Ledger::from_profile(shipped.clone())
+            .create_intent(
+                &actor("maker-1", Role::Maker),
+                IntentRequest::integration(connector, "vd-shipped-refuse"),
+                "2026-12-08T14:00:00Z",
+            )
+            .expect_err("shipped must refuse inbound lab connectors");
+        assert!(
+            matches!(&err, QuayError::UnknownConnector(name) if name == connector),
+            "expected UnknownConnector for `{connector}`, got {err:?}"
+        );
+    }
+    assert!(
+        !shipped
+            .connectors
+            .iter()
+            .any(|name| *name == ZEUS_LN || *name == LNURL_GATEWAY)
+    );
 
     let mut ledger = quay::Ledger::from_profile(profile);
     let id = ledger

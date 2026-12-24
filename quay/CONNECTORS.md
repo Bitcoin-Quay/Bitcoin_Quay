@@ -183,9 +183,9 @@ Credit unions can later enroll **one** reserved name from this catalog through a
 3. Keep the Cashu API desk-only.
 4. Let the core / digital-banking vendor show the rail balance in the existing member app. Do not embed the wallet.
 
-**Lab sidecar today:** profile [`credit-union-mint-byow.toml`](profiles/credit-union-mint-byow.toml) lists `zeus-ln` for regtest/signet `mint-lab` scenarios. `mint-lab` records `mint.byow_inbound` evidence (`source`, mint quote id, BOLT11 payment hash) via a Service actor; the fake Lightning backend still pays the invoice. Shipped [`credit-union-mint.toml`](profiles/credit-union-mint.toml) and the other production profiles **do not** list `zeus-ln`.
+**Lab sidecar today:** profile [`credit-union-mint-byow.toml`](profiles/credit-union-mint-byow.toml) lists `zeus-ln` and `lnurl-gateway` for regtest/signet `mint-lab` scenarios. `mint-lab` binds the mint quote BOLT11 on the LNURL callback (unique locator per core operation, `minSendable == maxSendable`), records `mint.byow_inbound` evidence (`source`, `settlement=settlement-mint`, mint quote id, BOLT11 payment hash) via a Service actor, and the fake Lightning backend still pays the invoice. Phoenix / Alby / Blixt reach the same BOLT11 from their own wallet tests; they are not extra connectors on this lab profile. Shipped [`credit-union-mint.toml`](profiles/credit-union-mint.toml) and the other production profiles **do not** list `zeus-ln` or `lnurl-gateway` until a deployed sidecar exists.
 
-Until a production sidecar ships on a deployed profile, operators should treat `zeus-ln` as unknown on shipped allowlists. The ecosystem directory may list ZEUS; a listing is not an allowlist entry.
+Until a production sidecar ships on a deployed profile, operators should treat `zeus-ln` and `lnurl-gateway` as unknown on shipped allowlists. The ecosystem directory may list ZEUS or LNURL; a listing is not an allowlist entry.
 
 ## Future vaults
 
