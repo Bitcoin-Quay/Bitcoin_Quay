@@ -8,10 +8,10 @@ use mint_core::tokens::hash_token;
 use mint_core::{ChainSource, LabNetwork, LedgerStore, MemoryChain, MintdConfig, OperationId};
 use mint_vault::lab::{LabKey, lab_key};
 use mint_vault::{
-    BsslTemplate, LabCoSigner, MintAdminResolver, Vault, VaultGate, VaultPolicy, WatchedVault,
-    sign_psbt,
+    BsslTemplate, LabCoSigner, MintAdminResolver, PendingSpend, Vault, VaultGate, VaultPolicy,
+    WatchedVault, sign_psbt,
 };
-use quay::{ActionKind, Decision, GovernedRequest, Ledger, Profile, Role, actor};
+use quay::{ActionKind, Decision, GovernedRequest, Ledger, Profile, Role, Status, actor};
 use quay_mintd::EnclosedMint;
 use rand::RngCore;
 
@@ -25,6 +25,7 @@ pub const TREASURY: &str = "treasury";
 pub const LIGHTNING: &str = "lightning-ops";
 pub const VAULT: &str = "vault-reserve";
 pub const TILL: &str = "till-onchain";
+pub const PSBT_MULTISIG: &str = "psbt-multisig";
 
 /// Knobs for one lab run.
 #[derive(Debug, Clone)]
@@ -613,6 +614,83 @@ backend = "fake"
 
     fn config_delay(&self, lab_vault: &LabVault) -> u32 {
         lab_vault.vault.policy().min_delay_blocks()
+    }
+
+    /// Dual-controlled enrollment of a connector (for example `psbt-multisig`).
+    pub fn enroll_integration(
+        &self,
+        connector: &str,
+        vendor_decision_id: &str,
+    ) -> LabResult<String> {
+        self.approve(GovernedRequest::new(
+            ActionKind::Integration,
+            connector,
+            vendor_decision_id,
+        ))
+    }
+
+    /// Unsigned PSBT for an approved `vault_psbt_sweep` to `vault-reserve`.
+    /// The payee uses the vault's highest watched descriptor index.
+    pub async fn propose_till_sweep_psbt(
+        &self,
+        intent_id: &str,
+        fee_sat: u64,
+    ) -> LabResult<bitcoin::Psbt> {
+        let lab_vault = self.vault()?;
+        let ledger = self.read_ledger()?;
+        let intent = ledger
+            .intent(intent_id)
+            .ok_or_else(|| format!("unknown intent `{intent_id}`"))?;
+        if intent.kind != ActionKind::VaultPsbtSweep {
+            return Err("intent is not a vault PSBT sweep".to_string());
+        }
+        if intent.status != Status::Approved {
+            return Err("vault PSBT sweep is not approved".to_string());
+        }
+        let payee = lab_vault
+            .vault
+            .address(lab_vault.vault.sweep_receive_index())
+            .map_err(err)?;
+        let amount = intent
+            .amount_minor
+            .ok_or_else(|| "the intent has no amount".to_string())?;
+        lab_vault
+            .vault
+            .propose_spend(amount, &payee.script_pubkey(), fee_sat)
+            .await
+            .map_err(err)
+    }
+
+    /// After `psbt-multisig` enrollment, export an unsigned PSBT, sign with key A
+    /// (Sparrow / Specter stand-in), and co-sign through `vault-gate`.
+    pub async fn till_sweep_psbt_cosign(
+        &self,
+        amount: u64,
+        vendor_decision_id: &str,
+    ) -> LabResult<(String, PendingSpend, String)> {
+        self.enroll_integration(PSBT_MULTISIG, vendor_decision_id)?;
+        let intent = self.approve(GovernedRequest::movement(
+            ActionKind::VaultPsbtSweep,
+            PSBT_MULTISIG,
+            VAULT,
+            "sat",
+            amount,
+            "vault-psbt-sweep",
+        ))?;
+        let mut psbt = self.propose_till_sweep_psbt(&intent, 1_000).await?;
+        let unsigned_hex = psbt
+            .serialize()
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect::<String>();
+        sign_psbt(&mut psbt, &self.vault()?.key_a.master).map_err(err)?;
+        let spend = self
+            .vault()?
+            .gate
+            .cosign(&intent, psbt)
+            .await
+            .map_err(err)?;
+        Ok((intent, spend, unsigned_hex))
     }
 
     /// Loads a core-query fixture from [`mint/fixtures/core-query/`](../fixtures/core-query/).

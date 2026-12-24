@@ -1,7 +1,7 @@
-use mint_lab::lab::{TREASURY, VAULT};
+use mint_lab::lab::{PSBT_MULTISIG, TREASURY, VAULT};
 use mint_lab::{Lab, LabOptions};
 use mint_vault::Vault;
-use quay::{ActionKind, GovernedRequest, Status};
+use quay::{ActionKind, GovernedRequest, IntentRequest, Profile, QuayError, Role, Status, actor};
 use quay_mintd::store::BindingState;
 
 /// CDK's fake on-chain backend reports every deposit as 1000 sat, so the
@@ -100,6 +100,195 @@ async fn on_chain_quotes_need_an_approved_intent_from_the_treasury() {
         sweep_without_slot.contains("no_approved_movement"),
         "{sweep_without_slot}"
     );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn treasury_psbt_checkpoint_examiner() {
+    let lab = Lab::start("examiner-psbt", treasury_lab())
+        .await
+        .expect("lab");
+    let refused_profile =
+        Profile::load(mint_lab::lab::repo_profile("credit-union-mint")).expect("shipped");
+    assert!(!refused_profile.connectors.iter().any(|c| c == "pqsb-vault"));
+    lab.till_sweep_psbt_cosign(15_000, "vd-examiner-psbt")
+        .await
+        .expect("sweep");
+    println!("treasury-psbt-checkpoint=ok");
+}
+
+fn treasury_lab() -> LabOptions {
+    LabOptions {
+        profile: "credit-union-mint-treasury",
+        onchain: true,
+        ..LabOptions::default()
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn psbt_multisig_till_sweep_cosigns_through_vault_gate() {
+    let lab = Lab::start("psbt-sweep", treasury_lab()).await.expect("lab");
+    let (intent, spend, unsigned) = lab
+        .till_sweep_psbt_cosign(25_000, "vd-sparrow-lab-1")
+        .await
+        .expect("cosign");
+    assert!(!unsigned.is_empty(), "unsigned PSBT must be exportable");
+    assert_eq!(spend.amount, 25_000);
+    let ledger = lab.read_ledger().expect("ledger");
+    assert!(
+        ledger
+            .evidence()
+            .iter()
+            .any(|event| event.kind == "vault.cosigned"),
+        "missing vault.cosigned"
+    );
+    assert_eq!(
+        ledger.intent(&intent).expect("intent").kind,
+        ActionKind::VaultPsbtSweep
+    );
+    assert!(
+        ledger.intent(&intent).expect("intent").connector.as_deref() == Some(PSBT_MULTISIG),
+        "sweep should name the coordinator connector"
+    );
+    let enrollment = ledger.intents().iter().find(|i| {
+        i.kind == ActionKind::Integration && i.connector.as_deref() == Some(PSBT_MULTISIG)
+    });
+    assert!(enrollment.is_some(), "psbt-multisig enrollment missing");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn auditor_accepts_confirmed_vault_psbt_sweep() {
+    let lab = Lab::start("audit-psbt-sweep", treasury_lab())
+        .await
+        .expect("lab");
+    let lab_vault = lab.vault.as_ref().expect("vault");
+    let delay = lab_vault.vault.policy().min_delay_blocks();
+    let (intent, spend, _) = lab
+        .till_sweep_psbt_cosign(25_000, "vd-audit-psbt-sweep")
+        .await
+        .expect("cosign");
+    lab.chain.mine(delay);
+    let released = lab_vault.gate.release_due().await.expect("release");
+    assert_eq!(released, vec![spend.txid]);
+    lab.chain.mine(1);
+    let ledger = lab.read_ledger().expect("ledger");
+    assert_eq!(
+        ledger.intent(&intent).expect("intent").status,
+        Status::Executed
+    );
+    let report = lab.audit(false).await.expect("audit");
+    assert!(
+        !report
+            .findings
+            .iter()
+            .any(|finding| finding.category() == "vault_movement_without_intent"),
+        "{:?}",
+        report.findings
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn till_sweep_psbt_refuses_a_raw_destination_address() {
+    let lab = Lab::start("psbt-raw-refuse", treasury_lab())
+        .await
+        .expect("lab");
+    lab.enroll_integration(PSBT_MULTISIG, "vd-sparrow-lab-2")
+        .expect("enroll");
+    let intent = lab
+        .approve(GovernedRequest::movement(
+            ActionKind::VaultPsbtSweep,
+            PSBT_MULTISIG,
+            VAULT,
+            "sat",
+            10_000,
+            "raw-refuse",
+        ))
+        .expect("intent");
+    let lab_vault = lab.vault.as_ref().expect("vault");
+    let stranger = mint_vault::lab::lab_key(&[88u8; 32], mint_lab::lab::NET).expect("key");
+    let raw = mint_core::WatchedDescriptor::parse(
+        &format!("tr({})", stranger.expression.replace("/0/*", "/0/0")),
+        mint_lab::lab::NET,
+    )
+    .expect("descriptor")
+    .address(0)
+    .expect("address");
+    let mut psbt = lab_vault
+        .vault
+        .propose_spend(10_000, &raw.script_pubkey(), 1_000)
+        .await
+        .expect("proposal");
+    mint_vault::sign_psbt(&mut psbt, &lab_vault.key_a.master).expect("sign");
+    let refused = lab_vault
+        .gate
+        .check(&intent, &psbt)
+        .await
+        .expect_err("raw address");
+    assert!(
+        matches!(refused, mint_vault::GateError::Refused(_)),
+        "{refused:?}"
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn vault_gate_refuses_shipped_profile_till_sweep_vault_connector() {
+    let lab = Lab::start("shipped-gate-refuse", onchain())
+        .await
+        .expect("lab");
+    let lab_vault = lab.vault.as_ref().expect("vault");
+    let intent = lab
+        .approve(GovernedRequest::movement(
+            ActionKind::TillSweep,
+            mint_core::connectors::BITVAULT,
+            VAULT,
+            "sat",
+            10_000,
+            "vd-shipped-gate",
+        ))
+        .expect("intent");
+    let payee = lab_vault
+        .vault
+        .address(lab_vault.vault.sweep_receive_index())
+        .expect("payee");
+    let psbt = lab_vault
+        .vault
+        .propose_spend(10_000, &payee.script_pubkey(), 1_000)
+        .await
+        .expect("psbt");
+    let refused = lab_vault
+        .gate
+        .check(&intent, &psbt)
+        .await
+        .expect_err("gate must refuse");
+    assert!(
+        matches!(refused, mint_vault::GateError::Refused(_)),
+        "{refused:?}"
+    );
+    println!("shipped-profile-till-sweep-vault-refused=ok");
+}
+
+#[test]
+fn shipped_mint_profile_rejects_psbt_multisig_and_pqsb_vault() {
+    let profile = Profile::load(mint_lab::lab::repo_profile("credit-union-mint")).expect("profile");
+    assert!(
+        !profile.connectors.iter().any(|c| c == PSBT_MULTISIG),
+        "shipped mint must not list psbt-multisig"
+    );
+    assert!(
+        !profile.connectors.iter().any(|c| c == "pqsb-vault"),
+        "shipped mint must not list pqsb-vault"
+    );
+    let mut ledger = quay::Ledger::from_profile(profile);
+    let maker = actor("maker-1", Role::Maker);
+    for connector in [PSBT_MULTISIG, "pqsb-vault"] {
+        let err = ledger
+            .create_intent(
+                &maker,
+                IntentRequest::integration(connector, "vd-shipped-refuse"),
+                "2026-12-23T12:00:00Z",
+            )
+            .expect_err(connector);
+        assert!(matches!(err, QuayError::UnknownConnector(_)));
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]

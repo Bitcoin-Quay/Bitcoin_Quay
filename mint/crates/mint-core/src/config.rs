@@ -398,6 +398,11 @@ impl MintdConfig {
                         WatchedDescriptor::parse(text, self.network).map_err(|err| {
                             ConfigError::Invalid(format!("vault destination `{name}`: {err}"))
                         })?;
+                        if destination.lookahead == 0 {
+                            return Err(ConfigError::Invalid(format!(
+                                "vault destination `{name}` lookahead must be at least 1"
+                            )));
+                        }
                     }
                     VaultKind::Pqsb => {
                         if destination.descriptor.is_some() {

@@ -115,6 +115,19 @@ impl Ledger {
         self.intents.iter().find(|intent| intent.id == intent_id)
     }
 
+    pub fn allows_connector(&self, connector: &str) -> bool {
+        self.connectors.contains(connector)
+    }
+
+    /// True when an approved integration intent has enrolled this connector.
+    pub fn integration_enrolled(&self, connector: &str) -> bool {
+        self.intents.iter().any(|intent| {
+            intent.kind == ActionKind::Integration
+                && intent.connector.as_deref() == Some(connector)
+                && intent.status == Status::Approved
+        })
+    }
+
     pub fn evidence(&self) -> &[EvidenceEvent] {
         &self.evidence
     }
