@@ -156,6 +156,37 @@ async fn psbt_multisig_till_sweep_cosigns_through_vault_gate() {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn auditor_accepts_confirmed_vault_psbt_sweep() {
+    let lab = Lab::start("audit-psbt-sweep", treasury_lab())
+        .await
+        .expect("lab");
+    let lab_vault = lab.vault.as_ref().expect("vault");
+    let delay = lab_vault.vault.policy().min_delay_blocks();
+    let (intent, spend, _) = lab
+        .till_sweep_psbt_cosign(25_000, "vd-audit-psbt-sweep")
+        .await
+        .expect("cosign");
+    lab.chain.mine(delay);
+    let released = lab_vault.gate.release_due().await.expect("release");
+    assert_eq!(released, vec![spend.txid]);
+    lab.chain.mine(1);
+    let ledger = lab.read_ledger().expect("ledger");
+    assert_eq!(
+        ledger.intent(&intent).expect("intent").status,
+        Status::Executed
+    );
+    let report = lab.audit(false).await.expect("audit");
+    assert!(
+        !report
+            .findings
+            .iter()
+            .any(|finding| finding.category() == "vault_movement_without_intent"),
+        "{:?}",
+        report.findings
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn till_sweep_psbt_refuses_a_raw_destination_address() {
     let lab = Lab::start("psbt-raw-refuse", treasury_lab())
         .await

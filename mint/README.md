@@ -70,7 +70,7 @@ The `descriptor` policy takes any public miniscript descriptor, such as a Liana 
 `vault-gate` holds no key. It lets the co-signer sign only when all of these hold:
 
 - The Quay ledger verifies.
-- The intent is an approved vault rebalance or till sweep that has not run yet.
+- The intent is an approved vault rebalance or `vault_psbt_sweep` that has not run yet (`till_sweep` uses the on-chain till door, not `vault-gate`).
 - The PSBT spends confirmed vault outputs.
 - The PSBT pays the named payee once (till on rebalance, `vault-reserve` on sweep), for the approved amount, and returns change to the vault.
 - The fee is under the cap.

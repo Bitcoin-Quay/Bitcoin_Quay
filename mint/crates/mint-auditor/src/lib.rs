@@ -416,7 +416,10 @@ pub fn reconcile(
         .intents()
         .iter()
         .filter(|intent| {
-            intent.kind == ActionKind::VaultRebalance && intent.status == Status::Executed
+            matches!(
+                intent.kind,
+                ActionKind::VaultRebalance | ActionKind::VaultPsbtSweep
+            ) && intent.status == Status::Executed
         })
         .filter_map(|intent| intent.outcome_ref.clone())
         .chain(pending_vault_txids.iter().cloned())
@@ -802,7 +805,7 @@ pub fn write_export(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use quay::Profile;
+    use quay::{Decision, GovernedRequest, Outcome, Profile, Role, actor};
 
     fn ledger() -> Ledger {
         Ledger::from_profile(
@@ -839,6 +842,93 @@ units = ["sat"]
             balance: Some(balance),
             expected: Some(expected),
         }
+    }
+
+    #[test]
+    fn executed_vault_psbt_sweep_explains_confirmed_vault_spend() {
+        let txid = "cafebabe".to_string();
+        let ledger = {
+            let store = LedgerStore::open(
+                std::env::temp_dir().join(format!(
+                    "mint-auditor-psbt-sweep-{}",
+                    std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .expect("clock")
+                        .as_nanos()
+                )),
+                "audit-test",
+            );
+            store
+                .create_if_missing(&Ledger::from_profile(
+                    Profile::from_toml_str(
+                        r#"
+name = "audit-psbt"
+mask_member_data = true
+require_vendor_decision_id = true
+allowed_kinds = ["vault_rebalance", "vault_psbt_sweep"]
+connectors = ["bitvault-vault", "psbt-multisig"]
+destinations = ["vault-reserve", "till-onchain"]
+units = ["sat"]
+"#,
+                    )
+                    .expect("profile"),
+                ))
+                .expect("ledger");
+            store
+                .update_as(|ledger| {
+                    let id = ledger.create_governed_intent(
+                        &actor("maker", Role::Maker),
+                        GovernedRequest::movement(
+                            ActionKind::VaultPsbtSweep,
+                            "psbt-multisig",
+                            "vault-reserve",
+                            "sat",
+                            25_000,
+                            "vd-audit",
+                        ),
+                        "t0",
+                    )?;
+                    ledger.decide(&actor("checker", Role::Checker), &id, Decision::Approve, "t1")?;
+                    ledger.record_outcome(
+                        &actor("mint-auditor", Role::Service),
+                        &id,
+                        Outcome::Executed,
+                        Some(txid.as_str()),
+                        "t2",
+                    )?;
+                    Ok(())
+                })
+                .expect("intent");
+            store.read().expect("read")
+        };
+        let backing = Backing {
+            doors: vec![door(0, 0)],
+            vault_sat: 50_000,
+            vault_spends: vec![txid],
+        };
+        let mint = MintBooks {
+            keysets: vec![keyset("k1", true, 0, 0)],
+            mint_quotes: vec![],
+        };
+        let report = reconcile(
+            "sat",
+            &mint,
+            &EnclosureBooks::default(),
+            &backing,
+            &ledger,
+            &[],
+            None,
+            10_000,
+            60,
+        );
+        assert!(
+            !report
+                .findings
+                .iter()
+                .any(|finding| finding.category() == "vault_movement_without_intent"),
+            "{:?}",
+            report.findings
+        );
     }
 
     #[test]
