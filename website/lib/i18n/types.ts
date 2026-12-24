@@ -2,10 +2,13 @@ import type { Locale } from "@/lib/i18n/locales";
 
 export type DifficultyTier = "First" | "Moderate" | "High" | "Very High";
 
+export type CapabilityTier = "lab" | "shipped" | "reserved";
+
 export type RouteKey =
   | "home"
   | "industries"
   | "project"
+  | "capabilities"
   | "ecosystem"
   | "breakdown"
   | "contact";
@@ -72,6 +75,7 @@ export type SiteDictionary = {
       home: string;
       industries: string;
       project: string;
+      capabilities: string;
       ecosystem: string;
       breakdown: string;
       contact: string;
@@ -81,6 +85,7 @@ export type SiteDictionary = {
     footLinks: {
       industries: string;
       project: string;
+      capabilities: string;
       ecosystem: string;
       breakdown: string;
       contact: string;
@@ -233,6 +238,45 @@ export type SiteDictionary = {
     faqIntro: string;
     listingsEnglishOnly?: string;
   };
+  capabilitiesPage: {
+    kicker: string;
+    title: string;
+    lede: string;
+    legendHeading: string;
+    legendIntro: string;
+    legendItems: readonly { tier: CapabilityTier; body: string }[];
+    tierLabels: Record<CapabilityTier, string>;
+    keysNote: string;
+    profilesLabel: string;
+    sections: readonly {
+      id: string;
+      tier: CapabilityTier;
+      title: string;
+      intro: string;
+      bullets: readonly string[];
+      profiles?: string;
+      examinerLine?: string;
+      docLinks: readonly { label: string; path: string }[];
+      ecosystemNote?: string;
+    }[];
+    profileTableHeading: string;
+    profileTableIntro: string;
+    profileTableCaption: string;
+    profileColName: string;
+    profileColMint: string;
+    profileColConnectors: string;
+    profileColNetwork: string;
+    mintDoorsYes: string;
+    mintDoorsNo: string;
+    allProfilesLink: string;
+    profilesEnglishOnly?: string;
+    linkBreakdown: string;
+    linkEcosystem: string;
+    linkContact: string;
+    faqHeading: string;
+    faqIntro: string;
+    breadcrumbCurrent: string;
+  };
   breakdownPage: {
     kicker: string;
     title: string;
@@ -290,6 +334,7 @@ export type SiteDictionary = {
     calloutInviteCta: string;
     calloutCuCta: string;
     calloutProjectCta: string;
+    capabilitiesIndexCta: string;
     breadcrumbCurrent: string;
     techArticleHeadline: string;
     techArticleProficiency: string;
@@ -328,6 +373,7 @@ export type SiteDictionary = {
     project: readonly FaqItem[];
     breakdown: readonly FaqItem[];
     ecosystem: readonly FaqItem[];
+    capabilities: readonly FaqItem[];
   };
   glossaryTerms: readonly GlossaryTerm[];
   mailto: {

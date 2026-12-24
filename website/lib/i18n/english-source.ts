@@ -564,6 +564,29 @@ export const ECOSYSTEM_FAQS: readonly FaqItem[] = [
   },
 ] as const;
 
+export const CAPABILITIES_FAQS: readonly FaqItem[] = [
+  {
+    question: "How is this different from the Ecosystem page?",
+    answer:
+      "Capabilities lists Quay-native profiles, connectors and lab surfaces. Ecosystem catalogs third-party wallets and tools. A card’s status is not your institution’s allowlist.",
+  },
+  {
+    question: "What does Lab mean on this page?",
+    answer:
+      "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new beachhead connectors.",
+  },
+  {
+    question: "Where are private keys held?",
+    answer:
+      "Only inside mint/ and only on regtest or signet. The website and console never hold keys. Mainnet mint is refused by design.",
+  },
+  {
+    question: "Does this page certify our controls?",
+    answer:
+      "No. Everything here is control design for review. Quay does not confer regulatory approval, SOC attestation, PCI, or NACHA certification.",
+  },
+] as const;
+
 export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   {
     slug: "dual-control",

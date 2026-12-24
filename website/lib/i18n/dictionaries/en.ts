@@ -1,6 +1,7 @@
 import type { SiteDictionary } from "@/lib/i18n/types";
 import {
   BREAKDOWN_FAQS,
+  CAPABILITIES_FAQS,
   ECOSYSTEM_FAQS,
   GLOSSARY_TERMS,
   HOME_CONTENT,
@@ -33,6 +34,7 @@ export const enDictionary: SiteDictionary = {
       home: "Home",
       industries: "Industries",
       project: "Project",
+      capabilities: "Capabilities",
       ecosystem: "Ecosystem",
       breakdown: "Breakdown",
       contact: "Contact",
@@ -43,6 +45,7 @@ export const enDictionary: SiteDictionary = {
     footLinks: {
       industries: "Industries",
       project: "Project",
+      capabilities: "Capabilities",
       ecosystem: "Ecosystem",
       breakdown: "Breakdown",
       contact: "Contact",
@@ -123,6 +126,24 @@ export const enDictionary: SiteDictionary = {
         "Rust",
         "Bitcoin Commons",
         "open-source compliance tools",
+      ],
+      sitemapPriority: 0.85,
+      changeFrequency: "monthly",
+    },
+    capabilities: {
+      key: "capabilities",
+      path: "/capabilities",
+      navLabel: "Capabilities",
+      title: "Platform capabilities",
+      ogTitle: "What Quay profiles and lab surfaces provide today",
+      description:
+        "Capability index for Bitcoin Quay: shipped governance profiles, regtest and signet mint labs, inbound Lightning, treasury PSBT, and signet ops—with links to repo docs.",
+      keywords: [
+        "Bitcoin Quay capabilities",
+        "credit union mint lab",
+        "Quay profiles",
+        "integration allowlist",
+        "regtest signet mint",
       ],
       sitemapPriority: 0.85,
       changeFrequency: "monthly",
@@ -404,10 +425,159 @@ export const enDictionary: SiteDictionary = {
     calloutInviteCta: "View on GitHub",
     calloutCuCta: "Get credit union release updates",
     calloutProjectCta: "Explore the project",
+    capabilitiesIndexCta: "Browse the platform capability index",
     breadcrumbCurrent: "Full breakdown",
     techArticleHeadline: "How the node, rules and apps work together",
     techArticleProficiency: "Beginner",
     glossarySetName: "Bitcoin Quay glossary",
+  },
+  capabilitiesPage: {
+    kicker: "Capability index",
+    title: "Platform capabilities",
+    lede:
+      "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved beachhead connectors. This is not a vendor catalog.",
+    legendHeading: "How to read this page",
+    legendIntro: "Each section is tagged by maturity on the fork:",
+    legendItems: [
+      {
+        tier: "lab",
+        body: "Named profile TOML under quay/profiles/ plus lab scripts examiners can run. Regtest or signet only for mint surfaces.",
+      },
+      {
+        tier: "shipped",
+        body: "Default credit-union or SOC crosswalk profiles without new beachhead connectors.",
+      },
+      {
+        tier: "reserved",
+        body: "Connector or destination named in the catalog but refused until the profile lists it and a sidecar exists.",
+      },
+    ],
+    tierLabels: {
+      lab: "Lab",
+      shipped: "Shipped",
+      reserved: "Reserved",
+    },
+    keysNote:
+      "Private keys are allowed only inside mint/ on regtest or signet. quay/, website/, and console/ never hold keys.",
+    profilesLabel: "Profiles",
+    sections: [
+      {
+        id: "governance-evidence",
+        tier: "shipped",
+        title: "Governance and evidence",
+        intro:
+          "Dual control, hash-chained evidence, and totals-only core banking queries for examiner review.",
+        bullets: [
+          "Maker/checker approvals with self-approval blocked.",
+          "Append-only evidence log and vendor decision IDs on integrations.",
+          "Governance-only console path when the profile has no mint doors.",
+        ],
+        profiles: "credit-union.toml, soc-crosswalk.toml",
+        docLinks: [{ label: "QUAY.md", path: "QUAY.md" }],
+      },
+      {
+        id: "mint-examination",
+        tier: "lab",
+        title: "Mint and examination",
+        intro:
+          "Enclosed mint on regtest or signet with auditor tooling and vendor decision discipline.",
+        bullets: [
+          "credit-union-mint.toml and desk variant for examiner workflows.",
+          "mint-auditor compares settlement totals with mint books.",
+          "Lab regtest end-to-end script for repeatable exam runs.",
+        ],
+        profiles: "credit-union-mint.toml, credit-union-mint-desk.toml",
+        examinerLine:
+          "Examiners can run mint/lab/regtest-e2e.sh against the lab profile—no mainnet.",
+        docLinks: [
+          { label: "mint/README.md", path: "mint/README.md" },
+          { label: "regtest-e2e.sh", path: "mint/lab/regtest-e2e.sh" },
+        ],
+      },
+      {
+        id: "inbound-lightning",
+        tier: "lab",
+        title: "Inbound Lightning and member reach",
+        intro:
+          "Bring-your-own Lightning wallet (ZEUS) plus LNURL gateway and settlement-mint join with quote binding.",
+        bullets: [
+          "zeus-ln and lnurl-gateway on credit-union-mint-byow.toml only.",
+          "Shipped credit-union-mint.toml stays unchanged without BYOW connectors.",
+          "Member app shows core rail balance; wallet stays on the member device.",
+        ],
+        profiles: "credit-union-mint-byow.toml",
+        docLinks: [
+          { label: "BYOW integration plan", path: "docs/plans/byow-inbound-integration.md" },
+          { label: "CONNECTORS.md", path: "quay/CONNECTORS.md" },
+        ],
+        ecosystemNote: "See ZEUS and LNURL tools on the Ecosystem page",
+      },
+      {
+        id: "treasury-vault",
+        tier: "lab",
+        title: "Treasury and vault PSBT",
+        intro:
+          "Till sweep discipline plus operator PSBT enrollment through external coordinators (Sparrow / Specter).",
+        bullets: [
+          "vault_psbt_sweep intents gated through psbt-multisig on the treasury lab profile.",
+          "Coordinators run outside Quay; the gate checks PSBTs only.",
+          "Shipped mint profile refuses psbt-multisig and PQSB spend paths.",
+        ],
+        profiles: "credit-union-mint-treasury.toml",
+        docLinks: [
+          { label: "CONNECTORS.md", path: "quay/CONNECTORS.md" },
+          { label: "mint/README.md", path: "mint/README.md" },
+        ],
+      },
+      {
+        id: "monitoring-signet-ops",
+        tier: "lab",
+        title: "Monitoring and signet operations",
+        intro:
+          "Mining harbor plus mempool intelligence overlay rehearsed on signet before the shipped profile lists those connectors.",
+        bullets: [
+          "mempool-space and anti-fraud-circle on credit-union-signet-ops.toml.",
+          "Shipped credit-union.toml omits the intelligence lane until a sidecar exists.",
+          "mint-explorer rules apply on mint-desk profiles only.",
+        ],
+        profiles: "credit-union-signet-ops.toml",
+        docLinks: [{ label: "MEMPOOL.md", path: "quay/MEMPOOL.md" }],
+      },
+      {
+        id: "sidechain-beachheads",
+        tier: "reserved",
+        title: "Sidechain and beachhead gateways",
+        intro:
+          "Liquid, Ark, RSK, WBTC and related doors stay catalog-only—no sat credit until a profile and sidecar explicitly allow them.",
+        bullets: [
+          "Ecosystem beachhead category names tools under evaluation.",
+          "Quay refuses spend or custody paths not listed on the active profile.",
+          "Do not treat ecosystem status pills as authorization.",
+        ],
+        docLinks: [{ label: "CONNECTORS.md", path: "quay/CONNECTORS.md" }],
+        ecosystemNote: "Browse beachhead evaluations on the Ecosystem page",
+      },
+    ],
+    profileTableHeading: "Profiles quick reference",
+    profileTableIntro:
+      "Profile files live in quay/profiles/. Your institution approves connectors per profile—not per ecosystem card.",
+    profileTableCaption: "Quay profile files, mint doors, and networks",
+    profileColName: "Profile",
+    profileColMint: "Mint doors",
+    profileColConnectors: "Notable connectors",
+    profileColNetwork: "Network",
+    mintDoorsYes: "Yes",
+    mintDoorsNo: "No",
+    allProfilesLink: "All profiles on GitHub",
+    profilesEnglishOnly:
+      "Profile and connector names appear in English on all language editions.",
+    linkBreakdown: "How it is architected (Breakdown)",
+    linkEcosystem: "Third-party catalog (Ecosystem)",
+    linkContact: "Contact",
+    faqHeading: "Questions about capabilities",
+    faqIntro:
+      "How this index relates to ecosystem listings, lab profiles, and certification claims.",
+    breadcrumbCurrent: "Capabilities",
   },
   ecosystemPage: {
     kicker: "Ecosystem",
@@ -470,6 +640,7 @@ export const enDictionary: SiteDictionary = {
     project: PROJECT_FAQS,
     breakdown: BREAKDOWN_FAQS,
     ecosystem: ECOSYSTEM_FAQS,
+    capabilities: CAPABILITIES_FAQS,
   },
   glossaryTerms: [
     {
