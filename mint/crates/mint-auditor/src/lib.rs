@@ -888,7 +888,12 @@ units = ["sat"]
                         ),
                         "t0",
                     )?;
-                    ledger.decide(&actor("checker", Role::Checker), &id, Decision::Approve, "t1")?;
+                    ledger.decide(
+                        &actor("checker", Role::Checker),
+                        &id,
+                        Decision::Approve,
+                        "t1",
+                    )?;
                     ledger.record_outcome(
                         &actor("mint-auditor", Role::Service),
                         &id,
