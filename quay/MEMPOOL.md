@@ -35,6 +35,15 @@ Only the Compliance role can decide a `mint-explorer` enrollment. Maker/Checker 
 - PAN storage or ACH file generation
 - [Mempool Wallet](https://mempool.space) as a member wallet (that would be a later `BYO_WALLETS` name)
 
+## Lab profiles (signet ops stack)
+
+| Profile | Connectors |
+|---------|------------|
+| `credit-union-signet-ops.toml` | `mempool-space`, `anti-fraud-circle` (plus mining harbor); no `mint-explorer` |
+| `credit-union-mint-desk.toml` | `mint-explorer` on a mint profile; intelligence stays on signet-ops |
+
+Shipped `credit-union.toml`, `credit-union-mint.toml`, and `soc-crosswalk.toml` still refuse these names until Gil activates a non-lab profile.
+
 ## Activation
 
 None of these names are on shipped profiles.

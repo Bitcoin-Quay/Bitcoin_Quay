@@ -34,7 +34,7 @@ The schema and fixtures live in [`mint/fixtures/core-query/`](../mint/fixtures/c
 - No member identifiers, PAN, ACH, or keys
 - `member_liabilities_minor` is **reported**; the auditor does not equate it to mint notes outstanding
 
-Mint-lab tenants pass the JSON to `mint-auditor --core-totals <path>`. Governance-only tenants (`credit-union`, no enclosed mint) enroll `core-query` and skip the file.
+Mint-lab tenants pass the JSON to `mint-auditor --core-totals <path>` (or the joined loop `./mint/lab/examiner-mint-loop.sh` — see [`mint/docs/examiner-mint-loop.md`](../mint/docs/examiner-mint-loop.md)). Governance-only tenants (`credit-union`, no enclosed mint) enroll `core-query` and skip the file.
 
 ### Two tenant types, one file
 

@@ -53,6 +53,9 @@ Profiles:
 - `quay/MEMPOOL.md` — mempool overlay, separate from the enclosed mint. `mempool-space` is a shared intelligence instance (Anti-Fraud Circle first); `mint-explorer` is the mint desk's own explorer and is not general employee access. Neither name is on shipped allowlists. Public mempool.space is not these connectors.
 - `quay/profiles/soc-crosswalk.toml` — the same control set, plus criteria an auditor can test. `attestation = true` is rejected at load.
 - `quay/profiles/credit-union-mint.toml` — the lab profile for `mint/`: governed treasury intents, named destinations, units, thresholds, and alpha features.
+- `quay/profiles/credit-union-signet-ops.toml` — signet ops lab: mining harbor caps unchanged, plus private mempool intelligence (`mempool-space`, `anti-fraud-circle`); no mint doors.
+- `quay/profiles/credit-union-mint-desk.toml` — mint-desk lab: adds `mint-explorer` (Compliance decides) beside mint doors; intelligence stays on signet-ops.
+- `./mint/lab/signet-ops-rehearsal.sh` — loopback examiner rehearsal for signet Bitaxe approval, mainnet refusal, mint-explorer on mint-desk, and shipped profile refusal.
 
 ## The enclosed mint (`mint/`)
 
@@ -63,7 +66,7 @@ This is the only place in the repository where key custody is allowed. The mint 
 - `mint/crates/mint-core` — keyless types: configuration, the mainnet guard, units, named destinations, the `Door` trait, and the alpha locks.
 - `mint/crates/quay-mintd` — the mint service. It embeds Cashu CDK and adds the enclosure, core-banking operation ids, the reserve-close sweeper, issuance halts, threshold holds, and keyset rotation gated by Quay intents.
 - `mint/crates/mint-vault` — the `Vault` trait, BitVault and generic descriptor adapters, `vault-gate`, which lets a co-signer sign only spends that match an approved Quay intent, and a PQSB-SegWit gate that refuses every spend until a later activation.
-- `mint/crates/mint-auditor` — a read-only reconciler that compares notes outstanding with the till and the vault, optionally compares core-query totals JSON (`--core-totals`), and writes an examiner export.
+- `mint/crates/mint-auditor` — a read-only reconciler that compares notes outstanding with the till and the vault, optionally compares core-query totals JSON (`--core-totals`), and writes an examiner export. Joined loopback playbook: `./mint/lab/examiner-mint-loop.sh` and [`mint/docs/examiner-mint-loop.md`](mint/docs/examiner-mint-loop.md).
 - `mint/crates/mint-lab` — a simulated core bank, desk wallets, and end-to-end scenarios.
 
 Members never hold notes. The mint's notes are held by a few institutional desks. Member balances stay in the core banking system, and the mint sees only amounts and masked core operation ids.

@@ -112,6 +112,18 @@ The `alpha-rootstock` feature compiles a Rootstock beachhead door. Activation ne
 
 If either the config or the profile asks for the feature without all three, startup fails and names the missing lock. With all three set, the door is armed but still refuses every call, and the reserved `rbtc` unit is refused at the enclosure. rBTC is not `sat`.
 
+### Sidechain beachheads (examiner narrative)
+
+Liquid L-BTC, Rootstock rBTC, Ethereum WBTC, and Ark VTXO doors compile as read-only beachheads. Each uses its **own unit** (`lbtc`, `rbtc`, `wbtc`, `vtxo`). None may credit the enclosed mint's native `sat` ledger. Watch helpers refuse any path that would mix sidechain value into `sat`; spends stay disabled until a later activation Gil names.
+
+Ark inbound and stablecoin or tokenized-deposit mint gateways stay **deferred**; connector copy already reserves those lanes.
+
+Research memos in the Project store (`liquid-ark-beachheads.md`, `byow-rootstock-wbtc.md`) describe operator stories. Rehearse signet mining plus intelligence and mint-desk explorer allowlists with:
+
+```bash
+./mint/lab/signet-ops-rehearsal.sh
+```
+
 ### Ethereum WBTC (alpha, inactive)
 
 The `alpha-wbtc-eth` feature compiles an Ethereum WBTC beachhead door. Activation needs three locks:
@@ -180,6 +192,7 @@ quay-mintd --config mint/lab/regtest/mint.toml
 vault-gate --config mint/lab/regtest/gate.toml
 mint-auditor --config mint/lab/regtest/mint.toml --token-file secrets/auditor.token --out run/examiner-export.json
 mint-auditor ... --core-totals mint/fixtures/core-query/totals.match.json   # optional core-query beachhead
+./mint/lab/examiner-mint-loop.sh   # joined receive → audit → examiner export (see mint/docs/examiner-mint-loop.md)
 quay-lab propose --ledger run/quay-ledger.json --actor maker-1 --kind issuance_halt --connector cdk-mint --unit sat --ref change-42
 quay-lab decide --ledger run/quay-ledger.json --actor checker-1 --role checker --intent int-1 --approve
 ```

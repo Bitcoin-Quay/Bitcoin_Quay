@@ -13,6 +13,18 @@ Quay records **dual-controlled integration intents** for desk-scale mining and v
 
 Non-mining connectors (`core-query`, etc.) are unchanged.
 
+## Signet ops lab profile
+
+`quay/profiles/credit-union-signet-ops.toml` copies the credit-union mining table and adds the intelligence overlay (`mempool-space`, `anti-fraud-circle`). It still has **no mint doors**. Mainnet device cap stays **0**. Rehearse mining plus intelligence enrollment with:
+
+```bash
+./mint/lab/signet-ops-rehearsal.sh
+```
+
+## Selective sync (operator story)
+
+A credit union node can run with **selective sync** so the desk keeps a bounded UTXO set while Quay records governance separately. Quay does not fork Bitcoin consensus. Optional `quay/module.toml` names a module binary an operator may load beside their node; caps and sink pointers still live in the profile allowlist, not in marketing copy.
+
 ## Device caps (credit-union profile)
 
 | Network | Max approved `mining-device` intents |

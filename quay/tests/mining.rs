@@ -12,6 +12,12 @@ fn credit_union() -> Ledger {
     Ledger::from_profile(profile)
 }
 
+fn signet_ops() -> Ledger {
+    let profile =
+        Profile::load(profile_path("credit-union-signet-ops")).expect("signet-ops profile");
+    Ledger::from_profile(profile)
+}
+
 fn mining_device(
     network: MiningNetwork,
     device_class: &str,
@@ -306,6 +312,83 @@ fn custody_action_still_refused_for_vault_or_till_sink() {
         )
         .expect_err("custody");
     assert!(matches!(err, QuayError::ForbiddenAction(_)));
+}
+
+#[test]
+fn signet_ops_lab_keeps_mainnet_zero_and_approves_signet_bitaxe() {
+    let profile = Profile::load(profile_path("credit-union-signet-ops")).expect("profile");
+    let limits = profile.mining.expect("mining table");
+    assert_eq!(limits.max_mainnet_devices, 0);
+    assert_eq!(limits.max_signet_devices, 1);
+
+    let mut ledger = signet_ops();
+    let maker = actor("maker-1", Role::Maker);
+    let checker = actor("checker-1", Role::Checker);
+
+    let err = ledger
+        .create_intent(
+            &maker,
+            mining_device(
+                MiningNetwork::Mainnet,
+                "bitaxe",
+                SinkClass::Byo,
+                "bc1qexample",
+                "vd-mn-ops",
+            ),
+            "2026-12-01T12:00:00Z",
+        )
+        .expect_err("mainnet cap zero on signet-ops lab");
+    assert!(matches!(
+        err,
+        QuayError::MiningCapExceeded {
+            network,
+            max: 0
+        } if network == "mainnet"
+    ));
+
+    let id = ledger
+        .create_intent(
+            &maker,
+            mining_device(
+                MiningNetwork::Signet,
+                "bitaxe",
+                SinkClass::Till,
+                "tb1qsignet-ops",
+                "vd-sg-ops",
+            ),
+            "2026-12-01T12:01:00Z",
+        )
+        .expect("signet bitaxe");
+    ledger
+        .decide(&checker, &id, Decision::Approve, "2026-12-01T12:05:00Z")
+        .expect("approve under cap");
+
+    let pool = ledger
+        .create_intent(
+            &maker,
+            IntentRequest::mining_integration(
+                "commons-pool",
+                "vd-cp-ops",
+                MiningNetwork::Signet,
+                None,
+                SinkClass::Vault,
+                "tb1qcommons-ops",
+            ),
+            "2026-12-01T12:10:00Z",
+        )
+        .expect("commons on signet");
+    ledger
+        .decide(&checker, &pool, Decision::Approve, "2026-12-01T12:15:00Z")
+        .expect("approve commons");
+    assert_eq!(
+        ledger
+            .intents()
+            .iter()
+            .find(|intent| intent.id == id)
+            .expect("device intent")
+            .status,
+        Status::Approved
+    );
 }
 
 #[test]

@@ -17,6 +17,9 @@ export type NodeState = "simulated" | "verified" | "unverified" | "unsupported";
 export type Setup = {
   mode: "lab";
   profile: string;
+  governanceOnly?: {
+    summary: string;
+  };
   rolesReady: boolean;
   ready: boolean;
   banner: string;

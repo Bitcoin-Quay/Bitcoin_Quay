@@ -3,7 +3,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bitcoin::Address;
-use mint_auditor::{AuditReport, Auditor, MintAdmin};
+use mint_auditor::{AuditReport, Auditor, CoreTotals, MintAdmin, write_export};
 use mint_core::tokens::hash_token;
 use mint_core::{ChainSource, LabNetwork, LedgerStore, MemoryChain, MintdConfig, OperationId};
 use mint_vault::lab::{LabKey, lab_key};
@@ -538,8 +538,25 @@ backend = "fake"
         lab_vault.vault.policy().min_delay_blocks()
     }
 
+    /// Loads a core-query fixture from [`mint/fixtures/core-query/`](../fixtures/core-query/).
+    pub fn fixture_core_totals(name: &str) -> LabResult<CoreTotals> {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../fixtures/core-query")
+            .join(name);
+        let raw =
+            std::fs::read_to_string(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
+        serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", path.display()))
+    }
+
     /// Runs the auditor once against this lab.
     pub async fn audit(&self, with_core: bool) -> LabResult<AuditReport> {
+        let core = with_core.then(|| self.core.totals("sat"));
+        self.audit_with_core(core.as_ref()).await
+    }
+
+    /// Runs the auditor with an optional partner core totals report (for example
+    /// `totals.match.json` from the core-query beachhead).
+    pub async fn audit_with_core(&self, core: Option<&CoreTotals>) -> LabResult<AuditReport> {
         let auditor = Auditor::new(
             self.config.clone(),
             "mint-auditor",
@@ -558,14 +575,18 @@ backend = "fake"
                 .collect(),
             None => Vec::new(),
         };
-        let core = self.core.totals("sat");
-        let reports = auditor
-            .run(with_core.then_some(&core), &pending)
-            .await
-            .map_err(err)?;
+        let reports = auditor.run(core, &pending).await.map_err(err)?;
         reports
             .into_iter()
             .next()
             .ok_or_else(|| "the auditor returned no report".to_string())
+    }
+
+    /// Writes the examiner export JSON for the given core report (if any).
+    pub async fn write_examiner_export(&self, core: Option<&CoreTotals>) -> LabResult<PathBuf> {
+        let report = self.audit_with_core(core).await?;
+        let export = self.dir.join("examiner-export.json");
+        write_export(&export, &[report], None).map_err(err)?;
+        Ok(export)
     }
 }
