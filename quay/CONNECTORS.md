@@ -99,9 +99,11 @@ Some members hold **BTC-denominated** balances inside wallets that run on other 
 
 That path is a **connector catalog** entry (dual-controlled like BYO Lightning), not a mint float in the altcoin. Only vetted, BTC-denominated representations may flow through a beachhead door. Native altcoin units stay out of scope.
 
+Members do their own conversion first: they convert other coins into a BTC-denominated token on the same chain (for example WBTC on Ethereum) in their own wallet. They do not bridge or swap to native bitcoin themselves. The credit union's gateway is the bridge: it accepts only vetted BTC-denominated tokens, checks that each token is genuine, covers network fees and exchanges into the mint at its own rates. Holdings at rest are bitcoin; a credit union may keep some tokens to do business on those chains.
+
 ## Future: stablecoin and tokenized-deposit gateways (planned)
 
-**Stablecoins** and **tokenized deposits** may later join the enclosed mint as **optional gateways** (same pattern as sidechain beachheads: separate units, refuse-all until profile-enabled, no mixing into native `sat`). Copy and connector tables reserve this lane; nothing ships here until a credit-union profile and inbound spec say so.
+**Stablecoins** are planned as a **first-class gateway lane**, and **tokenized deposits** may follow, joining the enclosed mint as **optional gateways** (same pattern as sidechain beachheads: separate units, refuse-all until profile-enabled, no mixing into native `sat`). Copy and connector tables reserve this lane; nothing ships here until a credit-union profile and inbound spec say so.
 
 ### Protocol glue (`PROTOCOL_GLUE`)
 

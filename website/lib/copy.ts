@@ -26,7 +26,7 @@ export const MIT_LICENSE_URL = "https://opensource.org/license/mit";
 
 export const SITE_DATE_PUBLISHED = "2026-11-25";
 
-export const SITE_DATE_MODIFIED = "2026-12-08";
+export const SITE_DATE_MODIFIED = "2026-12-24";
 
 export const DESCRIPTION =
   "Bitcoin Quay helps credit unions and CDFIs run their own Bitcoin node and record who approved each change. It’s open source and built on the Bitcoin Commons BLVM node.";

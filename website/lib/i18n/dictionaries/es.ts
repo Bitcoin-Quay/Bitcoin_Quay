@@ -64,14 +64,10 @@ export const esDictionary: SiteDictionary = {
       "description": "Bitcoin Quay ayuda a las cooperativas de crédito y CDFI a administrar su propio nodo Bitcoin y registrar quién aprobó cada cambio. Es de código abierto y está construido sobre el nodo BLVM de Bitcoin Commons.",
       "keywords": [
         "Bitcoin Quay",
-        "Cumplimiento soberano de Bitcoin",
-        "Gobernanza de Bitcoin de código abierto",
-        "Bitcoin detrás de muros institucionales",
-        "Bifurcación de cumplimiento BLVM",
-        "Bifurcación de Bitcoin Commons",
         "cooperativa de crédito nodo bitcoin",
-        "Infraestructura CDFI Bitcoin",
-        "aprobaciones de Bitcoin de doble control"
+        "Nodo Bitcoin para CDFI",
+        "aprobación de dos personas",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -228,7 +224,7 @@ export const esDictionary: SiteDictionary = {
       "kicker": "Cómo funciona Quay",
       "heading": "Controles compartidos, reglas diferentes por sector",
       "intro": "Tanto una cooperativa de crédito como un hospital pueden requerir que dos personas aprueben un cambio. Trabajan con diferentes registros, por lo que necesitan reglas diferentes sobre qué permanece privado y qué sistemas pueden conectarse.",
-      "orderNote": "Para las cooperativas de crédito, estamos comenzando con la guía para el examen de la NCUA, el manual de TI de FFIEC y los informes SOC 1 y SOC 2. Otros sectores enfrentan requisitos diferentes, desde HIPAA y FERPA para privacidad hasta FedRAMP y CMMC para seguridad. Para los pagos, PCI DSS cubre los datos de la tarjeta y las Reglas operativas de NACHA rigen las transferencias ACH.",
+      "orderNote": "Para las cooperativas de crédito, empezamos con la guía de exámenes de la NCUA, el Manual de TI del FFIEC y los informes SOC 1 y SOC 2. Otros sectores siguen sus propias reglas, que figuran en la página de Industrias.",
       "layers": [
         {
           "name": "1. Nodo y controles",
@@ -401,9 +397,9 @@ export const esDictionary: SiteDictionary = {
   "capabilitiesPage": {
     "kicker": "Capability index",
     "title": "Platform capabilities",
-    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved beachhead connectors. This is not a vendor catalog.",
+    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved connectors. This is not a vendor catalog.",
     "legendHeading": "How to read this page",
-    "legendIntro": "Each section is tagged by maturity on the fork:",
+    "legendIntro": "Each section is tagged by how mature it is:",
     "legendItems": [
       {
         "tier": "lab",
@@ -411,7 +407,7 @@ export const esDictionary: SiteDictionary = {
       },
       {
         "tier": "shipped",
-        "body": "Default credit-union or SOC crosswalk profiles without new beachhead connectors."
+        "body": "Default credit-union or SOC crosswalk profiles without new connectors."
       },
       {
         "tier": "reserved",
@@ -433,7 +429,7 @@ export const esDictionary: SiteDictionary = {
         "intro": "Dual control, hash-chained evidence, and totals-only core banking queries for examiner review.",
         "bullets": [
           "Maker/checker approvals with self-approval blocked.",
-          "Append-only evidence log and vendor decision IDs on integrations.",
+          "Append-only log and vendor decision IDs on integrations.",
           "Governance-only console path when the profile has no mint doors."
         ],
         "profiles": "credit-union.toml, soc-crosswalk.toml",
@@ -533,10 +529,10 @@ export const esDictionary: SiteDictionary = {
       {
         "id": "sidechain-beachheads",
         "tier": "reserved",
-        "title": "Sidechain and beachhead gateways",
+        "title": "Bitcoin on other chains",
         "intro": "Liquid, Ark, RSK, WBTC and related doors stay catalog-only—no sat credit until a profile and sidecar explicitly allow them.",
         "bullets": [
-          "Ecosystem beachhead category names tools under evaluation.",
+          "The Bitcoin on other chains category on the Ecosystem page lists tools under evaluation.",
           "Quay refuses spend or custody paths not listed on the active profile.",
           "Do not treat ecosystem status pills as authorization."
         ],
@@ -546,7 +542,7 @@ export const esDictionary: SiteDictionary = {
             "path": "quay/CONNECTORS.md"
           }
         ],
-        "ecosystemNote": "Browse beachhead evaluations on the Ecosystem page"
+        "ecosystemNote": "See tools for bitcoin on other chains on the Ecosystem page"
       }
     ],
     "profileTableHeading": "Profiles quick reference",
@@ -601,7 +597,7 @@ export const esDictionary: SiteDictionary = {
     "contributorCardBody": "Abra las solicitudes de extracción en el repositorio público del MIT o envíe un correo electrónico si desea discutir un cambio en el diseño del control antes de comenzar.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Sesiones informativas y preguntas generales",
-    "generalCardBody": "Preguntas sobre nuestra hoja de ruta de código abierto, cruces de la industria o política de bifurcaciones.",
+    "generalCardBody": "Preguntas sobre la hoja de ruta, los marcos de cada industria o cómo Quay sigue a BLVM upstream.",
     "generalCardCta": "Envíe un correo electrónico al equipo",
     "breadcrumbCurrent": "Contacto"
   },
@@ -752,7 +748,7 @@ export const esDictionary: SiteDictionary = {
       "whyBehindTheWall": "Los hospitales necesitan una forma de revisar las conexiones de facturación sin incluir los detalles del paciente en el registro de cambios.",
       "controlThemes": [
         "Información de salud protegida excluida de los libros y registros de Quay",
-        "Solo conectores de facturación y cámara de compensación incluidos en la lista permitida",
+        "Solo conexiones aprobadas de facturación y cámaras de compensación",
         "Exportación de cumplimiento de solo lectura para revisores internos y externos"
       ],
       "targetFrameworks": [
@@ -853,12 +849,12 @@ export const esDictionary: SiteDictionary = {
       "whyItMatters": "La solicitud y la decisión muestran si participaron dos personas diferentes."
     },
     {
-      "name": "Registro de evidencia de solo anexar",
+      "name": "Registro de solo agregar",
       "whatItDoes": "Cada solicitud y decisión agrega un registro con la persona, la acción, la hora y cualquier ID de decisión del proveedor.",
       "whyItMatters": "Los revisores pueden reconstruir un cambio en el orden en que ocurrió."
     },
     {
-      "name": "Lista de integración permitida",
+      "name": "Conexiones aprobadas",
       "whatItDoes": "Las conexiones externas deben coincidir con un conector nombrado explícitamente en el perfil de industria activo. Los conectores desconocidos se rechazan automáticamente.",
       "whyItMatters": "Los revisores pueden comparar la conexión de un proveedor con la lista aprobada por la institución."
     },
@@ -884,7 +880,7 @@ export const esDictionary: SiteDictionary = {
     },
     {
       "item": "Almacenamiento PAN (número de tarjeta de pago)",
-      "reason": "Quay rechaza los números de tarjetas de pago para mantenerlos fuera del registro de pruebas."
+      "reason": "Quay rechaza los números de tarjetas de pago para mantenerlos fuera del registro."
     },
     {
       "item": "Generación de archivos ACH",
@@ -1010,7 +1006,7 @@ export const esDictionary: SiteDictionary = {
       },
       {
         "question": "What does Lab mean on this page?",
-        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new beachhead connectors."
+        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new connectors."
       },
       {
         "question": "Where are private keys held?",
@@ -1035,12 +1031,12 @@ export const esDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Registro de evidencia de solo anexar",
+      "term": "Registro de solo agregar",
       "definition": "Una historia que crece sumando registros. Una nueva decisión deja intacta la solicitud original."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Lista de integración permitida",
+      "term": "Conexiones aprobadas",
       "definition": "La lista de conexiones externas que permite un perfil. Quay bloquea las conexiones que faltan en la lista."
     },
     {
@@ -1055,7 +1051,7 @@ export const esDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Rechazo de seguridad duro",
+      "term": "Operación bloqueada",
       "definition": "Una operación que el software bloquea por diseño, como almacenar un número de tarjeta de pago."
     }
   ],
@@ -1073,8 +1069,8 @@ export const esDictionary: SiteDictionary = {
     "badge": "MIT · CONSTRUIDO SOBRE BLVM",
     "headline": "Verifique las transacciones de Bitcoin usted mismo.",
     "subheadline": "Herramientas de código abierto para ejecutar un nodo Bitcoin y documentar cambios, comenzando con las cooperativas de crédito y las CDFI.",
-    "nonCertShort": "Solo diseño de control (no una certificación)",
-    "footerLeft": "Bitcoin Quay · Diseño de control únicamente (no es una certificación)",
+    "nonCertShort": "No es una certificación",
+    "footerLeft": "Bitcoin Quay · No es una certificación",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -1088,9 +1084,9 @@ export const esDictionary: SiteDictionary = {
     "doNotCiteHeading": "No citar como",
     "doNotCiteItems": [
       "Una certificación SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP o CMMC",
-      "Una billetera de custodia, almacenamiento de claves o producto de envío de formato libre",
-      "Un producto que almacena PAN o genera archivos ACH",
-      "Una lista de directorio de ecosistema como conector de perfil autorizado o una certificación ISO/SOC compartida con un proveedor designado"
+      "Una billetera custodial, un almacén de claves o una billetera que envía a cualquier dirección",
+      "Un producto que almacena números de tarjeta o genera archivos ACH",
+      "Una ficha del ecosistema como conexión aprobada, o como una certificación compartida con un proveedor listado"
     ],
     "quayLexiconLine": "Muelle (/kiː/, pronunciado “llave”) es un desembarco a lo largo del agua. Bitcoin Quay ayuda a las instituciones a gestionar su propio nodo Bitcoin."
   },
@@ -1099,10 +1095,10 @@ export const esDictionary: SiteDictionary = {
       "Ejecutando un nodo completo de Bitcoin",
       "Construido sobre el nodo BLVM de Bitcoin Commons",
       "Controles de cumplimiento de Bitcoin de cooperativas de crédito y CDFI",
-      "Gobernanza de fabricante/verificador de control dual",
-      "Registros de evidencia de cumplimiento de solo agregar",
-      "Listas permitidas de integración",
-      "Diseño de evidencia de exámenes NCUA y FFIEC",
+      "Aprobación de dos personas",
+      "Registros de solo agregar",
+      "Conexiones aprobadas",
+      "Registros de examen de la NCUA y el FFIEC",
       "SOC 1 y SOC 2 controlan los pasos de peatones",
       "Mapeo de control HIPAA, FERPA, NERC CIP, FedRAMP y CMMC"
     ],

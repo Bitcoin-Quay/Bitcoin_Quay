@@ -64,14 +64,10 @@ export const gaDictionary: SiteDictionary = {
       "description": "Cuidíonn Bitcoin Quay le comhair chreidmheasa agus CFIanna a nód Bitcoin féin a reáchtáil agus taifead a dhéanamh ar cé a cheadaigh gach athrú. Tá sé foinse oscailte agus tógtha ar nód Bitcoin Commons BLVM.",
       "keywords": [
         "Bitcoin Quay",
-        "comhlíonadh ceannasach Bitcoin",
-        "foinse oscailte rialachas Bitcoin",
-        "Bitcoin taobh thiar de bhallaí institiúideacha",
-        "Forc comhlíonta BLVM",
-        "Forc Bitcoin Commons",
         "comhar creidmheasa nód Bitcoin",
-        "Bonneagar CFI Bitcoin",
-        "dé-rialú formheasanna Bitcoin"
+        "Nód Bitcoin do CDFI",
+        "ceadú beirte",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -228,7 +224,7 @@ export const gaDictionary: SiteDictionary = {
       "kicker": "Conas a oibríonn Quay",
       "heading": "Rialuithe comhroinnte, rialacha éagsúla de réir earnála",
       "intro": "D’fhéadfadh go n-éileodh comhar creidmheasa agus ospidéal beirt chun athrú a cheadú. Oibríonn siad le taifid éagsúla, mar sin tá rialacha éagsúla ag teastáil uathu maidir le cad a fhanann príobháideach agus cad iad na córais is féidir a nascadh.",
-      "orderNote": "Maidir le comhair chreidmheasa, táimid ag tosú le treoir scrúdaithe NCUA, Lámhleabhar TF FFIEC, agus tuairisciú SOC 1 agus SOC 2. Tá riachtanais éagsúla le sárú ag earnálacha eile, ó HIPAA agus FERPA maidir le príobháideacht go FedRAMP agus CMMC le haghaidh slándála. Maidir le híocaíochtaí, clúdaíonn PCI DSS sonraí cártaí agus rialaíonn Rialacha Oibriúcháin NACHA aistrithe ACH.",
+      "orderNote": "Maidir le comhair chreidmheasa, táimid ag tosú le treoir scrúdaithe an NCUA, Lámhleabhar TF an FFIEC, agus tuairisciú SOC 1 agus SOC 2. Leanann earnálacha eile a rialacha féin, atá liostaithe ar an leathanach Tionscail.",
       "layers": [
         {
           "name": "1. Nód agus rialuithe",
@@ -401,9 +397,9 @@ export const gaDictionary: SiteDictionary = {
   "capabilitiesPage": {
     "kicker": "Capability index",
     "title": "Platform capabilities",
-    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved beachhead connectors. This is not a vendor catalog.",
+    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved connectors. This is not a vendor catalog.",
     "legendHeading": "How to read this page",
-    "legendIntro": "Each section is tagged by maturity on the fork:",
+    "legendIntro": "Each section is tagged by how mature it is:",
     "legendItems": [
       {
         "tier": "lab",
@@ -411,7 +407,7 @@ export const gaDictionary: SiteDictionary = {
       },
       {
         "tier": "shipped",
-        "body": "Default credit-union or SOC crosswalk profiles without new beachhead connectors."
+        "body": "Default credit-union or SOC crosswalk profiles without new connectors."
       },
       {
         "tier": "reserved",
@@ -433,7 +429,7 @@ export const gaDictionary: SiteDictionary = {
         "intro": "Dual control, hash-chained evidence, and totals-only core banking queries for examiner review.",
         "bullets": [
           "Maker/checker approvals with self-approval blocked.",
-          "Append-only evidence log and vendor decision IDs on integrations.",
+          "Append-only log and vendor decision IDs on integrations.",
           "Governance-only console path when the profile has no mint doors."
         ],
         "profiles": "credit-union.toml, soc-crosswalk.toml",
@@ -533,10 +529,10 @@ export const gaDictionary: SiteDictionary = {
       {
         "id": "sidechain-beachheads",
         "tier": "reserved",
-        "title": "Sidechain and beachhead gateways",
+        "title": "Bitcoin on other chains",
         "intro": "Liquid, Ark, RSK, WBTC and related doors stay catalog-only—no sat credit until a profile and sidecar explicitly allow them.",
         "bullets": [
-          "Ecosystem beachhead category names tools under evaluation.",
+          "The Bitcoin on other chains category on the Ecosystem page lists tools under evaluation.",
           "Quay refuses spend or custody paths not listed on the active profile.",
           "Do not treat ecosystem status pills as authorization."
         ],
@@ -546,7 +542,7 @@ export const gaDictionary: SiteDictionary = {
             "path": "quay/CONNECTORS.md"
           }
         ],
-        "ecosystemNote": "Browse beachhead evaluations on the Ecosystem page"
+        "ecosystemNote": "See tools for bitcoin on other chains on the Ecosystem page"
       }
     ],
     "profileTableHeading": "Profiles quick reference",
@@ -601,7 +597,7 @@ export const gaDictionary: SiteDictionary = {
     "contributorCardBody": "Oscail iarratais ar tharraingt ar an stór poiblí MIT nó ar an ríomhphost más mian leat athrú ar dhearadh rialaithe a phlé sula dtosaíonn tú.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Mionteagasc & ceisteanna ginearálta",
-    "generalCardBody": "Ceisteanna faoinár treochlár foinse oscailte, faoi chrosbhealaí an tionscail, nó faoin mbeartas forc.",
+    "generalCardBody": "Ceisteanna faoin treochlár, faoi chreataí tionscail, nó faoin gcaoi a leanann Quay BLVM in aghaidh srutha.",
     "generalCardCta": "Seol ríomhphost chuig an bhfoireann",
     "breadcrumbCurrent": "Teagmháil"
   },
@@ -752,7 +748,7 @@ export const gaDictionary: SiteDictionary = {
       "whyBehindTheWall": "Teastaíonn bealach ó ospidéil chun naisc bhilleála a athbhreithniú gan sonraí othar a chur sa loga athraithe.",
       "controlThemes": [
         "Faisnéis sláinte faoi chosaint eisiata ó mhórleabhair agus logaí Quay",
-        "Nascóirí billeála agus tí imréitigh amháin ceadaithe",
+        "Naisc cheadaithe billeála agus imréitigh amháin",
         "Easpórtáil comhlíonta inléite amháin d'athbhreithneoirí inmheánacha agus seachtracha"
       ],
       "targetFrameworks": [
@@ -796,7 +792,7 @@ export const gaDictionary: SiteDictionary = {
     {
       "rank": 8,
       "slug": "government-civil",
-      "name": "Rialtas sibhialta (áitiúil, stát, feidearálach agus idirnáisiúnta)",
+      "name": "Rialtas Sibhialta (Áitiúil, Stáit, Feidearálach agus Idirnáisiúnta)",
       "shortName": "Rialtas Sibhialta",
       "difficulty": "Very High",
       "difficultyScore": 8,
@@ -853,12 +849,12 @@ export const gaDictionary: SiteDictionary = {
       "whyItMatters": "Léiríonn an t-iarratas agus an cinneadh ar ghlac beirt dhaoine éagsúla páirt ann."
     },
     {
-      "name": "Loga fianaise aguisín amháin",
+      "name": "Loga aguisín amháin",
       "whatItDoes": "Cuireann gach iarratas agus cinneadh taifead leis an duine, leis an ngníomh, leis an am agus le haon aitheantas ar chinneadh an díoltóra.",
       "whyItMatters": "Is féidir le hathbhreithneoirí athrú a athchruthú san ord ar tharla sé."
     },
     {
-      "name": "Liosta ceadaithe comhtháthú",
+      "name": "Naisc cheadaithe",
       "whatItDoes": "Ní mór do naisc sheachtracha teacht le cónascaire atá ainmnithe go sainráite i bpróifíl gníomhach an tionscail. Diúltaítear nascóirí anaithnid go huathoibríoch.",
       "whyItMatters": "Is féidir le hathbhreithneoirí nasc díoltóra a chur i gcomparáid leis an liosta a cheadaigh an institiúid."
     },
@@ -884,7 +880,7 @@ export const gaDictionary: SiteDictionary = {
     },
     {
       "item": "Stóráil PAN (uimhir chárta íocaíochta).",
-      "reason": "Diúltaíonn Quay uimhreacha cártaí íocaíochta chun iad a choinneáil amach as an loga fianaise."
+      "reason": "Diúltaíonn Quay d’uimhreacha cártaí íocaíochta chun iad a choinneáil as an loga."
     },
     {
       "item": "ACH giniúint comhad",
@@ -1010,7 +1006,7 @@ export const gaDictionary: SiteDictionary = {
       },
       {
         "question": "What does Lab mean on this page?",
-        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new beachhead connectors."
+        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new connectors."
       },
       {
         "question": "Where are private keys held?",
@@ -1035,12 +1031,12 @@ export const gaDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Loga fianaise aguisín amháin",
+      "term": "Loga aguisín amháin",
       "definition": "Stair a fhásann trí thaifid a chur leis. Fágann cinneadh nua an buniarratas slán."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Liosta ceadaithe comhtháthú",
+      "term": "Naisc cheadaithe",
       "definition": "Ceadaíonn an liosta de naisc sheachtracha próifíl. Blocann Quay naisc atá in easnamh ón liosta."
     },
     {
@@ -1055,7 +1051,7 @@ export const gaDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Diúltú sábháilteachta crua",
+      "term": "Oibríocht bhactha",
       "definition": "Oibríocht a dhéanann na bogearraí a bhlocáil trí dhearadh, mar uimhir chárta íocaíochta a stóráil."
     }
   ],
@@ -1073,8 +1069,8 @@ export const gaDictionary: SiteDictionary = {
     "badge": "MIT · TÓGTHA AR BLVM",
     "headline": "Fíoraigh idirbhearta Bitcoin duit féin.",
     "subheadline": "Uirlisí foinse oscailte chun nód Bitcoin a reáchtáil agus athruithe a dhoiciméadú, ag tosú le comhair chreidmheasa agus CFIanna.",
-    "nonCertShort": "Dearadh rialaithe amháin (ní deimhniú é)",
-    "footerLeft": "Bitcoin Quay · Dearadh rialaithe amháin (ní deimhniú)",
+    "nonCertShort": "Ní deimhniú é",
+    "footerLeft": "Bitcoin Quay · Ní deimhniú é",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -1088,9 +1084,9 @@ export const gaDictionary: SiteDictionary = {
     "doNotCiteHeading": "Ná luaigh mar",
     "doNotCiteItems": [
       "Deimhniú SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP, nó CMMC",
-      "Sparán coimeádta, stóras eochrach, nó táirge seolta saorfhoirme",
-      "Táirge a stórálann PANanna nó a ghineann comhaid ACH",
-      "Eolaire éiceachórais a liostaítear mar nascóir próifíle údaraithe nó mar fhianú ISO/SOC roinnte le díoltóir ainmnithe"
+      "Sparán coimeádta, stóráil eochracha nó sparán a sheolann chuig aon seoladh",
+      "Táirge a stórálann uimhreacha cártaí nó a ghineann comhaid ACH",
+      "Liostú éiceachórais mar nasc ceadaithe, nó mar dheimhniú a roinntear le díoltóir liostaithe"
     ],
     "quayLexiconLine": "Tuirlingt feadh an uisce is ea an ché (/kiː/, ar a dtugtar “eochair”). Cuidíonn Bitcoin Quay le hinstitiúidí a nód Bitcoin féin a reáchtáil."
   },
@@ -1099,10 +1095,10 @@ export const gaDictionary: SiteDictionary = {
       "Nód iomlán Bitcoin a rith",
       "Tógtha ar nód Bitcoin Commons BLVM",
       "Comhar creidmheasa agus CFI rialuithe comhlíonta Bitcoin",
-      "Rialachas déantóir/seiceálaí dé-rialaithe",
-      "Logaí fianaise comhlíonta amháin a ghabhann leis",
-      "Ceadaithe lánpháirtithe",
-      "Dearadh fianaise scrúduithe NCUA agus FFIEC",
+      "Faomhadh beirte",
+      "Logaí aguisín amháin",
+      "Naisc cheadaithe",
+      "Taifid scrúdaithe NCUA agus FFIEC",
       "rialaíonn SOC 1 agus SOC 2 crosbhealaí",
       "HIPAA, FERPA, NERC CIP, FedRAMP, agus mapáil rialaithe CMMC"
     ],

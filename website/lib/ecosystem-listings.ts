@@ -12,7 +12,8 @@ export type EcosystemCategoryId =
   | "post-quantum"
   | "intelligence"
   | "node-and-mining"
-  | "sidechain-beachheads";
+  | "sidechain-beachheads"
+  | "stablecoins";
 
 export type EcosystemCategory = {
   id: EcosystemCategoryId;
@@ -54,12 +55,12 @@ export const ECOSYSTEM_CATEGORIES: readonly EcosystemCategory[] = [
   {
     id: "treasury-vaults",
     heading: "Treasury vaults",
-    note: "For the institution’s own reserves.",
+    note: "For the institution’s own reserves. Three of these are research designs for reserves meant to withstand a future quantum attack.",
   },
   {
     id: "post-quantum",
     heading: "Post-quantum proposals",
-    note: "Draft changes to Bitcoin that Quay is following. None is active on Bitcoin, and none can hold or move funds.",
+    note: "Draft changes to Bitcoin that Quay is tracking. None is active, and none can hold or move funds. An institution can record, with two approvals, which proposals it tracks.",
   },
   {
     id: "intelligence",
@@ -73,9 +74,14 @@ export const ECOSYSTEM_CATEGORIES: readonly EcosystemCategory[] = [
   },
   {
     id: "sidechain-beachheads",
-    heading: "Sidechains & BTC-Adjacent Gateways",
+    heading: "Bitcoin on other chains",
     note:
-      "Optional gateways for vetted BTC-denominated assets (sidechains, wrapped bitcoin, and similar). Each gateway stays disabled until a profile turns it on; balances stay separate from native bitcoin until exchange. Quay does not support altcoin assets. Altcoin-chain wallets may join the catalog so an institution can reach BTC-denominated balances those wallets hold (read or pay). Stablecoins and tokenized deposits may become additional optional mint gateways later.",
+      "Some members hold coins on other blockchains. They convert those coins into a bitcoin token on the same chain, such as WBTC on Ethereum, before sending anything to the credit union. The credit union’s gateway accepts only bitcoin tokens: it checks that each token is genuine, covers the network fees and brings the bitcoin into the mint at the credit union’s rates. Each gateway stays off until the credit union’s profile turns it on, and Quay tracks these balances separately from native bitcoin until they are exchanged. A credit union may keep some tokens to do business on those chains, but its holdings at rest are bitcoin.",
+  },
+  {
+    id: "stablecoins",
+    heading: "Stablecoins",
+    note: "Planned. Stablecoins are dollar tokens, so Quay would keep them in their own balance, separate from bitcoin. Gateways would accept bitcoin tokens and a small number of vetted stablecoins. No other coins.",
   },
 ] as const;
 
@@ -127,7 +133,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "AGPL-3.0-or-later",
     quayFit:
-      "Members would pay a credit union’s Lightning invoice directly from ZEUS.",
+      "Members pay the credit union’s Lightning invoices directly from ZEUS.",
   },
   {
     id: "blixt-ln",
@@ -158,9 +164,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
     docsUrl: "https://guides.getalby.com/user-guide/alby-hub",
     license: "Apache-2.0",
     quayFit:
-      "Members could pay invoices directly from their own hub.",
-    note:
-      "The proposed connection also supports LNURL payment links.",
+      "Members pay invoices or LNURL payment links directly from their own hub.",
   },
   {
     id: "phoenix",
@@ -299,8 +303,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
     docsUrl:
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
-    quayFit: "The proposed connection would label invoices with the corresponding operation ID.",
-    note: "Staff could then trace an invoice back to the original request.",
+    quayFit: "Each invoice carries the operation ID, so staff can trace it back to the original request.",
   },
   {
     id: "settlement-galoy",
@@ -330,9 +333,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Community specs (LUDs)",
     quayFit:
-      "The planned gateway would give each payment its own Lightning Address link.",
-    note:
-      "The link would specify the exact invoice amount.",
+      "Each payment gets its own Lightning Address link for the exact invoice amount.",
   },
   {
     id: "pqsb-vault",
@@ -364,7 +365,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT",
     quayFit:
-      "Quay has reserved a name for this vault so an institution could choose it later. Nothing is connected yet.",
+      "Planned. Nothing is connected yet.",
     note:
       "Unaudited research. Most Bitcoin nodes would not relay these transactions today.",
   },
@@ -380,7 +381,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "MIT (GPU headers GPL-3.0)",
     quayFit:
-      "Quay has reserved a name for this vault so an institution could choose it later. Nothing is connected yet.",
+      "Planned. Nothing is connected yet.",
     note:
       "Unaudited work in progress. Most Bitcoin nodes would not relay these transactions today.",
   },
@@ -410,7 +411,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
     license: "BSD-3-Clause",
     quayFit:
-      "An institution could record, with two approvals, that it is following this proposal.",
+      "Tracked for reference only.",
     note:
       "Draft only. It would need a Bitcoin soft fork, and it does not add a post-quantum signature.",
   },
@@ -425,7 +426,7 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/bitcoin/bips/pull/2407",
     license: "BIP draft",
     quayFit:
-      "An institution could record, with two approvals, that it is following this proposal.",
+      "Tracked for reference only.",
     note:
       "Draft only. Bitcoin would need further changes before anyone could use it.",
   },
@@ -434,13 +435,13 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
     category: "post-quantum",
     name: "Waystone",
     tagline:
-      "A December 2026 proposal to upgrade Bitcoin’s cryptography, with optional SHRINCS and P-521 signatures.",
+      "A 2026 proposal to upgrade Bitcoin’s cryptography, with optional SHRINCS and P-521 signatures.",
     status: "evaluation",
     docsUrl:
       "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
     license: "Design discussion",
     quayFit:
-      "An institution could record, with two approvals, that it is following this proposal. Quay does not favor it over Hashstone.",
+      "Tracked for reference only. Quay does not favor it over Hashstone.",
     note:
       "Discussion only. Only a spending path that requires SHRINCS would be post-quantum; P-521 alone is not.",
   },
@@ -449,13 +450,13 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
     category: "post-quantum",
     name: "Hashstone",
     tagline:
-      "An alternative December 2026 proposal that keeps today’s signatures available alongside optional SHRINCS and P-521.",
+      "An alternative 2026 proposal that keeps today’s signatures available alongside optional SHRINCS and P-521.",
     status: "evaluation",
     docsUrl:
       "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
     license: "Design discussion",
     quayFit:
-      "An institution could record, with two approvals, that it is following this proposal. Quay does not favor it over Waystone.",
+      "Tracked for reference only. Quay does not favor it over Waystone.",
     note:
       "Discussion only. Only a spending path that requires SHRINCS would be post-quantum; P-521 alone is not.",
   },
@@ -551,9 +552,9 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Elements / Liquid ecosystem",
     quayFit:
-      "Quay would track L-BTC separately from the institution’s bitcoin balance.",
+      "L-BTC sent to the credit union through this optional gateway would be exchanged for native bitcoin and held in the credit union’s vault. Until then, Quay tracks L-BTC separately.",
     note:
-      "Incoming L-BTC payments are disabled.",
+      "Incoming L-BTC payments are off until the credit union’s profile turns them on.",
   },
   {
     id: "rootstock-beachhead",
@@ -567,9 +568,9 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Rootstock ecosystem (varies)",
     quayFit:
-      "For transfers to the credit union through this optional mint gateway, rBTC would be exchanged for native bitcoin. The credit union would hold that bitcoin in its vault.",
+      "The credit union exchanges rBTC it receives through this optional gateway for native bitcoin and holds that bitcoin in its vault. Until the exchange, Quay tracks rBTC separately.",
     note:
-      "The gateway would accept only rBTC on Rootstock. Until the exchange, Quay would track rBTC separately from native bitcoin.",
+      "The gateway accepts rBTC only. Members convert any other Rootstock tokens to rBTC in their own wallets first.",
   },
   {
     id: "wbtc-eth-beachhead",
@@ -583,9 +584,9 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "WBTC ecosystem (varies)",
     quayFit:
-      "For transfers to the credit union through this optional mint gateway, WBTC would be exchanged for native bitcoin. The credit union would hold that bitcoin in its vault.",
+      "The credit union exchanges WBTC it receives through this optional gateway for native bitcoin and holds that bitcoin in its vault. Until the exchange, Quay tracks WBTC separately.",
     note:
-      "The gateway would accept WBTC only, not ETH or other Ethereum tokens. Until the exchange, Quay would track WBTC separately from native bitcoin.",
+      "The gateway accepts WBTC only, never ETH or other Ethereum tokens. Members convert other tokens to WBTC in their own wallets, and the credit union checks that the WBTC is genuine.",
   },
   {
     id: "ark-beachhead",
@@ -598,9 +599,24 @@ export const ECOSYSTEM_LISTINGS: readonly EcosystemListing[] = [
       "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
     license: "Ark ecosystem (varies)",
     quayFit:
-      "The connection would stay off until the rules for receiving Ark payments are in place.",
+      "The connection stays off until the rules for receiving Ark payments are in place.",
     note:
       "Quay would track Ark balances separately.",
+  },
+  {
+    id: "stablecoin-gateways",
+    category: "stablecoins",
+    name: "Stablecoin gateways (planned)",
+    tagline:
+      "Dollar-backed tokens that many members already use. Each stablecoin depends on its issuer’s reserves and its issuer’s ability to freeze tokens.",
+    status: "pre-alpha",
+    docsUrl:
+      "https://github.com/Bitcoin-Quay/Bitcoin_Quay/blob/main/quay/CONNECTORS.md",
+    license: "Varies by issuer",
+    quayFit:
+      "The credit union would accept a short list of vetted stablecoins and keep them in their own dollar balance, never counted as bitcoin.",
+    note:
+      "Tokenized deposits from banks may follow the same pattern later. Nothing is connected yet.",
   },
 ] as const;
 

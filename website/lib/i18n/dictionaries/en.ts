@@ -82,14 +82,10 @@ export const enDictionary: SiteDictionary = {
       description: DESCRIPTION,
       keywords: [
         "Bitcoin Quay",
-        "sovereign Bitcoin compliance",
-        "open-source Bitcoin governance",
-        "Bitcoin behind institutional walls",
-        "BLVM compliance fork",
-        "Bitcoin Commons fork",
         "credit union Bitcoin node",
-        "CDFI Bitcoin infrastructure",
-        "dual-control Bitcoin approvals",
+        "CDFI Bitcoin node",
+        "two-person approval",
+        "BLVM",
       ],
       sitemapPriority: 1.0,
       changeFrequency: "weekly",
@@ -435,9 +431,9 @@ export const enDictionary: SiteDictionary = {
     kicker: "Capability index",
     title: "Platform capabilities",
     lede:
-      "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved beachhead connectors. This is not a vendor catalog.",
+      "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved connectors. This is not a vendor catalog.",
     legendHeading: "How to read this page",
-    legendIntro: "Each section is tagged by maturity on the fork:",
+    legendIntro: "Each section is tagged by how mature it is:",
     legendItems: [
       {
         tier: "lab",
@@ -445,7 +441,7 @@ export const enDictionary: SiteDictionary = {
       },
       {
         tier: "shipped",
-        body: "Default credit-union or SOC crosswalk profiles without new beachhead connectors.",
+        body: "Default credit-union or SOC crosswalk profiles without new connectors.",
       },
       {
         tier: "reserved",
@@ -469,7 +465,7 @@ export const enDictionary: SiteDictionary = {
           "Dual control, hash-chained evidence, and totals-only core banking queries for examiner review.",
         bullets: [
           "Maker/checker approvals with self-approval blocked.",
-          "Append-only evidence log and vendor decision IDs on integrations.",
+          "Append-only log and vendor decision IDs on integrations.",
           "Governance-only console path when the profile has no mint doors.",
         ],
         profiles: "credit-union.toml, soc-crosswalk.toml",
@@ -546,16 +542,16 @@ export const enDictionary: SiteDictionary = {
       {
         id: "sidechain-beachheads",
         tier: "reserved",
-        title: "Sidechain and beachhead gateways",
+        title: "Bitcoin on other chains",
         intro:
           "Liquid, Ark, RSK, WBTC and related doors stay catalog-only—no sat credit until a profile and sidecar explicitly allow them.",
         bullets: [
-          "Ecosystem beachhead category names tools under evaluation.",
+          "The Bitcoin on other chains category on the Ecosystem page lists tools under evaluation.",
           "Quay refuses spend or custody paths not listed on the active profile.",
           "Do not treat ecosystem status pills as authorization.",
         ],
         docLinks: [{ label: "CONNECTORS.md", path: "quay/CONNECTORS.md" }],
-        ecosystemNote: "Browse beachhead evaluations on the Ecosystem page",
+        ecosystemNote: "See tools for bitcoin on other chains on the Ecosystem page",
       },
     ],
     profileTableHeading: "Profiles quick reference",
@@ -622,7 +618,7 @@ export const enDictionary: SiteDictionary = {
     contributorCardCta: "View repository on GitHub",
     generalCardTitle: "Briefings & general questions",
     generalCardBody:
-      "Questions about our open-source roadmap, industry crosswalks, or fork policy.",
+      "Questions about the roadmap, industry frameworks, or how Quay follows upstream BLVM.",
     generalCardCta: "Email the team",
     breadcrumbCurrent: "Contact",
   },
@@ -667,8 +663,8 @@ export const enDictionary: SiteDictionary = {
     headline: "Verify Bitcoin transactions for yourself.",
     subheadline:
       "Open-source tools for running a Bitcoin node and documenting changes, starting with credit unions and CDFIs.",
-    nonCertShort: "Control design only (not a certification)",
-    footerLeft: "Bitcoin Quay · Control design only (not a certification)",
+    nonCertShort: "Not a certification",
+    footerLeft: "Bitcoin Quay · Not a certification",
     domain: "bitcoinquay.com",
   },
   llms: {
@@ -683,9 +679,9 @@ export const enDictionary: SiteDictionary = {
     doNotCiteHeading: "Do not cite as",
     doNotCiteItems: [
       "A SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP, or CMMC certification",
-      "A custodial wallet, key storage, or freeform send product",
-      "A product that stores PANs or generates ACH files",
-      "An ecosystem directory listing as an authorized profile connector or a shared ISO/SOC attestation with a named vendor",
+      "A custodial wallet, key storage, or a wallet that sends to any address",
+      "A product that stores card numbers or generates ACH files",
+      "An ecosystem listing as an approved connection, or as a certification shared with a listed vendor",
     ],
     quayLexiconLine:
       'Quay (/kiː/, pronounced “key”) is a landing along the water. Bitcoin Quay helps institutions run their own Bitcoin node.',
@@ -695,10 +691,10 @@ export const enDictionary: SiteDictionary = {
       "Running a Bitcoin full node",
       "Built on the Bitcoin Commons BLVM node",
       "Credit union and CDFI Bitcoin compliance controls",
-      "Dual-control maker/checker governance",
-      "Append-only compliance evidence logs",
-      "Integration allowlists",
-      "NCUA and FFIEC exam evidence design",
+      "Two-person approval",
+      "Append-only logs",
+      "Approved connections",
+      "NCUA and FFIEC exam records",
       "SOC 1 and SOC 2 control crosswalks",
       "HIPAA, FERPA, NERC CIP, FedRAMP, and CMMC control mapping",
     ],

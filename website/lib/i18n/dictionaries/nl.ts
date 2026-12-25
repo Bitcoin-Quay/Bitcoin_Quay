@@ -64,14 +64,10 @@ export const nlDictionary: SiteDictionary = {
       "description": "Bitcoin Quay helpt kredietverenigingen en CDFI's hun eigen Bitcoin-knooppunt te runnen en vast te leggen wie elke wijziging heeft goedgekeurd. Het is open source en gebouwd op het Bitcoin Commons BLVM-knooppunt.",
       "keywords": [
         "Bitcoin Quay",
-        "soevereine naleving van Bitcoin",
-        "open source Bitcoin-beheer",
-        "Bitcoin achter institutionele muren",
-        "BLVM-conformiteitsvork",
-        "Bitcoin Commons-vork",
         "kredietunie Bitcoin-knooppunt",
-        "CDFI Bitcoin-infrastructuur",
-        "Bitcoin-goedkeuringen met dubbele controle"
+        "Bitcoin-node voor CDFI’s",
+        "goedkeuring voor twee personen",
+        "BLVM"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -228,7 +224,7 @@ export const nlDictionary: SiteDictionary = {
       "kicker": "Hoe Quay werkt",
       "heading": "Gedeelde controles, verschillende regels per sector",
       "intro": "Een kredietvereniging en een ziekenhuis kunnen beide van twee mensen eisen dat ze een wijziging goedkeuren. Ze werken met verschillende records, dus hebben ze verschillende regels nodig voor wat privé blijft en welke systemen verbinding kunnen maken.",
-      "orderNote": "Voor kredietverenigingen beginnen we met NCUA-examenbegeleiding, het FFIEC IT-handboek en SOC 1- en SOC 2-rapportage. Andere sectoren hebben te maken met andere eisen, van HIPAA en FERPA voor privacy tot FedRAMP en CMMC voor beveiliging. Voor betalingen dekt PCI DSS kaartgegevens en zijn de NACHA Operating Rules van toepassing op ACH-overdrachten.",
+      "orderNote": "Voor kredietunies beginnen we met de examenrichtlijnen van de NCUA, het IT-handboek van de FFIEC en SOC 1- en SOC 2-rapportage. Andere sectoren volgen hun eigen regels, vermeld op de pagina Industrieën.",
       "layers": [
         {
           "name": "1. Knooppunt en bedieningselementen",
@@ -401,9 +397,9 @@ export const nlDictionary: SiteDictionary = {
   "capabilitiesPage": {
     "kicker": "Capability index",
     "title": "Platform capabilities",
-    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved beachhead connectors. This is not a vendor catalog.",
+    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved connectors. This is not a vendor catalog.",
     "legendHeading": "How to read this page",
-    "legendIntro": "Each section is tagged by maturity on the fork:",
+    "legendIntro": "Each section is tagged by how mature it is:",
     "legendItems": [
       {
         "tier": "lab",
@@ -411,7 +407,7 @@ export const nlDictionary: SiteDictionary = {
       },
       {
         "tier": "shipped",
-        "body": "Default credit-union or SOC crosswalk profiles without new beachhead connectors."
+        "body": "Default credit-union or SOC crosswalk profiles without new connectors."
       },
       {
         "tier": "reserved",
@@ -433,7 +429,7 @@ export const nlDictionary: SiteDictionary = {
         "intro": "Dual control, hash-chained evidence, and totals-only core banking queries for examiner review.",
         "bullets": [
           "Maker/checker approvals with self-approval blocked.",
-          "Append-only evidence log and vendor decision IDs on integrations.",
+          "Append-only log and vendor decision IDs on integrations.",
           "Governance-only console path when the profile has no mint doors."
         ],
         "profiles": "credit-union.toml, soc-crosswalk.toml",
@@ -533,10 +529,10 @@ export const nlDictionary: SiteDictionary = {
       {
         "id": "sidechain-beachheads",
         "tier": "reserved",
-        "title": "Sidechain and beachhead gateways",
+        "title": "Bitcoin on other chains",
         "intro": "Liquid, Ark, RSK, WBTC and related doors stay catalog-only—no sat credit until a profile and sidecar explicitly allow them.",
         "bullets": [
-          "Ecosystem beachhead category names tools under evaluation.",
+          "The Bitcoin on other chains category on the Ecosystem page lists tools under evaluation.",
           "Quay refuses spend or custody paths not listed on the active profile.",
           "Do not treat ecosystem status pills as authorization."
         ],
@@ -546,7 +542,7 @@ export const nlDictionary: SiteDictionary = {
             "path": "quay/CONNECTORS.md"
           }
         ],
-        "ecosystemNote": "Browse beachhead evaluations on the Ecosystem page"
+        "ecosystemNote": "See tools for bitcoin on other chains on the Ecosystem page"
       }
     ],
     "profileTableHeading": "Profiles quick reference",
@@ -601,7 +597,7 @@ export const nlDictionary: SiteDictionary = {
     "contributorCardBody": "Open pull-aanvragen in de openbare MIT-repository of e-mail als u een wijziging in het besturingsontwerp wilt bespreken voordat u begint.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Briefings en algemene vragen",
-    "generalCardBody": "Vragen over onze open-source roadmap, oversteekplaatsen in de sector of het fork-beleid.",
+    "generalCardBody": "Vragen over de roadmap, sectorkaders of hoe Quay upstream BLVM volgt.",
     "generalCardCta": "E-mail het team",
     "breadcrumbCurrent": "Contacteer"
   },
@@ -752,7 +748,7 @@ export const nlDictionary: SiteDictionary = {
       "whyBehindTheWall": "Ziekenhuizen hebben een manier nodig om factureringsverbindingen te bekijken zonder patiëntgegevens in het wijzigingslogboek op te nemen.",
       "controlThemes": [
         "Beschermde gezondheidsinformatie uitgesloten van Quay-grootboeken en logboeken",
-        "Alleen connectoren voor facturering en clearinghouse die op de toelatingslijst staan",
+        "Alleen goedgekeurde aansluitingen voor facturering en clearinghuizen",
         "Alleen-lezen compliance-export voor interne en externe reviewers"
       ],
       "targetFrameworks": [
@@ -796,7 +792,7 @@ export const nlDictionary: SiteDictionary = {
     {
       "rank": 8,
       "slug": "government-civil",
-      "name": "Burgerlijk bestuur (lokaal, provinciaal, federaal en internationaal)",
+      "name": "Burgerlijk bestuur (lokaal, staat, federaal en internationaal)",
       "shortName": "Burgerlijk bestuur",
       "difficulty": "Very High",
       "difficultyScore": 8,
@@ -853,12 +849,12 @@ export const nlDictionary: SiteDictionary = {
       "whyItMatters": "Uit het verzoek en de beslissing blijkt of er twee verschillende personen hebben deelgenomen."
     },
     {
-      "name": "Alleen bewijslogboek toevoegen",
+      "name": "Alleen-toevoegen-logboek",
       "whatItDoes": "Bij elk verzoek en elke beslissing wordt een record toegevoegd met de persoon, actie, tijd en eventuele beslissings-ID van de leverancier.",
       "whyItMatters": "Reviewers kunnen een verandering reconstrueren in de volgorde waarin deze heeft plaatsgevonden."
     },
     {
-      "name": "Toelatingslijst voor integratie",
+      "name": "Goedgekeurde aansluitingen",
       "whatItDoes": "Externe verbindingen moeten overeenkomen met een connector die expliciet wordt genoemd in het actieve brancheprofiel. Onbekende connectoren worden automatisch geweigerd.",
       "whyItMatters": "Reviewers kunnen een leverancierskoppeling vergelijken met de lijst die de instelling heeft goedgekeurd."
     },
@@ -884,7 +880,7 @@ export const nlDictionary: SiteDictionary = {
     },
     {
       "item": "PAN-opslag (betaalkaartnummer).",
-      "reason": "Quay weigert betaalkaartnummers om ze uit het bewijslogboek te houden."
+      "reason": "Quay weigert betaalkaartnummers, zodat ze buiten het logboek blijven."
     },
     {
       "item": "ACH-bestand genereren",
@@ -1010,7 +1006,7 @@ export const nlDictionary: SiteDictionary = {
       },
       {
         "question": "What does Lab mean on this page?",
-        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new beachhead connectors."
+        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new connectors."
       },
       {
         "question": "Where are private keys held?",
@@ -1035,12 +1031,12 @@ export const nlDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Alleen bewijslogboek toevoegen",
+      "term": "Alleen-toevoegen-logboek",
       "definition": "Een geschiedenis die groeit door records toe te voegen. Een nieuw besluit laat het oorspronkelijke verzoek intact."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Toelatingslijst voor integratie",
+      "term": "Goedgekeurde aansluitingen",
       "definition": "De lijst met externe verbindingen die een profiel toestaat. Quay blokkeert verbindingen die ontbreken in de lijst."
     },
     {
@@ -1055,7 +1051,7 @@ export const nlDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Harde veiligheidsweigering",
+      "term": "Geblokkeerde bewerking",
       "definition": "Een handeling die de software door het ontwerp blokkeert, zoals het opslaan van een betaalkaartnummer."
     }
   ],
@@ -1073,8 +1069,8 @@ export const nlDictionary: SiteDictionary = {
     "badge": "MIT · GEBOUWD OP BLVM",
     "headline": "Controleer Bitcoin-transacties zelf.",
     "subheadline": "Open-sourcetools voor het runnen van een Bitcoin-knooppunt en het documenteren van wijzigingen, te beginnen met kredietverenigingen en CDFI's.",
-    "nonCertShort": "Alleen controleontwerp (geen certificering)",
-    "footerLeft": "Bitcoin Quay · Alleen controleontwerp (geen certificering)",
+    "nonCertShort": "Geen certificering",
+    "footerLeft": "Bitcoin Quay · Geen certificering",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -1088,9 +1084,9 @@ export const nlDictionary: SiteDictionary = {
     "doNotCiteHeading": "Citeer niet als",
     "doNotCiteItems": [
       "Een SOC-, PCI-, NACHA-, HIPAA-, FERPA-, FedRAMP- of CMMC-certificering",
-      "Een bewaarportemonnee, sleutelopslag of freeform-verzendproduct",
-      "Een product dat PAN's opslaat of ACH-bestanden genereert",
-      "Een ecosysteemmapvermelding als geautoriseerde profielconnector of een gedeeld ISO/SOC-attest met een genoemde leverancier"
+      "Een bewaarwallet, sleutelopslag of een wallet die naar elk adres verstuurt",
+      "Een product dat kaartnummers opslaat of ACH-bestanden aanmaakt",
+      "Een vermelding in het ecosysteem als goedgekeurde aansluiting, of als certificering die met een vermelde leverancier wordt gedeeld"
     ],
     "quayLexiconLine": "Kade (/kiː/, uitgesproken als “sleutel”) is een aanlegsteiger langs het water. Bitcoin Quay helpt instellingen hun eigen Bitcoin-knooppunt te runnen."
   },
@@ -1099,10 +1095,10 @@ export const nlDictionary: SiteDictionary = {
       "Een volledig Bitcoin-knooppunt uitvoeren",
       "Gebouwd op het Bitcoin Commons BLVM-knooppunt",
       "Credit Union en CDFI Bitcoin-nalevingscontroles",
-      "Dual-control maker/checker-governance",
-      "Voeg alleen compliance-bewijslogboeken toe",
-      "Toelatingslijsten voor integratie",
-      "NCUA- en FFIEC-examenbewijsontwerp",
+      "Goedkeuring voor twee personen",
+      "Alleen-toevoegen-logboeken",
+      "Goedgekeurde aansluitingen",
+      "Examendossiers voor NCUA en FFIEC",
       "SOC 1 en SOC 2 controleren zebrapaden",
       "HIPAA-, FERPA-, NERC CIP-, FedRAMP- en CMMC-controletoewijzing"
     ],

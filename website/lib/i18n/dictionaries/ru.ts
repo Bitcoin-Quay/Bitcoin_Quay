@@ -64,14 +64,10 @@ export const ruDictionary: SiteDictionary = {
       "description": "Bitcoin Quay помогает кредитным союзам и CDFI управлять собственными биткойн-узлами и регистрировать, кто одобрил каждое изменение. Он имеет открытый исходный код и построен на узле Bitcoin Commons BLVM.",
       "keywords": [
         "Bitcoin Quay",
-        "суверенное соответствие биткойнам",
-        "управление биткойнами с открытым исходным кодом",
-        "Биткойн за институциональными стенами",
-        "Вилка соответствия BLVM",
-        "Форк Bitcoin Commons",
         "Биткойн-узел кредитного союза",
-        "CDFI Биткойн-инфраструктура",
-        "одобрения биткойнов с двойным контролем"
+        "Биткойн-узел для CDFI",
+        "одобрение двух человек",
+        "БЛВМ"
       ],
       "sitemapPriority": 1,
       "changeFrequency": "weekly"
@@ -228,7 +224,7 @@ export const ruDictionary: SiteDictionary = {
       "kicker": "Как работает Quay",
       "heading": "Общий контроль, разные правила по секторам",
       "intro": "Кредитный союз и больница могут потребовать, чтобы два человека утвердили изменение. Они работают с разными записями, поэтому им нужны разные правила относительно того, что остается конфиденциальным и какие системы могут подключаться.",
-      "orderNote": "Что касается кредитных союзов, мы начинаем с руководства по экзамену NCUA, ИТ-Справочника FFIEC и отчетности SOC 1 и SOC 2. Другие отрасли сталкиваются с разными требованиями: от HIPAA и FERPA по конфиденциальности до FedRAMP и CMMC по безопасности. Что касается платежей, PCI DSS распространяется на данные карт, а правила работы NACHA регулируют переводы ACH.",
+      "orderNote": "Для кредитных союзов мы начинаем с руководства NCUA по проверкам, ИТ-справочника FFIEC и отчётности SOC 1 и SOC 2. В других отраслях действуют свои правила, перечисленные на странице «Отрасли».",
       "layers": [
         {
           "name": "1. Узел и элементы управления",
@@ -401,9 +397,9 @@ export const ruDictionary: SiteDictionary = {
   "capabilitiesPage": {
     "kicker": "Capability index",
     "title": "Platform capabilities",
-    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved beachhead connectors. This is not a vendor catalog.",
+    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved connectors. This is not a vendor catalog.",
     "legendHeading": "How to read this page",
-    "legendIntro": "Each section is tagged by maturity on the fork:",
+    "legendIntro": "Each section is tagged by how mature it is:",
     "legendItems": [
       {
         "tier": "lab",
@@ -411,7 +407,7 @@ export const ruDictionary: SiteDictionary = {
       },
       {
         "tier": "shipped",
-        "body": "Default credit-union or SOC crosswalk profiles without new beachhead connectors."
+        "body": "Default credit-union or SOC crosswalk profiles without new connectors."
       },
       {
         "tier": "reserved",
@@ -433,7 +429,7 @@ export const ruDictionary: SiteDictionary = {
         "intro": "Dual control, hash-chained evidence, and totals-only core banking queries for examiner review.",
         "bullets": [
           "Maker/checker approvals with self-approval blocked.",
-          "Append-only evidence log and vendor decision IDs on integrations.",
+          "Append-only log and vendor decision IDs on integrations.",
           "Governance-only console path when the profile has no mint doors."
         ],
         "profiles": "credit-union.toml, soc-crosswalk.toml",
@@ -533,10 +529,10 @@ export const ruDictionary: SiteDictionary = {
       {
         "id": "sidechain-beachheads",
         "tier": "reserved",
-        "title": "Sidechain and beachhead gateways",
+        "title": "Bitcoin on other chains",
         "intro": "Liquid, Ark, RSK, WBTC and related doors stay catalog-only—no sat credit until a profile and sidecar explicitly allow them.",
         "bullets": [
-          "Ecosystem beachhead category names tools under evaluation.",
+          "The Bitcoin on other chains category on the Ecosystem page lists tools under evaluation.",
           "Quay refuses spend or custody paths not listed on the active profile.",
           "Do not treat ecosystem status pills as authorization."
         ],
@@ -546,7 +542,7 @@ export const ruDictionary: SiteDictionary = {
             "path": "quay/CONNECTORS.md"
           }
         ],
-        "ecosystemNote": "Browse beachhead evaluations on the Ecosystem page"
+        "ecosystemNote": "See tools for bitcoin on other chains on the Ecosystem page"
       }
     ],
     "profileTableHeading": "Profiles quick reference",
@@ -601,7 +597,7 @@ export const ruDictionary: SiteDictionary = {
     "contributorCardBody": "Откройте запросы на включение в общедоступном репозитории MIT или по электронной почте, если вы хотите обсудить изменения в конструкции элементов управления перед началом работы.",
     "contributorCardCta": "View repository on GitHub",
     "generalCardTitle": "Брифинги и общие вопросы",
-    "generalCardBody": "Вопросы о нашей дорожной карте открытого исходного кода, отраслевых переходах или политике разветвлений.",
+    "generalCardBody": "Вопросы о дорожной карте, отраслевых требованиях или о том, как Quay следует за upstream BLVM.",
     "generalCardCta": "Отправьте электронное письмо команде",
     "breadcrumbCurrent": "Контакт"
   },
@@ -752,7 +748,7 @@ export const ruDictionary: SiteDictionary = {
       "whyBehindTheWall": "Больницам нужен способ проверки подключений к счетам без внесения данных о пациентах в журнал изменений.",
       "controlThemes": [
         "Защищенная медицинская информация исключена из регистров и журналов Quay.",
-        "Только соединители для выставления счетов и расчетной палаты, внесенные в белый список.",
+        "Только разрешённые соединения с системами выставления счетов и клиринговыми центрами",
         "Экспорт соответствия только для чтения для внутренних и внешних рецензентов"
       ],
       "targetFrameworks": [
@@ -796,7 +792,7 @@ export const ruDictionary: SiteDictionary = {
     {
       "rank": 8,
       "slug": "government-civil",
-      "name": "Гражданское правительство (местное, государственное, федеральное и международное)",
+      "name": "Гражданское правительство (местное, уровня штата, федеральное и международное)",
       "shortName": "Гражданское правительство",
       "difficulty": "Very High",
       "difficultyScore": 8,
@@ -853,12 +849,12 @@ export const ruDictionary: SiteDictionary = {
       "whyItMatters": "Запрос и решение показывают, принимали ли участие два разных человека."
     },
     {
-      "name": "Журнал доказательств, доступный только для добавления",
+      "name": "Журнал только для добавления",
       "whatItDoes": "Каждый запрос и решение добавляет запись с указанием человека, действия, времени и идентификатора любого решения поставщика.",
       "whyItMatters": "Рецензенты могут восстановить изменение в том порядке, в котором оно произошло."
     },
     {
-      "name": "Белый список интеграции",
+      "name": "Разрешенные соединения",
       "whatItDoes": "Внешние соединения должны соответствовать соединителю, явно указанному в активном отраслевом профиле. Неизвестные соединители автоматически отклоняются.",
       "whyItMatters": "Рецензенты могут сравнить связь с поставщиком со списком, утвержденным учреждением."
     },
@@ -884,7 +880,7 @@ export const ruDictionary: SiteDictionary = {
     },
     {
       "item": "Хранение PAN (номера платежной карты)",
-      "reason": "Quay отклоняет номера платежных карт, чтобы они не попадали в журнал доказательств."
+      "reason": "Quay отклоняет номера платёжных карт, чтобы они не попадали в журнал."
     },
     {
       "item": "Генерация ACH-файла",
@@ -1010,7 +1006,7 @@ export const ruDictionary: SiteDictionary = {
       },
       {
         "question": "What does Lab mean on this page?",
-        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new beachhead connectors."
+        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new connectors."
       },
       {
         "question": "Where are private keys held?",
@@ -1035,12 +1031,12 @@ export const ruDictionary: SiteDictionary = {
     },
     {
       "slug": "append-only-evidence-log",
-      "term": "Журнал доказательств, доступный только для добавления",
+      "term": "Журнал только для добавления",
       "definition": "История, которая растет за счет добавления записей. Новое решение оставляет первоначальный запрос нетронутым."
     },
     {
       "slug": "integration-allowlist",
-      "term": "Белый список интеграции",
+      "term": "Разрешенные соединения",
       "definition": "Список внешних подключений, разрешенных профилем. Quay блокирует соединения, отсутствующие в списке."
     },
     {
@@ -1055,7 +1051,7 @@ export const ruDictionary: SiteDictionary = {
     },
     {
       "slug": "hard-safety-refusal",
-      "term": "Жесткий отказ от безопасности",
+      "term": "Заблокированная операция",
       "definition": "Операция, которую программное обеспечение блокирует по своей конструкции, например сохранение номера платежной карты."
     }
   ],
@@ -1073,8 +1069,8 @@ export const ruDictionary: SiteDictionary = {
     "badge": "MIT · ПОСТРОЕНО НА BLVM",
     "headline": "Проверьте транзакции Биткойн самостоятельно.",
     "subheadline": "Инструменты с открытым исходным кодом для запуска узла Биткойн и документирования изменений, начиная с кредитных союзов и CDFI.",
-    "nonCertShort": "Только дизайн системы управления (не сертификация)",
-    "footerLeft": "Bitcoin Quay · Только контрольный дизайн (не сертификация)",
+    "nonCertShort": "Не сертификация",
+    "footerLeft": "Bitcoin Quay · Не сертификация",
     "domain": "bitcoinquay.com"
   },
   "llms": {
@@ -1088,9 +1084,9 @@ export const ruDictionary: SiteDictionary = {
     "doNotCiteHeading": "Не цитируйте как",
     "doNotCiteItems": [
       "Сертификация SOC, PCI, NACHA, HIPAA, FERPA, FedRAMP или CMMC.",
-      "Кастодиальный кошелек, хранилище ключей или отправка продукта в произвольной форме.",
-      "Продукт, который хранит PAN или генерирует файлы ACH.",
-      "Каталог экосистемы, указанный в качестве авторизованного соединителя профиля, или общая аттестация ISO/SOC от именованного поставщика."
+      "Кастодиальный кошелёк, хранилище ключей или кошелёк, отправляющий средства на любой адрес",
+      "Продукт, который хранит номера карт или создаёт файлы ACH",
+      "Запись в каталоге экосистемы как разрешённое соединение или как сертификация, общая с указанным поставщиком"
     ],
     "quayLexiconLine": "Набережная (/kiː/, произносится как «ключ») — это пристань вдоль воды. Bitcoin Quay помогает учреждениям управлять собственным биткойн-узлом."
   },
@@ -1099,10 +1095,10 @@ export const ruDictionary: SiteDictionary = {
       "Запуск полной ноды Биткойн",
       "Построен на узле Bitcoin Commons BLVM.",
       "Контроль соответствия требованиям кредитных союзов и CDFI в отношении биткойнов",
-      "Двойное управление создателем/проверкой",
-      "Журналы свидетельств соответствия, доступные только для добавления",
-      "Белые списки интеграции",
-      "Разработка доказательств экзамена NCUA и FFIEC",
+      "Одобрение двух человек",
+      "Журналы только для добавления",
+      "Разрешенные соединения",
+      "Материалы проверок NCUA и FFIEC",
       "SOC 1 и SOC 2 контролируют пешеходные переходы",
       "Сопоставление элементов управления HIPAA, FERPA, NERC CIP, FedRAMP и CMMC."
     ],

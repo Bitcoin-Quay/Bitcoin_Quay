@@ -35,7 +35,7 @@ export function HomeView({ locale }: HomeViewProps) {
               <h1 id="pulse-title">Verify Bitcoin transactions for yourself.</h1>
               <p className="pulse-lede">A Bitcoin node checks transactions against Bitcoin’s rules. Quay helps your institution run that node and keep a record of the decisions about how it’s run.</p>
               <div className="cta-row">
-                <Link href="/contact" className="action">Talk to Quay</Link>
+                <Link href="/contact" className="action">Get in touch</Link>
                 <Link href="#how-it-works" className="action action-secondary">See how it works</Link>
               </div>
             </div>
