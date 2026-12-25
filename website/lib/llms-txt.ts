@@ -26,6 +26,7 @@ export function buildLlmsTxt(locale: Locale = "en"): string {
     dict.routes.home,
     dict.routes.industries,
     dict.routes.project,
+    dict.routes.capabilities,
     dict.routes.ecosystem,
     dict.routes.breakdown,
     dict.routes.contact,

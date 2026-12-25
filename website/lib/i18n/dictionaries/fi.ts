@@ -19,6 +19,7 @@ export const fiDictionary: SiteDictionary = {
       "home": "Kotiin",
       "industries": "Toimialat",
       "project": "Projekti",
+      "capabilities": "Capabilities",
       "ecosystem": "Ecosystem",
       "breakdown": "Erittely",
       "contact": "Ota yhteyttä"
@@ -28,6 +29,7 @@ export const fiDictionary: SiteDictionary = {
     "footLinks": {
       "industries": "Toimialat",
       "project": "Projekti",
+      "capabilities": "Capabilities",
       "ecosystem": "Ecosystem",
       "breakdown": "Erittely",
       "contact": "Ota yhteyttä",
@@ -100,6 +102,23 @@ export const fiDictionary: SiteDictionary = {
         "Ruoste",
         "Bitcoin Commons",
         "avoimen lähdekoodin vaatimustenmukaisuustyökalut"
+      ],
+      "sitemapPriority": 0.85,
+      "changeFrequency": "monthly"
+    },
+    "capabilities": {
+      "key": "capabilities",
+      "path": "/capabilities",
+      "navLabel": "Capabilities",
+      "title": "Platform capabilities",
+      "ogTitle": "What Quay profiles and lab surfaces provide today",
+      "description": "Capability index for Bitcoin Quay: shipped governance profiles, regtest and signet mint labs, inbound Lightning, treasury PSBT, and signet ops—with links to repo docs.",
+      "keywords": [
+        "Bitcoin Quay capabilities",
+        "credit union mint lab",
+        "Quay profiles",
+        "integration allowlist",
+        "regtest signet mint"
       ],
       "sitemapPriority": 0.85,
       "changeFrequency": "monthly"
@@ -369,10 +388,180 @@ export const fiDictionary: SiteDictionary = {
     "calloutInviteCta": "View on GitHub",
     "calloutCuCta": "Hanki luottoyhtiön tiedotteet",
     "calloutProjectCta": "Tutustu projektiin",
+    "capabilitiesIndexCta": "Browse the platform capability index",
     "breadcrumbCurrent": "Täysi hajoaminen",
     "techArticleHeadline": "Kuinka solmu, säännöt ja sovellukset toimivat yhdessä",
     "techArticleProficiency": "Aloittelija",
     "glossarySetName": "Bitcoin Quay -sanasto"
+  },
+  "capabilitiesPage": {
+    "kicker": "Capability index",
+    "title": "Platform capabilities",
+    "lede": "What exists on the Quay control plane today: shipped governance profiles, examiner-runnable mint labs on regtest and signet, and reserved connectors. This is not a vendor catalog.",
+    "legendHeading": "How to read this page",
+    "legendIntro": "Each section is tagged by how mature it is:",
+    "legendItems": [
+      {
+        "tier": "lab",
+        "body": "Named profile TOML under quay/profiles/ plus lab scripts examiners can run. Regtest or signet only for mint surfaces."
+      },
+      {
+        "tier": "shipped",
+        "body": "Default credit-union or SOC crosswalk profiles without new connectors."
+      },
+      {
+        "tier": "reserved",
+        "body": "Connector or destination named in the catalog but refused until the profile lists it and a sidecar exists."
+      }
+    ],
+    "tierLabels": {
+      "lab": "Lab",
+      "shipped": "Shipped",
+      "reserved": "Reserved"
+    },
+    "keysNote": "Private keys are allowed only inside mint/ on regtest or signet. quay/, website/, and console/ never hold keys.",
+    "profilesLabel": "Profiles",
+    "sections": [
+      {
+        "id": "governance-evidence",
+        "tier": "shipped",
+        "title": "Governance and evidence",
+        "intro": "Dual control, hash-chained evidence, and totals-only core banking queries for examiner review.",
+        "bullets": [
+          "Maker/checker approvals with self-approval blocked.",
+          "Append-only log and vendor decision IDs on integrations.",
+          "Governance-only console path when the profile has no mint doors."
+        ],
+        "profiles": "credit-union.toml, soc-crosswalk.toml",
+        "docLinks": [
+          {
+            "label": "QUAY.md",
+            "path": "QUAY.md"
+          }
+        ]
+      },
+      {
+        "id": "mint-examination",
+        "tier": "lab",
+        "title": "Mint and examination",
+        "intro": "Enclosed mint on regtest or signet with auditor tooling and vendor decision discipline.",
+        "bullets": [
+          "credit-union-mint.toml and desk variant for examiner workflows.",
+          "mint-auditor compares settlement totals with mint books.",
+          "Lab regtest end-to-end script for repeatable exam runs."
+        ],
+        "profiles": "credit-union-mint.toml, credit-union-mint-desk.toml",
+        "examinerLine": "Examiners can run mint/lab/regtest-e2e.sh against the lab profile—no mainnet.",
+        "docLinks": [
+          {
+            "label": "mint/README.md",
+            "path": "mint/README.md"
+          },
+          {
+            "label": "regtest-e2e.sh",
+            "path": "mint/lab/regtest-e2e.sh"
+          }
+        ]
+      },
+      {
+        "id": "inbound-lightning",
+        "tier": "lab",
+        "title": "Inbound Lightning and member reach",
+        "intro": "Bring-your-own Lightning wallet (ZEUS) plus LNURL gateway and settlement-mint join with quote binding.",
+        "bullets": [
+          "zeus-ln and lnurl-gateway on credit-union-mint-byow.toml only.",
+          "Shipped credit-union-mint.toml stays unchanged without BYOW connectors.",
+          "Member app shows core rail balance; wallet stays on the member device."
+        ],
+        "profiles": "credit-union-mint-byow.toml",
+        "docLinks": [
+          {
+            "label": "BYOW integration plan",
+            "path": "docs/plans/byow-inbound-integration.md"
+          },
+          {
+            "label": "CONNECTORS.md",
+            "path": "quay/CONNECTORS.md"
+          }
+        ],
+        "ecosystemNote": "See ZEUS and LNURL tools on the Ecosystem page"
+      },
+      {
+        "id": "treasury-vault",
+        "tier": "lab",
+        "title": "Treasury and vault PSBT",
+        "intro": "Till sweep discipline plus operator PSBT enrollment through external coordinators (Sparrow / Specter).",
+        "bullets": [
+          "vault_psbt_sweep intents gated through psbt-multisig on the treasury lab profile.",
+          "Coordinators run outside Quay; the gate checks PSBTs only.",
+          "Shipped mint profile refuses psbt-multisig and PQSB spend paths."
+        ],
+        "profiles": "credit-union-mint-treasury.toml",
+        "docLinks": [
+          {
+            "label": "CONNECTORS.md",
+            "path": "quay/CONNECTORS.md"
+          },
+          {
+            "label": "mint/README.md",
+            "path": "mint/README.md"
+          }
+        ]
+      },
+      {
+        "id": "monitoring-signet-ops",
+        "tier": "lab",
+        "title": "Monitoring and signet operations",
+        "intro": "Mining harbor plus mempool intelligence overlay rehearsed on signet before the shipped profile lists those connectors.",
+        "bullets": [
+          "mempool-space and anti-fraud-circle on credit-union-signet-ops.toml.",
+          "Shipped credit-union.toml omits the intelligence lane until a sidecar exists.",
+          "mint-explorer rules apply on mint-desk profiles only."
+        ],
+        "profiles": "credit-union-signet-ops.toml",
+        "docLinks": [
+          {
+            "label": "MEMPOOL.md",
+            "path": "quay/MEMPOOL.md"
+          }
+        ]
+      },
+      {
+        "id": "sidechain-beachheads",
+        "tier": "reserved",
+        "title": "Bitcoin on other chains",
+        "intro": "Liquid, Ark, RSK, WBTC and related doors stay catalog-only—no sat credit until a profile and sidecar explicitly allow them.",
+        "bullets": [
+          "The Bitcoin on other chains category on the Ecosystem page lists tools under evaluation.",
+          "Quay refuses spend or custody paths not listed on the active profile.",
+          "Do not treat ecosystem status pills as authorization."
+        ],
+        "docLinks": [
+          {
+            "label": "CONNECTORS.md",
+            "path": "quay/CONNECTORS.md"
+          }
+        ],
+        "ecosystemNote": "See tools for bitcoin on other chains on the Ecosystem page"
+      }
+    ],
+    "profileTableHeading": "Profiles quick reference",
+    "profileTableIntro": "Profile files live in quay/profiles/. Your institution approves connectors per profile—not per ecosystem card.",
+    "profileTableCaption": "Quay profile files, mint doors, and networks",
+    "profileColName": "Profile",
+    "profileColMint": "Mint doors",
+    "profileColConnectors": "Notable connectors",
+    "profileColNetwork": "Network",
+    "mintDoorsYes": "Yes",
+    "mintDoorsNo": "No",
+    "allProfilesLink": "All profiles on GitHub",
+    "profilesEnglishOnly": "Profile and connector names appear in English on all language editions.",
+    "linkBreakdown": "How it is architected (Breakdown)",
+    "linkEcosystem": "Third-party catalog (Ecosystem)",
+    "linkContact": "Ota yhteyttä",
+    "faqHeading": "Questions about capabilities",
+    "faqIntro": "How this index relates to ecosystem listings, lab profiles, and certification claims.",
+    "breadcrumbCurrent": "Capabilities"
   },
   "ecosystemPage": {
     "kicker": "Ecosystem",
@@ -808,6 +997,24 @@ export const fiDictionary: SiteDictionary = {
       {
         "question": "Voiko toinen pankkijärjestelmä toimittaa saman raportin?",
         "answer": "Kyllä. Mikä tahansa ydinpankkijärjestelmä voi viedä samat neljä kenttää. Rahapajan tilintarkastaja vertaa selvitys- ja loppusummaa rahapajan kirjanpitoon."
+      }
+    ],
+    "capabilities": [
+      {
+        "question": "How is this different from the Ecosystem page?",
+        "answer": "Capabilities lists Quay-native profiles, connectors and lab surfaces. Ecosystem catalogs third-party wallets and tools. A card’s status is not your institution’s allowlist."
+      },
+      {
+        "question": "What does Lab mean on this page?",
+        "answer": "Lab marks a named TOML profile and scripts examiners can run on regtest or signet. Shipped profiles are the default credit-union or SOC crosswalk surfaces without new connectors."
+      },
+      {
+        "question": "Where are private keys held?",
+        "answer": "Only inside mint/ and only on regtest or signet. The website and console never hold keys. Mainnet mint is refused by design."
+      },
+      {
+        "question": "Does this page certify our controls?",
+        "answer": "No. Everything here is control design for review. Quay does not confer regulatory approval, SOC attestation, PCI, or NACHA certification."
       }
     ]
   },

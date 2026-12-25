@@ -404,6 +404,46 @@ export function ecosystemJsonLd(locale: Locale): JsonLdNode {
   };
 }
 
+export function capabilitiesJsonLd(locale: Locale): JsonLdNode {
+  const dict = getDictionary(locale);
+  const config = dict.routes.capabilities;
+  const url = absoluteUrl(localizePath("/capabilities", locale));
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(locale),
+      websiteNode(locale),
+      softwareSourceCodeNode(locale),
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: config.title,
+        description: config.description,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": SOFTWARE_ID },
+        datePublished: SITE_DATE_PUBLISHED,
+        dateModified: SITE_DATE_MODIFIED,
+        inLanguage: LOCALE_META[locale].htmlLang,
+      },
+      breadcrumbNode(
+        [
+          {
+            name: dict.breadcrumbs.home,
+            path: localizePath("/", locale),
+          },
+          {
+            name: dict.capabilitiesPage.breadcrumbCurrent,
+            path: localizePath("/capabilities", locale),
+          },
+        ],
+        `${url}#breadcrumb`,
+      ),
+      faqPageNode(`${url}#faq`, dict.faqs.capabilities),
+    ],
+  };
+}
+
 export function contactJsonLd(locale: Locale): JsonLdNode {
   const dict = getDictionary(locale);
   const config = dict.routes.contact;

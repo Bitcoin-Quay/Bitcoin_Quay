@@ -21,16 +21,21 @@ const PRESERVE_FIELD_NAMES = new Set([
   "domain",
   "headword",
   "termCode",
+  "id",
+  "tier",
 ]);
 
 const ROUTE_KEYS = new Set<RouteKey>([
   "home",
   "industries",
   "project",
+  "capabilities",
   "ecosystem",
   "breakdown",
   "contact",
 ]);
+
+const TIER_VALUES = new Set(["lab", "shipped", "reserved"]);
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 
@@ -53,6 +58,9 @@ function shouldPreserveString(value: string, fieldKey?: string): boolean {
     return true;
   }
   if (value === "weekly" || value === "monthly") {
+    return true;
+  }
+  if (TIER_VALUES.has(value)) {
     return true;
   }
   return false;

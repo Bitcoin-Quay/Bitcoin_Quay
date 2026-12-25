@@ -50,6 +50,11 @@ export function BreakdownView({ locale }: BreakdownViewProps) {
         <h1>{breakdownPage.title}</h1>
         <p className="lede">{breakdownPage.lede}</p>
         <p className="notice">{nonCertificationNotice}</p>
+        <p className="section-intro">
+          <Link href={localizePath("/capabilities", locale)}>
+            {breakdownPage.capabilitiesIndexCta}
+          </Link>
+        </p>
       </header>
 
       <section className="page-section">

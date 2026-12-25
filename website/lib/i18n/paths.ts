@@ -5,6 +5,7 @@ export type RoutePath =
   | "/"
   | "/industries"
   | "/project"
+  | "/capabilities"
   | "/ecosystem"
   | "/breakdown"
   | "/contact";
@@ -13,6 +14,7 @@ export const ROUTE_PATHS: readonly RoutePath[] = [
   "/",
   "/industries",
   "/project",
+  "/capabilities",
   "/ecosystem",
   "/breakdown",
   "/contact",
@@ -42,6 +44,7 @@ export function stripLocalePrefix(pathname: string): RoutePath {
     case "/":
     case "/industries":
     case "/project":
+    case "/capabilities":
     case "/ecosystem":
     case "/breakdown":
     case "/contact":
