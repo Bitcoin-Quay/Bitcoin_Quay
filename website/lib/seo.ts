@@ -27,6 +27,7 @@ export function getAllRoutes(locale: Locale): readonly RouteSeoConfig[] {
     routes.home,
     routes.industries,
     routes.project,
+    routes.capabilities,
     routes.ecosystem,
     routes.breakdown,
     routes.contact,

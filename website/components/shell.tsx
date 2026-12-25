@@ -27,6 +27,10 @@ export function Shell({ locale, children }: ShellProps) {
     { href: localizePath("/", locale), label: shell.nav.home },
     { href: localizePath("/industries", locale), label: shell.nav.industries },
     { href: localizePath("/project", locale), label: shell.nav.project },
+    {
+      href: localizePath("/capabilities", locale),
+      label: shell.nav.capabilities,
+    },
     { href: localizePath("/ecosystem", locale), label: shell.nav.ecosystem },
     { href: localizePath("/breakdown", locale), label: shell.nav.breakdown },
     { href: localizePath("/contact", locale), label: shell.nav.contact },
@@ -92,6 +96,9 @@ export function Shell({ locale, children }: ShellProps) {
             </Link>
             <Link href={localizePath("/project", locale)}>
               {shell.footLinks.project}
+            </Link>
+            <Link href={localizePath("/capabilities", locale)}>
+              {shell.footLinks.capabilities}
             </Link>
             <Link href={localizePath("/ecosystem", locale)}>
               {shell.footLinks.ecosystem}
